@@ -144,7 +144,7 @@ Na tela (passo a passo do que clicar, na ordem):
 
 Na tela (passo a passo do que clicar, na ordem):
 1. O simulador abre reiniciado na aba "Cenários", com o relógio em "07:00" e a regra de compensação térmica desligada pelo próprio slide. Na fala "Clico em Iniciar cenário": no cartão "Escora no sol", clicar em "Iniciar cenário". A velocidade passa sozinha a "1 s = 15 min", o relógio começa a andar e aparece, no alto, a "Linha do tempo" com os passos do cenário.
-2. Na fala "Abro Séries temporais": clicar na aba "Séries temporais" e, no seletor "Sensor", escolher "Extensômetro E-01 (escora)". A curva sai de cerca de 600 kN, cruza as linhas "atenção 780", "alerta 840" e "alarme 960" no fim da manhã e chega perto de 1.030 kN por volta das 13:00 do relógio (cerca de 24 s depois do início); depois começa a descer, sai do alarme perto das 15:15 e, à noite, volta a cerca de 600 kN.
+2. Na fala "Abro Séries temporais": clicar na aba "Séries temporais" e, no seletor "Sensor", escolher "Extensômetro E-01 (escora)". A curva sai de cerca de 600 kN, cruza as linhas "atenção 780", "alerta 840" e "alarme 960" no fim da manhã e chega perto de 1.030 kN por volta das 13:00 do relógio (cerca de 24 s depois do início); depois começa a descer, sai do alarme perto das 15:20 e, à noite, volta a cerca de 600 kN.
 3. Na fala "Na aba Alarmes": clicar na aba "Alarmes" e apontar, em "Notificações", as linhas do E-01 com os níveis "atenção", "alerta" e "alarme", o motivo "valor … kN" e a ação "Inspecionar a escora e o encunhamento; avisar o projetista.". Em "Regras", ligar a chave "Compensação térmica da escora".
 4. Na fala "Repito o cenário": clicar na aba "Cenários" e, embaixo da linha do tempo, em "Repetir este cenário". Voltar a "Séries temporais" (o E-01 continua escolhido): agora a curva fica em torno de 600 kN o dia inteiro, sem cruzar a linha de atenção.
 5. Na fala "A leitura bruta continua subindo": clicar na aba "Leituras", escolher "E-01" no filtro "Sensor" e apontar a coluna "Bruto" (perto de 430 µε no começo da tarde) ao lado da coluna "Engenharia" (perto de 600 kN, com a nota "compensada (−… µε)").
@@ -239,7 +239,7 @@ Na tela (passo a passo do que clicar, na ordem):
 Na tela (passo a passo do que clicar, na ordem):
 1. A simulação abre com o botão "10 bits · Arduino Uno" aceso: o sinal suave e a escada grossa, com os indicadores "1 LSB = 4,9 mV" e "Níveis: 1.024 em 5 V".
 2. Na fala "Passo para doze bits": clicar em "12 bits · ESP32". A escada afina: "1 LSB = 806 µV" e "Níveis: 4.096 em 3,3 V".
-3. Na fala "Passo para dezesseis bits": clicar em "16 bits · ADS1115". A escada quase some: "1 LSB = 63 µV" e "Níveis: 65.536 em 4,096 V".
+3. Na fala "Passo para dezesseis bits": clicar em "16 bits · ADS1115". A escada quase some: "1 LSB = 125 µV" e "Níveis: 65.536 em ±4,096 V".
 
 > "Agora o conversor analógico-digital. Um ADC de n bits divide a faixa de entrada em dois elevado a n degraus. O menor degrau se chama LSB, e vale a tensão de referência dividida por dois elevado a n. Na simulação, eu tenho um sinal suave entrando. Com dez bits, como no Arduino Uno, que tem mil e vinte e quatro níveis em cinco volts, cada degrau vale uns quatro vírgula nove milivolts. Repara na escada no gráfico."
 
@@ -546,7 +546,7 @@ Atenção: sem clicar em "Iniciar", a fila não cresce no passo 4, porque o rel�
 
 **[TELA]** Slide 4 — a pilha IoT: percepção, rede, plataforma e aplicação.
 
-> "Gubbi e colegas, num artigo de 2013 que está na bibliografia da disciplina, descrevem a Internet das Coisas como a integração de sensores, redes, armazenamento e análise em nuvem, e visualização. Na nossa obra, isso vira quatro camadas. A percepção: sensores e nós, a Aula 10. A rede: LoRaWAN, Wi-Fi, celular, a Aula 11. A plataforma: quem recebe as mensagens, integra e guarda, que é a aula de hoje. E a aplicação: painéis, alertas e integração com o BIM, que é a Unidade 4."
+> "Gubbi e colegas, num artigo de 2013 que está na bibliografia da disciplina, descrevem a Internet das Coisas como a integração de sensores, redes, armazenamento e análise em nuvem, e visualização. Na nossa obra, isso vira quatro camadas. A percepção: sensores e nós, as Aulas 9 e 10. A rede: LoRaWAN, Wi-Fi, celular, a Aula 11. A plataforma: quem recebe as mensagens, integra e guarda, que é a aula de hoje. E a aplicação: painéis, alertas e integração com o BIM, que é a Unidade 4."
 
 > "Entre a rede e a plataforma, as mensagens precisam de um protocolo de aplicação, um combinado sobre como conversar. O HTTP, o protocolo da web, funciona: o sensor faz uma requisição e o servidor responde. Mas ele é pesado para um dispositivo pequeno, cheio de cabeçalhos. Existe o CoAP, uma versão enxuta sobre UDP. E existe o MQTT, que virou o padrão de fato da IoT. É nele que a gente vai mergulhar."
 
@@ -618,7 +618,7 @@ Na tela (passo a passo do que clicar, na ordem):
 
 **[TELA]** Slide 12 — o line protocol.
 
-> "Os pontos são escritos num formato de texto chamado line protocol. Na tela, a nossa leitura. Primeiro, a measurement: piezômetro. Vírgula, as tags: obra igual a torre-a, sensor igual a PZ-03. Um espaço. Os fields: nível igual a 7.14, corrente bruta igual a 9.6, bateria igual a 3.61. Outro espaço. E o instante, um número enorme: nanossegundos desde primeiro de janeiro de 1970, em UTC. Aqui, dezenove de novembro de 2026, às cinco da manhã em UTC."
+> "Os pontos são escritos num formato de texto chamado line protocol. Na tela, a nossa leitura. Primeiro, a measurement: piezômetro. Vírgula, as tags: obra igual a torre-a, sensor igual a PZ-03. Um espaço. Os fields: nível igual a 7.00, corrente bruta igual a 9.6, bateria igual a 3.61. Outro espaço. E o instante, um número enorme: nanossegundos desde primeiro de janeiro de 1970, em UTC. Aqui, dezenove de novembro de 2026, às cinco da manhã em UTC."
 
 > "Dois detalhes. O line protocol usa ponto como separador decimal, não vírgula: cuidado ao converter da planilha brasileira. E os dados ficam num bucket, ou banco de dados, que tem um período de retenção. As consultas usam InfluxQL ou Flux nas versões 1 e 2, e SQL ou InfluxQL na versão 3."
 

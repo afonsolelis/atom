@@ -10,7 +10,7 @@
 
 Na Unidade 1, você aprendeu por que e como monitorar uma obra, conheceu os drones e seus sensores, a regulamentação brasileira e o planejamento de uma missão de voo. Agora o cartão de memória chegou ao escritório, cheio de fotos — e esta unidade trata do caminho **da imagem ao número de engenharia**. Você vai estudar a **fotogrametria digital** (como a sobreposição, os pontos de controle e o georreferenciamento transformam fotos num modelo 3D no lugar certo); o **posicionamento por GNSS** e a forma de **provar a exatidão** dos produtos cartográficos; os **ortomosaicos, modelos digitais de superfície e nuvens de pontos**, inclusive os gerados por LiDAR; e, por fim, o **cálculo de volumes**, as **curvas de nível** e a **comparação entre o projetado e o executado**. O fio condutor é uma pergunta que vale para toda a disciplina: **quanto eu posso confiar neste produto — e que decisão ele sustenta?**
 
-> As cerca de 330 fotos do voo planejado na Aula 4 viraram um modelo 3D lindo: texturas nítidas, prédios vizinhos perfeitos. A topografia confere um marco de concreto no meio do canteiro e encontra **18 cm de diferença na cota**. O modelo está "certo" ou "errado"? Ele é **coerente por dentro** — as distâncias entre os objetos batem —, mas está todo **deslocado e levemente "embarrigado"**. Nesta aula você vai entender como fotos sobrepostas viram 3D, por que os **pontos de controle** existem e como **georreferenciar** o modelo de forma verificável.
+> As cerca de 330 fotos do voo planejado na Aula 4, feito com o RTK do drone e ainda sem pontos de controle, viraram um modelo 3D lindo: texturas nítidas, prédios vizinhos perfeitos. A topografia confere um marco de concreto no meio do canteiro e encontra **18 cm de diferença na cota**. O modelo está "certo" ou "errado"? Ele é **coerente por dentro** — as distâncias entre os objetos batem —, mas está todo **deslocado e levemente "embarrigado"**. Nesta aula você vai entender como fotos sobrepostas viram 3D, por que os **pontos de controle** existem e como **georreferenciar** o modelo de forma verificável.
 
 ### Da foto ao 3D: interseção de raios e colinearidade
 
@@ -34,7 +34,7 @@ $
 n \approx \frac{1}{(1 - s_f)(1 - s_l)}
 $
 
-fotos — com 80% e 70%, umas 16. Mais raios por ponto significam **redundância**: uma foto borrada ou um ponto mal reconhecido não abrem buraco no modelo. Segundo, a **geometria de interseção**: a precisão vertical de um par de fotos piora com a razão $H/B$ (raios quase paralelos se cruzam mal). Com sobreposição alta, o mesmo ponto é visto também por fotos **distantes** entre si na faixa, com base efetiva grande — e é isso que dá boa precisão vertical.
+fotos — com 80% e 70%, umas 17. Mais raios por ponto significam **redundância**: uma foto borrada ou um ponto mal reconhecido não abrem buraco no modelo. Segundo, a **geometria de interseção**: a precisão vertical de um par de fotos piora com a razão $H/B$ (raios quase paralelos se cruzam mal). Com sobreposição alta, o mesmo ponto é visto também por fotos **distantes** entre si na faixa, com base efetiva grande — e é isso que dá boa precisão vertical.
 
 ![Ficha de 1918 do Arquivo Nacional dos Estados Unidos, intitulada Overlap photographs: aviões em várias alturas de voo, os cones das fotos sobre o terreno e uma tabela com o intervalo entre exposições, a área coberta e a distância percorrida para garantir a sobreposição, acima de uma faixa de fotos aéreas sobrepostas](https://upload.wikimedia.org/wikipedia/commons/1/15/111-SC-1893_-_Aerial_photography_-_Overlap_photographs_-_NARA_-_55165141.jpg)
 
@@ -58,7 +58,7 @@ Só com as fotos, o SfM reconstrói a **forma**, mas não sabe **onde** ela est�
 - **Georreferenciamento indireto** — medir em campo **pontos de controle** visíveis nas fotos e incluí-los no ajustamento.
 - **Georreferenciamento direto** — conhecer com exatidão centimétrica a posição de cada foto, por **GNSS RTK ou PPK** embarcado (Aula 6).
 
-Sem nenhum dos dois, além do deslocamento, aparece o **efeito de domo** (*doming*): pequenos erros de calibração da lente, que o ajustamento não consegue separar da forma do terreno, curvam o modelo como uma tigela virada. É típico de blocos com fotos todas verticais e paralelas (James e Robson, 2014). Pontos de controle bem distribuídos e algumas **fotos oblíquas** travam a calibração e reduzem o domo.
+Sem nenhum dos dois, o modelo fica deslocado em metros. E, mesmo com RTK, um bloco sem pontos de controle costuma guardar um desvio vertical de centímetros e o **efeito de domo** (*doming*): pequenos erros de calibração da lente, que o ajustamento não consegue separar da forma do terreno, curvam o modelo como uma tigela virada. É típico de blocos com fotos todas verticais e paralelas (James e Robson, 2014). Pontos de controle bem distribuídos e algumas **fotos oblíquas** travam a calibração e reduzem o domo.
 
 ### Pontos de controle (GCP) e pontos de verificação
 
@@ -101,7 +101,7 @@ Baixe um conjunto de dados de exemplo do OpenDroneMap que traga arquivo de GCPs.
 ### Pontos-chave
 
 - Fotogrametria determina pontos 3D pela **interseção de raios** (equações de colinearidade); cada foto tem orientação **exterior** (posição e atitude) e a câmera, orientação **interior** (calibração).
-- A sobreposição alta dá **redundância** (cerca de 16 fotos por ponto com 80/70%) e **base efetiva grande**, que melhora a precisão vertical.
+- A sobreposição alta dá **redundância** (cerca de 17 fotos por ponto com 80/70%) e **base efetiva grande**, que melhora a precisão vertical.
 - O **SfM** detecta feições, faz a correspondência, o **ajustamento por feixes** (com autocalibração) e a densificação.
 - Georreferenciamento **indireto** (GCPs) ou **direto** (RTK/PPK); sem eles, o modelo fica deslocado e com **efeito de domo**.
 - **GCPs** amarram; **checkpoints** independentes provam — e o erro nos checkpoints é o número que importa no relatório.
@@ -121,12 +121,12 @@ Roteiro sintético da videoaula, em tópicos e falas-guia, com foco na aplicaç�
 ### 1. Abertura
 **[TELA]** Slides 1–4 — capa, sumário, "o que você verá nesta unidade" e os 18 cm na cota de um marco.
 
-> "As 330 fotos do plano da Aula 4 viraram um modelo 3D lindo. Aí a topografia confere um marco no meio do canteiro: 18 centímetros de diferença na cota. O modelo está certo ou errado? Hoje a gente vai entender como fotos sobrepostas viram 3D e como amarrar esse modelo ao terreno de um jeito que dá para provar."
+> "As 330 fotos do plano da Aula 4, voadas com RTK e ainda sem pontos de controle, viraram um modelo 3D lindo. Aí a topografia confere um marco no meio do canteiro: 18 centímetros de diferença na cota. O modelo está certo ou errado? Hoje a gente vai entender como fotos sobrepostas viram 3D e como amarrar esse modelo ao terreno de um jeito que dá para provar."
 
 ### 2. Desenvolvimento — parte 1
 **[TELA]** Slides 5–8 — interseção de raios, colinearidade, multiplicidade e a base efetiva.
 
-> "O princípio é a interseção de raios: cada pixel define um raio, e o mesmo ponto visto em várias fotos fica onde os raios se cruzam. A matemática são as equações de colinearidade, com a orientação exterior de cada foto e a calibração da câmera. E é aqui que a sobreposição da Aula 4 se justifica: com 80 e 70%, cada ponto aparece em umas 16 fotos. Com um par vizinho, a precisão vertical seria de uns 4,8 centímetros; com as fotos mais distantes da faixa, cai para 1,2."
+> "O princípio é a interseção de raios: cada pixel define um raio, e o mesmo ponto visto em várias fotos fica onde os raios se cruzam. A matemática são as equações de colinearidade, com a orientação exterior de cada foto e a calibração da câmera. E é aqui que a sobreposição da Aula 4 se justifica: com 80 e 70%, cada ponto aparece em umas 17 fotos. Com um par vizinho, a precisão vertical seria de uns 4,8 centímetros; com as fotos mais distantes da faixa, cai para 1,2."
 
 ### 3. Desenvolvimento — parte 2
 **[TELA]** Slides 9–12 — os 4 passos do SfM, onde ele tropeça, georreferenciamento indireto × direto e o efeito de domo em 3D.

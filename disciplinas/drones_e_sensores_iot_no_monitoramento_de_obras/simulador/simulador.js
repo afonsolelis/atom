@@ -34,7 +34,7 @@
     { id: 'T-01', nome: 'Temperatura T-01 (laje)', tipo: 'temperatura', setor: 'laje', gr: 'temp', un: '°C', x: 560, y: 160, int: 900, dist: 30, perdas: 5, lim: null, dec: 1, bruto: 'Ω (PT100)', elem: 'Laje L1 do térreo', guid: '2Yb4Gm1Xh7SdK3qWc9NpH5' },
     { id: 'UR-01', nome: 'Umidade UR-01', tipo: 'umidade', setor: 'laje', gr: 'ur', un: '%', x: 645, y: 225, int: 900, dist: 25, perdas: 5, lim: null, dec: 0, bruto: '% UR', elem: 'Laje L1 do térreo', guid: '2Yb4Gm1Xh7SdK3qWc9NpH5' },
     { id: 'PO-01', nome: 'Poeira PO-01 (divisa)', tipo: 'poeira', setor: 'divisa', gr: 'pm10', un: 'µg/m³', x: 600, y: 478, int: 300, dist: 60, perdas: 8, lim: [100, 150, 250], hist: 10, salto: 200, dec: 0, bruto: 'µg/m³ óptico', elem: 'Tapume da divisa com a rua', guid: '3Nc6Vt0Ar2PwL9eYb4MjJ7' },
-    { id: 'AN-01', nome: 'Anemômetro AN-01 (grua)', tipo: 'anemometro', setor: 'grua', gr: 'vento', un: 'km/h', x: 772, y: 98, int: 120, dist: 2, perdas: 0, cabo: true, lim: [35, 42, 72], hist: 3, salto: 40, dec: 1, bruto: 'm/s', elem: 'Grua G1 — topo da torre', guid: '1Ld9Qa5Wn3TfB6sXk8HvK2' },
+    { id: 'AN-01', nome: 'Anemômetro AN-01 (grua)', tipo: 'anemometro', setor: 'grua', gr: 'vento', un: 'km/h', x: 772, y: 98, int: 120, dist: 2, perdas: 0, cabo: true, lim: [30, 42, 72], hist: 3, salto: 40, dec: 1, bruto: 'm/s', elem: 'Grua G1 — topo da torre', guid: '1Ld9Qa5Wn3TfB6sXk8HvK2' },
     { id: 'ACC-01', nome: 'Acelerômetro ACC-01 (vizinho)', tipo: 'acelerometro', setor: 'vizinho', gr: 'ppv', un: 'mm/s', x: 130, y: 240, int: 300, dist: 110, perdas: 18, lim: [3, 5, 10], hist: 0.3, salto: 8, dec: 2, bruto: 'g (pico)', elem: 'Prédio vizinho — pilar P12 (externo ao modelo)', guid: '—' }
   ];
   SENSORES.forEach((s) => { s.topic = `obra/torre-a/${s.setor}/${s.tipo}/${s.id}/${s.gr}`; });
@@ -86,27 +86,27 @@
 
   /* ------------------------- cenários ------------------------- */
   const CENARIOS = [
-    { id: 'recalque', titulo: 'O I-2 acelera ao lado do prédio antigo', vel: 3600, dur: 4 * DIA, aula: 'Aulas 9 e 13',
+    { id: 'recalque', titulo: 'O I-2 acelera ao lado do prédio antigo', vel: 3600, dur: 4 * DIA, aula: 'Aulas 9, 13 e 14',
       desc: 'O inclinômetro I-2 está em 11,5 mm e sobe 1,2 mm por dia. Pela velocidade já é alerta; pelo valor, chega a 14 mm em cerca de dois dias.',
-      passos: [[0, '📈', 'O I-2 começa o cenário em 11,5 mm (acima do nível de atenção, 10 mm).'], [12 * 3600, '⏱️', 'Com 12 h de série, a velocidade fica calculável: cerca de 1,2 mm/dia, acima do alerta por velocidade (1,0 mm/dia). Só notifica se a regra de velocidade estiver ligada.'], [2.1 * DIA, '🟧', 'O I-2 passa de 14 mm: agora é alerta também pelo valor. Pelo TARP, o reforço previsto já deveria estar em execução.'], [3.5 * DIA, '🔎', 'Compare: o alerta por velocidade chegou cerca de dois dias antes do alerta por valor. A série longa, com limites, mostra a tendência a tempo.']] },
+      passos: [[0, '📈', 'O I-2 começa o cenário em 11,5 mm (acima do nível de atenção, 10 mm).'], [12 * 3600, '⏱️', 'Com 12 h de série, a velocidade fica calculável: cerca de 1,2 mm/dia, acima do alerta por velocidade (1,0 mm/dia). Só notifica se a regra de velocidade estiver ligada.'], [2.1 * DIA, '🟧', 'O I-2 passa de 14 mm: agora é alerta também pelo valor. Pelo TARP, o reforço previsto já deveria estar em execução.'], [3.5 * DIA, '🔎', 'Compare: o alerta por velocidade chegou cerca de um dia e meio antes do alerta por valor. A série longa, com limites, mostra a tendência a tempo.']] },
     { id: 'escora', titulo: 'Escora no sol', vel: 900, dur: 2 * DIA, aula: 'Aula 9',
       desc: 'Num dia de sol forte, a escora metálica dilata: cerca de 180 µε a mais à tarde. Sem separar a parcela térmica, a variação do dia parece efeito da escavação.',
-      passos: [[0, '☀️', 'Dia de sol forte. O extensômetro E-01 mede a deformação aparente da escora.'], [4 * 3600, '🟥', 'Entre 10 h e 16 h, com o sol mais forte, a carga aparente passa de 960 kN: alarme, se a compensação térmica estiver desligada.'], [12 * 3600, '🌙', 'À noite a peça esfria e a carga volta: o "alarme" era o sol.'], [DIA, '🔁', 'Ligue a compensação térmica na aba Alarmes e repita o cenário: a carga corrigida fica perto dos 600 kN.']] },
+      passos: [[0, '☀️', 'Dia de sol forte. O extensômetro E-01 mede a deformação aparente da escora.'], [4 * 3600, '🟥', 'Das 11 h às 15 h, aproximadamente, com o sol mais forte, a carga aparente fica acima de 960 kN: alarme, se a compensação térmica estiver desligada.'], [12 * 3600, '🌙', 'À noite a peça esfria e a carga volta: o "alarme" era o sol.'], [DIA, '🔁', 'Ligue a compensação térmica na aba Alarmes e repita o cenário: a carga corrigida fica perto dos 600 kN.']] },
     { id: 'rajada', titulo: 'Rajada de quase 47 km/h na grua', vel: 60, dur: 2 * 3600, aula: 'Aula 15',
       desc: 'O vento sobe na grua até uma rajada de cerca de 13 m/s (46,8 km/h). A NR-18 pede alarme acima de 42 km/h; acima de 72 km/h, a operação é proibida.',
-      passos: [[0, '🌬️', 'Vento moderado na grua, cerca de 20 km/h.'], [28 * 60, '🟨', 'O vento passa de 35 km/h: atenção.'], [36 * 60, '🟧', 'Passa de 42 km/h: alerta. Operação só com análise de risco e permissão de trabalho; o operador precisa ver o número na cabine.'], [40 * 60, '💨', 'Pico de cerca de 13 m/s (46,8 km/h). Ainda abaixo de 72 km/h, limite de proibição.'], [70 * 60, '✅', 'O vento cai. Com histerese, o alerta só normaliza abaixo de 39 km/h.']] },
+      passos: [[0, '🌬️', 'Vento moderado na grua, cerca de 20 km/h.'], [30 * 60, '🟨', 'O vento passa de 30 km/h: atenção, o degrau que o plano da obra criou antes do limite da norma. A notificação sai na leitura seguinte do anemômetro.'], [36 * 60, '🟧', 'Passa de 42 km/h: alerta. Operação só com análise de risco e permissão de trabalho; o operador precisa ver o número na cabine.'], [40 * 60, '💨', 'Pico de cerca de 13 m/s (46,8 km/h). Ainda abaixo de 72 km/h, limite de proibição.'], [70 * 60, '✅', 'O vento cai. Com histerese, o alerta só normaliza abaixo de 39 km/h.']] },
     { id: 'internet', titulo: 'Três horas sem internet no canteiro', vel: 300, dur: 6 * 3600, aula: 'Aulas 10, 11 e 13',
       desc: 'A fibra do escritório de obra cai por 3 horas. O gateway fica sem saída para a internet. Com o 4G de reserva, nada acontece; sem ele, os nós guardam as leituras e reenviam depois.',
       passos: [[0, '🌐', 'Tudo normal: os pacotes saem do gateway pela fibra.'], [3600, '✂️', 'A fibra cai. Sem 4G de reserva, o broker publica o último desejo do gateway: obra/torre-a/status/GW-01 = offline.'], [3600 + 45 * 60, '🔇', 'Os sensores ficam mudos no painel. Com a regra de sensor mudo, ficam cinza e geram notificação; sem ela, continuam verdes com a última leitura.'], [4 * 3600, '🔁', 'A fibra volta. Os nós reenviam as leituras guardadas, com a hora da medição original: nada se perdeu.'], [5 * 3600, '🔎', 'Na aba Leituras, marque "só com problema": as linhas roxas são as reenviadas.']] },
     { id: 'poeira', titulo: 'Poeira na divisa num dia úmido', vel: 900, dur: DIA, aula: 'Aula 9',
-      desc: 'A umidade do ar passa de 90%. O sensor óptico de poeira passa a contar gotículas como partículas e quase dobra a leitura.',
-      passos: [[0, '🌫️', 'Madrugada úmida: UR acima de 90%.'], [1 * 3600, '🟧', 'A poeira bruta passa de 150 µg/m³: alerta falso, se a correção pela umidade estiver desligada.'], [8 * 3600, '☀️', 'Com o sol, a umidade cai e a leitura volta ao normal.'], [12 * 3600, '🔁', 'Ligue a correção pela umidade e repita: a leitura corrigida fica dentro do limite, marcada como "suspeita (UR alta)".']] },
+      desc: 'A umidade do ar fica em torno de 90% durante o dia. O sensor óptico de poeira passa a contar gotículas como partículas e lê cerca do dobro.',
+      passos: [[0, '🌫️', 'Manhã úmida: UR em torno de 90%.'], [5 * 60, '🟧', 'Já na primeira leitura, a poeira bruta passa de 150 µg/m³: alerta falso, se a correção pela umidade estiver desligada.'], [10 * 3600, '🌤️', 'O ar seca: a umidade cai e a leitura volta ao normal, perto de 45 µg/m³.'], [12 * 3600, '🔁', 'Ligue a correção pela umidade e repita: a leitura corrigida fica dentro do limite, marcada como "suspeita (UR alta)".']] },
     { id: 'fds', titulo: '37 alarmes num fim de semana', vel: 3600, dur: 2 * DIA + 12 * 3600, inicio: 4 * DIA + 17 * 3600, aula: 'Aula 13',
       desc: 'Sábado e domingo, sem ninguém na obra. O I-2 oscila logo abaixo de 10 mm e o PZ-01 logo abaixo de 7 m, com o ruído normal dos instrumentos. Cada cruzamento do limite, para cima ou para baixo, vira uma notificação.',
-      passos: [[0, '📅', 'Sábado, 00:00. Ninguém na obra; as leituras seguem a cada 15 minutos.'], [DIA, '📱', 'Conte as notificações na aba Alarmes: sem histerese nem persistência, o celular do engenheiro não para — e nenhuma delas é um problema real.'], [2 * DIA, '😴', 'Na segunda, a equipe já não confia no painel. É assim que um alarme real se perde.'], [2 * DIA + 6 * 3600, '🔁', 'Ligue histerese e persistência na aba Alarmes e repita: as notificações caem para quase nenhuma, e o limite do projeto não mudou.']] },
+      passos: [[0, '📅', 'Sábado, 00:00. Ninguém na obra; as leituras seguem a cada 15 minutos.'], [DIA, '📱', 'Conte as notificações na aba Alarmes: sem histerese nem persistência, o celular do engenheiro não para — e nenhuma delas é um problema real.'], [2 * DIA, '😴', 'Na segunda, a equipe já não confia no painel. É assim que um alarme real se perde.'], [2 * DIA + 6 * 3600, '🔁', 'Ligue histerese e persistência na aba Alarmes e repita: as notificações caem a zero, e o limite do projeto não mudou.']] },
     { id: 'admin', titulo: 'A senha do gateway era admin', vel: 300, dur: 4 * 3600, aula: 'Aula 16',
       desc: 'Um robô na internet varre endereços em busca de painéis com senha de fábrica. Se entrar, publica leituras falsas do I-2 para esconder o recalque que está acontecendo.',
-      passos: [[0, '🤖', 'Um robô varre a internet procurando painéis web de gateways.'], [20 * 60, '🔑', 'Encontra o painel do GW-01 e tenta admin/admin.'], [35 * 60, '📡', 'Com a senha, lê a configuração do broker e conecta como o gateway.'], [50 * 60, '🎭', 'Publica leituras falsas no tópico do I-2 (cerca de 3 mm) logo depois de cada leitura real. O I-2 real sobe cerca de 0,65 mm por hora e passa do nível de atenção, mas o painel mostra o I-2 verde.'], [3 * 3600, '🔁', 'Na aba Segurança, ligue as proteções (ou só a regra de plausibilidade, na aba Alarmes) e repita o cenário.']] }
+      passos: [[0, '🤖', 'Um robô varre a internet procurando painéis web de gateways.'], [20 * 60, '🔑', 'Encontra o painel do GW-01 e tenta admin/admin.'], [35 * 60, '📡', 'Com a senha, lê a configuração do broker e conecta como o gateway.'], [50 * 60, '🎭', 'Publica leituras falsas no tópico do I-2 (cerca de 3 mm) logo depois de cada leitura real. O I-2 real sobe cerca de 0,65 mm por hora (ritmo exagerado, para caber nas 4 h do cenário) e passa do nível de atenção, mas a última leitura do painel é sempre a falsa, e o I-2 aparece verde.'], [3 * 3600, '🔁', 'Na aba Segurança, ligue as proteções (ou só a regra de plausibilidade, na aba Alarmes) e repita o cenário.']] }
   ];
   const C = Object.fromEntries(CENARIOS.map((c) => [c.id, c]));
 
@@ -196,7 +196,7 @@
       if (s.tipo === 'inclinometro') bruto = v / 500;
       else if (s.tipo === 'piezometro') bruto = 4 + 16 * v / 20;
       else if (s.tipo === 'temperatura') bruto = 100 * (1 + 0.00385 * v);
-      else if (s.tipo === 'acelerometro') bruto = v / 1000 * 2 * Math.PI * 12 / 9.81 * 10;
+      else if (s.tipo === 'acelerometro') bruto = v / 1000 * 2 * Math.PI * 12 / 9.81; // PPV (mm/s) a 12 Hz → aceleração de pico em g
       else bruto = v;
     }
     return { v, bruto, q, extra };
@@ -208,9 +208,9 @@
   const ROT = { normal: 'normal', atencao: 'atenção', alerta: 'alerta', alarme: 'alarme', mudo: 'sem dados' };
   const TARP = {
     normal: ['Leitura dentro do previsto', 'Rotina: leitura a cada 15 min, relatório semanal.', 'Técnico de instrumentação', '—'],
-    atencao: ['10 mm ou 0,5 mm/dia', 'Aumentar a frequência, inspecionar, avisar o projetista.', 'Engenheiro da obra', '24 h'],
-    alerta: ['14 mm ou 1,0 mm/dia', 'Preparar e iniciar o reforço previsto, restringir a frente.', 'Engenheiro + projetista', '12 h'],
-    alarme: ['18 mm', 'Paralisar a escavação na frente, executar a contingência, isolar a área.', 'Responsável técnico + Defesa Civil se preciso', 'imediato']
+    atencao: ['10 mm ou 0,5 mm/dia', 'Aumentar a frequência, inspecionar, avisar o projetista.', 'Engenheiro da obra', 'no mesmo dia'],
+    alerta: ['14 mm ou 1,0 mm/dia', 'Preparar e iniciar o reforço previsto, restringir a frente.', 'Engenheiro + projetista', '24 h'],
+    alarme: ['18 mm', 'Paralisar a escavação na frente, executar a contingência, isolar a área.', 'Responsável técnico', 'imediato']
   };
   const acaoDe = (s, n) => {
     if (n === 'mudo') return 'Verificar nó, bateria e rede; leitura manual se for sensor crítico.';
@@ -529,7 +529,7 @@
     $('voo-status').textContent = S.vooAnim != null ? 'Drone em voo (veja a aba Canteiro)…' : S.voou ? 'Voo de 16/11 processado: 46.900 m³ escavados (a planilha dizia 48.200).' : 'Último voo: 09/11.';
     $('btn-voar').disabled = S.voou || S.vooAnim != null;
     $('tb-bim').innerHTML = SENSORES.map((s) => { const n = nivTela(S.sen[s.id]); return `<tr><td>${s.id}</td><td>${esc(s.elem)}</td><td class="mono">${s.guid}</td><td><span class="niv ${n}">${ROT[n]}</span></td></tr>`; }).join('');
-    $('bars-avanco').innerHTML = SERVICOS.map((x) => { const ex = S.voou ? x[3] : x[3] * u.av / 40.75; return `<div class="bar"><span>${x[0]} <small>(peso ${x[1]}%)</small></span><span class="t"><i style="width:${ex}%" class="${ex < x[2] ? 'red' : ''}"></i></span><span class="mono">${fmt(ex, 0)}% / ${x[2]}%</span></div>`; }).join('') + '<p class="hint">Barra: executado; número: executado / previsto. Fontes: ' + SERVICOS.map((x) => x[0] + ' — ' + x[4]).join('; ') + '.</p>';
+    $('bars-avanco').innerHTML = SERVICOS.map((x) => { const ex = S.voou || x[4] === 'as-built' ? x[3] : x[3] * (u.av - 15) / (40.75 - 15); /* antes do voo, só os serviços medidos pelo voo recuam; Fundações (15 pontos, as-built) fica em 100% */ return `<div class="bar"><span>${x[0]} <small>(peso ${x[1]}%)</small></span><span class="t"><i style="width:${ex}%" class="${ex < x[2] ? 'red' : ''}"></i></span><span class="mono">${fmt(ex, 0)}% / ${x[2]}%</span></div>`; }).join('') + '<p class="hint">Barra: executado; número: executado / previsto. Fontes: ' + SERVICOS.map((x) => x[0] + ' — ' + x[4]).join('; ') + '.</p>';
   }
   function rSeguranca() {
     const on = Object.values(S.seg).filter(Boolean).length;

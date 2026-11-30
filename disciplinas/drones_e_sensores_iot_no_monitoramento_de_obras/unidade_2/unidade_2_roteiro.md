@@ -27,7 +27,7 @@ Professor: Afonso Cesar Lelis Brandão
 
 **[TELA]** Slide 4 — foto do topógrafo com o receptor GNSS: "18 cm de diferença na cota de um marco".
 
-> "Começo com uma cena que acontece muito. As 330 fotos do plano da Aula 4 viraram um modelo 3D lindo. Texturas nítidas, dá para ler a placa da obra, os prédios vizinhos perfeitos. Todo mundo na reunião adorou. Aí o topógrafo vai a campo e confere um marco de concreto no meio do terreno. Diferença na cota: 18 centímetros. O modelo está certo ou errado? Ele é coerente por dentro: as distâncias entre os objetos batem. Mas o conjunto está deslocado e levemente embarrigado. Hoje você vai entender como as fotos viram 3D, por que isso acontece e como evitar."
+> "Começo com uma cena que acontece muito. As 330 fotos do plano da Aula 4, voadas com o RTK do drone e ainda sem pontos de controle, viraram um modelo 3D lindo. Texturas nítidas, dá para ler a placa da obra, os prédios vizinhos perfeitos. Todo mundo na reunião adorou. Aí o topógrafo vai a campo e confere um marco de concreto no meio do terreno. Diferença na cota: 18 centímetros. O modelo está certo ou errado? Ele é coerente por dentro: as distâncias entre os objetos batem. Mas o conjunto está deslocado e levemente embarrigado. Hoje você vai entender como as fotos viram 3D, por que isso acontece e como evitar."
 
 ### 2. O princípio: interseção de raios e colinearidade (2:00 – 4:30)
 
@@ -35,7 +35,7 @@ Professor: Afonso Cesar Lelis Brandão
 
 Na tela (passo a passo do que clicar, na ordem):
 1. O slide abre com "Fotos que veem o ponto" em 4, "Erro na posição das câmeras" em 0 cm e o botão "Erro aleatório" aceso. O chip diz "Sem erro: os raios se cruzam no ponto verdadeiro". Apontar o ponto verde ("ponto verdadeiro") durante o primeiro parágrafo.
-2. Na fala "eu coloco erro na posição das câmeras, 60 centímetros", arrastar "Erro na posição das câmeras" até 60 cm, com "Erro aleatório" ainda aceso. O chip passa a "Aleatório: raios não se encontram (até 32 cm), ponto a 117 cm do verdadeiro" e aparece o círculo vermelho ("ponto calculado").
+2. Na fala "eu coloco erro na posição das câmeras, 60 centímetros", arrastar "Erro na posição das câmeras" até 60 cm, com "Erro aleatório" ainda aceso. O chip passa a "Aleatório: raios não se encontram (até 32 cm), ponto a 117 cm do verdadeiro" e o círculo vermelho ("ponto calculado") se afasta do ponto verde.
 3. Na fala "Agora eu mudo para erro sistemático", clicar em "Erro sistemático (viés)". O chip passa a "Viés: raios se cruzam bem (dispersão 0 cm), mas deslocados 70 cm: preciso, inexato".
 
 > "Fotogrametria é a ciência de obter medidas confiáveis a partir de fotografias. É a definição do livro de Coelho e Brito, Fotogrametria Digital, que é a bibliografia básica desta unidade. E o princípio é muito simples. Cada pixel de uma foto define um raio: uma reta que sai do centro da câmera e passa pelo ponto do terreno que aquele pixel enxerga. Uma foto só não basta, porque o ponto pode estar em qualquer lugar ao longo do raio. Mas se o mesmo ponto aparece em duas, três, quatro fotos, tiradas de posições diferentes, os raios se cruzam no espaço. E o cruzamento é o ponto em 3D."
@@ -52,13 +52,13 @@ Na tela (passo a passo do que clicar, na ordem):
 
 Na tela (passo a passo do que clicar, na ordem):
 1. O slide abre com "Sobreposição frontal sf" em 80% e "Sobreposição lateral sl" em 70%. Apontar no resultado "B = 70 × (1 − 0,80) = 14,0 m" e "Canteiro de 12 ha (400 × 300 m): 330 fotos" (as 330 fotos do gancho).
-2. Na fala "Umas 16 fotos", apontar "≈ 1 / [(1 − sf)(1 − sl)] = 16,7"; o mapa conta "em média, em 17 fotos (mínimo 6)".
+2. Na fala "Umas 17 fotos", apontar "≈ 1 / [(1 − sf)(1 − sl)] = 16,7"; o mapa conta "em média, em 17 fotos (mínimo 6)".
 3. Na fala "baixo para 50 e 40%", arrastar "Sobreposição frontal sf" até 50% e "Sobreposição lateral sl" até 40%. O mapa fica amarelo e laranja; o resultado passa a "em média, em 4 fotos (mínimo 2)", com a fórmula dando 3,3, e o canteiro cai para 78 fotos.
 4. Na fala "Volto para 80 e 70", levar os dois controles de volta a 80% e 70%.
 
-> "Na Aula 4, você calculou o espaçamento entre faixas a partir da sobreposição lateral; ao longo da faixa, a distância entre fotos, a base, é o lado da foto no sentido do voo vezes um menos a sobreposição frontal: no nosso voo, 70 vezes 0,2, 14 metros. No canteiro de 12 hectares, isso dá umas 11 faixas de 30 fotos: as 330 fotos do gancho. Agora a fotogrametria explica por que a gente insiste em 75 a 80% de frontal e 65 a 75% de lateral. O primeiro motivo é a multiplicidade. Em média, cada ponto aparece em um sobre o produto das partes que não se repetem: um sobre 0,2 vezes 0,3. Umas 16 fotos. Na tela, cada cor diz em quantas fotos aquele ponto aparece."
+> "Na Aula 4, você calculou o espaçamento entre faixas a partir da sobreposição lateral; ao longo da faixa, a distância entre fotos, a base, é o lado da foto no sentido do voo vezes um menos a sobreposição frontal: no nosso voo, 70 vezes 0,2, 14 metros. No canteiro de 12 hectares, isso dá umas 11 faixas de 30 fotos: as 330 fotos do gancho. Agora a fotogrametria explica por que a gente insiste em 75 a 80% de frontal e 65 a 75% de lateral. O primeiro motivo é a multiplicidade. Em média, cada ponto aparece em um sobre o produto das partes que não se repetem: um sobre 0,2 vezes 0,3. Umas 17 fotos. Na tela, cada cor diz em quantas fotos aquele ponto aparece."
 
-> "Agora olha o que acontece se eu economizo: baixo para 50 e 40%. O mapa vira amarelo e laranja, a média cai para umas 3 fotos e há faixas de pontos vistos em apenas duas. Com uma foto, não tem interseção; com duas, qualquer erro passa despercebido, e basta uma foto borrada para abrir um buraco no modelo. Mais raios por ponto é redundância. Volto para 80 e 70."
+> "Agora olha o que acontece se eu economizo: baixo para 50 e 40%. O mapa vira amarelo e laranja, a média cai para 3 ou 4 fotos e há faixas de pontos vistos em apenas duas. Com uma foto, não tem interseção; com duas, qualquer erro passa despercebido, e basta uma foto borrada para abrir um buraco no modelo. Mais raios por ponto é redundância. Volto para 80 e 70."
 
 **[TELA]** Slide 8 — a base efetiva: o mesmo ponto visto pelas fotos 1 e 2 e pelas fotos 1 e 5.
 
@@ -105,7 +105,7 @@ Na tela (passo a passo do que clicar, na ordem):
 
 > "Sem nenhum dos dois, além do deslocamento, aparece o efeito de domo. Pequenos erros na calibração da lente, que o ajustamento não consegue separar da forma do terreno, curvam o modelo como uma tigela virada. É típico de blocos com fotos todas verticais e paralelas — exatamente o voo em faixas que a gente planejou —, e foi bem descrito por James e Robson, num artigo de 2014 que está na lista de leituras."
 
-> "Olha em 3D. A superfície marrom é o terreno real; a malha azul é o modelo fotogramétrico, com os desvios verticais exagerados 60 vezes. Sem pontos de controle, a malha está acima do terreno e curvada no centro: no marco central, 18 centímetros; nos cantos, 8. É o nosso gancho. Clico em 'Com GCP': a malha desce e se aproxima do terreno; sobra um domo pequeno. E em 'GCP mais oblíquas': as fotos inclinadas travam a calibração da lente e o domo praticamente some."
+> "Olha em 3D. A superfície marrom é o terreno real; a malha azul é o modelo fotogramétrico, com os desvios verticais exagerados 60 vezes. Sem pontos de controle, mesmo com o RTK do drone, a malha está acima do terreno e curvada no centro: no marco central, 18 centímetros; nos cantos, 8. É o nosso gancho. Clico em 'Com GCP': a malha desce e se aproxima do terreno; sobra um domo pequeno. E em 'GCP mais oblíquas': as fotos inclinadas travam a calibração da lente e o domo praticamente some."
 
 > "Na prática, como colocar fotos oblíquas no voo? Duas formas comuns: uma segunda passada em grade cruzada, com a câmera inclinada uns 20 a 30 graus, ou algumas fotos inclinadas ao redor da área, no fim do voo. Custa alguns minutos de bateria e economiza muita dor de cabeça no processamento."
 
@@ -122,9 +122,9 @@ Na tela (passo a passo do que clicar, na ordem):
 Na tela (passo a passo do que clicar, na ordem):
 1. O slide abre com o botão "Só nos 4 cantos" aceso. Na fala "o checkpoint do meio lê quase 19 centímetros", apontar o rótulo "18,8 cm" no checkpoint branco do centro e o chip "Só nos 4 cantos · pior checkpoint: 18,8 cm".
 2. Na fala "Concentrados num lado", clicar em "Concentrados num lado": o lado oposto fica vermelho e o chip passa a "Concentrados num lado · pior checkpoint: 15,7 cm".
-3. Na fala "Agora, seis pontos no perímetro e no interior", clicar em "6: perímetro + interior": tudo verde, e o chip passa a "6: perímetro + interior · pior checkpoint: 4,7 cm".
+3. Na fala "Agora, seis pontos no perímetro e no interior", clicar em "6: perímetro + interior": quase tudo verde (sobra amarelo e laranja no meio dos lados), e o chip passa a "6: perímetro + interior · pior checkpoint: 4,7 cm".
 
-> "E onde colocar os GCPs? Olha o mapa de 20 hectares; a cor mostra o erro vertical esperado — o modelo fica bem amarrado perto dos GCPs e solto longe deles. Modelo de erro ilustrativo, só para comparar. Com quatro GCPs só nos cantos, o centro fica vermelho: o checkpoint do meio lê quase 19 centímetros. Concentrados num lado, o lado oposto fica solto. Agora, seis pontos no perímetro e no interior: tudo verde. A regra: GCPs no perímetro e no interior, cobrindo também os pontos altos e baixos, e checkpoints independentes espalhados pela área. Com georreferenciamento direto, os GCPs podem ser poucos. Os checkpoints, nunca zero."
+> "E onde colocar os GCPs? Olha o mapa de 20 hectares; a cor mostra o erro vertical esperado — o modelo fica bem amarrado perto dos GCPs e solto longe deles. Modelo de erro ilustrativo, só para comparar. Com quatro GCPs só nos cantos, o centro fica vermelho: o checkpoint do meio lê quase 19 centímetros. Concentrados num lado, o lado oposto fica solto. Agora, seis pontos no perímetro e no interior: quase tudo verde, e o pior checkpoint cai para menos de 5 centímetros. Repare que ainda sobra amarelo no meio dos lados, longe dos alvos: é ali que entraria um sétimo ponto. A regra: GCPs no perímetro e no interior, cobrindo também os pontos altos e baixos, e checkpoints independentes espalhados pela área. Com georreferenciamento direto, os GCPs podem ser poucos. Os checkpoints, nunca zero."
 
 ### 7. O processamento no OpenDroneMap e no Metashape (14:00 – 16:15)
 
@@ -195,7 +195,7 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "Agora eu agrupo os satélites num canto", clicar em "Agrupados (ao lado de um prédio)": os satélites migram para um lado, metade do céu fica cinza ("céu bloqueado pelo prédio") e o resultado passa a "PDOP = 7,8" (σ ≈ 15,6 m).
 3. Na fala "Com PDOP 2 e erro de 2 metros", clicar de volta em "Bem espalhados" e apontar "σposição ≈ 2,0 × 2,0 m = 4,0 m". O controle de erro fica em 2,0 m.
 
-> "E a geometria dos satélites multiplica tudo. O desvio da posição é, aproximadamente, o PDOP vezes o erro de cada pseudodistância. PDOP é a diluição da precisão. Olha o céu simulado: com os satélites bem espalhados, o PDOP fica perto de 2. Agora eu agrupo os satélites num canto, como acontece ao lado de um prédio alto: o PDOP passa de 6. Com PDOP 2 e erro de 2 metros por pseudodistância, a posição autônoma erra uns 4 metros. Por isso o GNSS de navegação do drone serve para voar, mas não para medir."
+> "E a geometria dos satélites multiplica tudo. O desvio da posição é, aproximadamente, o PDOP vezes o erro de cada pseudodistância. PDOP é a diluição da precisão. Olha o céu simulado: com os satélites bem espalhados, o PDOP fica perto de 2. Agora eu agrupo os satélites num canto, como acontece ao lado de um prédio alto: o PDOP vai a quase 8. Com PDOP 2 e erro de 2 metros por pseudodistância, a posição autônoma erra uns 4 metros. Por isso o GNSS de navegação do drone serve para voar, mas não para medir."
 
 **[TELA]** Slide 8 — dois cuidados brasileiros: a anomalia equatorial e o canteiro como ambiente de multicaminho.
 
@@ -203,7 +203,7 @@ Na tela (passo a passo do que clicar, na ordem):
 
 ### 4. Posicionamento relativo: RTK e PPK (6:45 – 9:45)
 
-**[TELA]** Slide 9 — base e rover observando os mesmos satélites; FIX × FLOAT.
+**[TELA]** Slide 9 — FIX × FLOAT e a calculadora 8 mm + 1 ppm (precisão do RTK × distância à base).
 
 Na tela (passo a passo do que clicar, na ordem):
 1. A calculadora abre com "Distância do rover à base" em 12 km. O primeiro parágrafo é dito sem mexer no controle.
@@ -319,7 +319,7 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "Se eu levo o prédio para o nadir", arrastar "Distância ao centro da foto" até 0 m: "Topo projetado 0,0 m".
 3. Na fala "se eu afasto e aumento a altura do prédio", arrastar "Distância ao centro da foto" até 60 m e "Altura do prédio" até 40 m: "Topo projetado 40,0 m".
 4. Na fala "Volto para o nosso prédio", voltar "Altura do prédio" a 30 m e "Distância ao centro da foto" a 40 m (17,1 m de novo).
-5. Na fala "Agora eu clico em Ortorretificar", clicar em "Ortorretificar": o raio verde desce reto, o resultado cai a "0,0 m" e a linha de baixo acrescenta "ortorretificado: Δ = 0".
+5. Na fala "Agora eu clico em Ortorretificar", clicar em "Ortorretificar": o raio verde desce reto, o resultado cai a "0,0 m" e a linha de baixo acrescenta "ortorretificado: δ = 0".
 
 > "Agora uma pergunta que parece boba: uma foto aérea vertical é um mapa? Não é. À esquerda, a vista lateral: a câmera a 100 metros de altura e um prédio de 30 metros, a 40 metros do nadir, que é o ponto bem embaixo da câmera. A câmera fotografa em perspectiva central: todos os raios passam pelo centro da lente. O raio azul vai até a base do prédio. O raio vermelho passa pelo topo e, prolongado até o chão, cai mais longe. Na foto, o telhado aparece deslocado para fora. Quanto? A fórmula está na tela: R vezes h, dividido por H menos h. Quarenta vezes 30, dividido por 70: uns 17 metros no terreno. É o deslocamento devido ao relevo."
 
@@ -388,9 +388,9 @@ Na tela (passo a passo do que clicar, na ordem):
 
 ### 6. Abrindo os produtos no QGIS (12:45 – 14:45)
 
-**[TELA]** Slide 14 — tela do QGIS com um modelo digital de terreno sombreado.
+**[TELA]** Slide 14 — tela do QGIS com um MDT em tons de cinza (interface em alemão).
 
-> "E onde se analisa tudo isso? A ementa sugere o QGIS, que é livre e roda em qualquer computador. Ele abre, no mesmo projeto, o ortomosaico e o MDS ou MDT como camadas raster, e a nuvem LAS ou LAZ como camada de nuvem de pontos, inclusive em 3D. O fluxo básico tem cinco passos. Primeiro, definir o sistema de referência do projeto — por exemplo, SIRGAS 2000, UTM 23 Sul. Segundo, aplicar o sombreamento, o hillshade, ao MDT, para enxergar o relevo como na tela. Terceiro, medir distâncias e áreas sobre o ortomosaico. Quarto, traçar perfis com a ferramenta de perfil de elevação. E quinto, usar a calculadora raster para fazer o MDS menos o MDT."
+> "E onde se analisa tudo isso? A ementa sugere o QGIS, que é livre e roda em qualquer computador. Ele abre, no mesmo projeto, o ortomosaico e o MDS ou MDT como camadas raster, e a nuvem LAS ou LAZ como camada de nuvem de pontos, inclusive em 3D. O fluxo básico tem cinco passos. Primeiro, definir o sistema de referência do projeto — por exemplo, SIRGAS 2000, UTM 23 Sul. Segundo, aplicar o sombreamento, o hillshade, ao MDT: na tela, o MDT está só em tons de cinza, mais claro onde é mais alto; com o sombreamento, o relevo salta aos olhos. Terceiro, medir distâncias e áreas sobre o ortomosaico. Quarto, traçar perfis com a ferramenta de perfil de elevação. E quinto, usar a calculadora raster para fazer o MDS menos o MDT."
 
 > "Um aviso prático: ortomosaico é arquivo grande. Os 12 hectares da Aula 4, com GSD de 1,92 centímetro, dão uns 325 milhões de pixels: cerca de 1 gigabyte sem compressão. Use GeoTIFF compactado e crie pirâmides, senão o QGIS vai sofrer."
 
@@ -559,11 +559,11 @@ Na tela (passo a passo do que clicar, na ordem):
 
 Atenção: o drone só avança enquanto a aba "Canteiro" está aberta; se voltar à aba "Drone e BIM" antes de ele sumir, o aviso fica em "Drone em voo (veja a aba Canteiro)…". O botão funciona uma vez: para repetir, clicar em "Reiniciar" ou sair do slide e voltar (o simulador reinicia sozinho, de novo com o último voo em 09/11).
 
-> "Agora, a mesma conta numa obra que acompanha a disciplina inteira: a Torre A, no simulador. Estou na aba Drone e BIM. Antes do voo desta semana, o último levantamento é o de 9 de novembro: 44.600 metros cúbicos escavados e 38,7% de avanço medido, contra 45% previstos na curva S. IDP de 0,86. E repare no indicador em vermelho: na reunião, alguém disse que a obra estava com 62%."
+> "Agora, a mesma conta numa obra que acompanha a disciplina inteira: a Torre A, no simulador. Estou na aba Drone e BIM. Antes do voo desta semana, o último levantamento é o de 9 de novembro: 44.600 metros cúbicos escavados e 38,7% de avanço medido, contra 45% previstos na curva S, aquela curva do avanço acumulado planejado que você viu na Aula 1. IDP de 0,86: é o índice de desempenho de prazo, o valor agregado dividido pelo valor planejado; abaixo de 1, obra atrasada. E repare no indicador em vermelho: na reunião, alguém disse que a obra estava com 62%."
 
-> "Clico em Voar e processar o voo desta semana. O simulador me leva para a planta do canteiro, e o drone varre a obra em faixas paralelas, como no plano de voo da Aula 4. Volto à aba Drone e BIM. Linha nova no topo da tabela: 16 de novembro, GSD de 2,1 centímetros por pixel, 6 pontos de controle e RMSE de 2,3 centímetros. Volume escavado: 46.900 metros cúbicos. Os mesmos 46.900 do começo da aula; a planilha da obra dizia 48.200."
+> "Clico em Voar e processar o voo desta semana. O simulador me leva para a planta do canteiro, e o drone varre a obra em faixas paralelas, como no plano de voo da Aula 4. Volto à aba Drone e BIM. Linha nova no topo da tabela: 16 de novembro, GSD de 2,1 centímetros por pixel, 6 pontos de controle e RMSE de 2,3 centímetros. Volume escavado: 46.900 metros cúbicos. Repare na coincidência com os números do começo da aula, mas a situação aqui é outra: na Torre A, os 48.200 não vieram de um segundo voo, vieram da planilha da obra."
 
-> "E repare na diferença entre os dois números. Os 46.900 saem de um voo com data, GSD, pontos de controle e erro conhecidos: dá para refazer a conta e auditar. A planilha preenchida de memória não tem nada disso. Com o voo, o avanço medido sobe para 40,8%, o valor agregado vai a 8,15 milhões de reais e o IDP melhora para 0,91. Ainda abaixo de 1: a obra continua atrasada, só que agora a gente sabe quanto, e com que exatidão. Nas barras, cada serviço com o executado contra o previsto: a estrutura está em 50% para 55% previstos. É assim que o número do drone entra no controle da obra."
+> "E repare na diferença entre os dois números. Os 46.900 saem de um voo com data, GSD, pontos de controle e erro conhecidos: dá para refazer a conta e auditar. A planilha preenchida de memória não tem nada disso. Com o voo, o avanço medido sobe para 40,8%, o valor agregado, que é o valor orçado do que já foi executado, vai a 8,15 milhões de reais e o IDP melhora para 0,91. Ainda abaixo de 1: a obra continua atrasada, só que agora a gente sabe quanto, e com que exatidão. E o IDC, o índice de desempenho de custo, que é o valor agregado dividido pelo custo real, está em 0,95: cada real gasto agregou 95 centavos. Nas barras, cada serviço com o executado contra o previsto: a estrutura está em 50% para 55% previstos. É assim que o número do drone entra no controle da obra."
 
 ### 9. Atividade, fechamento da unidade e prévia da Unidade 3 (16:45 – 18:50)
 

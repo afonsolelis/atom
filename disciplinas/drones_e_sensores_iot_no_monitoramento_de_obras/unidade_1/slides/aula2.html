@@ -244,7 +244,7 @@
             <li><strong>Distância focal:</strong> com a altura, define o GSD (Aula 4).</li>
             <li><strong>Obturador:</strong> alterne os modos na simulação.</li>
           </ul>
-          <p class="mini">Mecânico (global): o quadro todo de uma vez. Eletrônico (<em>rolling</em>): linhas em sequência; com o drone andando, a imagem sai torta. Para precisão, prefira o mecânico, ou voe mais devagar e deixe o software corrigir.</p>
+          <p class="mini">Mecânico (ou eletrônico global): o quadro todo de uma vez. Eletrônico <em>rolling shutter</em>: linhas em sequência; com o drone andando, a imagem sai torta. Para precisão, prefira o mecânico, ou voe mais devagar e deixe o software corrigir.</p>
         </div>
       </div>
     </div>
@@ -356,7 +356,7 @@
           <tr><td><b>Terraplenagem ou rodovia de centenas de hectares</b></td><td>asa fixa ou VTOL</td><td>RGB</td></tr>
           <tr><td><b>Terreno natural sob mata</b></td><td>multirrotor ou VTOL</td><td>LiDAR</td></tr>
           <tr><td><b>Descolamento e infiltração em fachada</b></td><td>multirrotor</td><td>térmica + câmera de zoom</td></tr>
-          <tr><td><b>Recuperação vegetal de taludes</b></td><td>multirrotor ou asa fixa</td><td>multiespectral</td></tr>
+          <tr><td><b>Recuperação vegetal de taludes</b></td><td>multirrotor ou VTOL</td><td>multiespectral</td></tr>
         </tbody>
       </table>
       <div class="callout-azul"><p style="margin:0"><strong>Comprar ou contratar?</strong> Quem mede volume toda semana em vários canteiros justifica ter o seu multirrotor RGB. LiDAR, térmica de alta resolução e VTOL para rodovia costumam ser <strong>contratados por campanha</strong>. A decisão segue a frequência de uso e a capacidade de cumprir as exigências regulatórias (Aula 3).</p></div>
@@ -566,7 +566,7 @@
     const { ctx } = canvas2d(host);
     let rolling = false, t0 = 0;
     const btns = botoes(host, [
-      ['Global (mecânico)', () => { rolling = false; sel(0); t0 = lp.t; }, true],
+      ['Mecânico ou global', () => { rolling = false; sel(0); t0 = lp.t; }, true],
       ['Rolling shutter (eletrônico)', () => { rolling = true; sel(1); t0 = lp.t; }]
     ]);
     const sel = (i) => btns.forEach((b, k) => b.classList.toggle('on', k === i));

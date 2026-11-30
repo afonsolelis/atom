@@ -168,7 +168,7 @@ Ligando cada elemento a uma atividade do cronograma, temos o **BIM 4D**: o model
 
 ### BIM na administração pública e a ISO 19650
 
-No Brasil, a **Estratégia BIM BR** (Decreto nº 9.983/2019) organiza a disseminação do BIM, e o **Decreto nº 10.306/2020** tornou seu uso obrigatório, em fases, nas obras federais abrangidas: desde 2021, nos projetos; desde 2024, também na **execução** — orçamentação, **planejamento e controle** da obra e atualização do modelo **as-built**; a partir de 2028, na gestão pós-obra. A Lei nº 14.133/2021 (art. 19, § 3º) manda adotar o BIM preferencialmente nas licitações de obras, quando adequado ao objeto.
+No Brasil, a **Estratégia BIM BR**, hoje regida pelo Decreto nº 11.888/2024 (que substituiu o Decreto nº 9.983/2019, revogado), organiza a disseminação do BIM, e o **Decreto nº 10.306/2020** tornou seu uso obrigatório, em fases, nas obras federais abrangidas: desde 2021, nos projetos; desde 2024, também na **execução** — orçamentação, **planejamento e controle** da obra e atualização do modelo **as-built**; a partir de 2028, na gestão pós-obra. A Lei nº 14.133/2021 (art. 19, § 3º) manda adotar o BIM preferencialmente nas licitações de obras, quando adequado ao objeto.
 
 A série **ISO 19650** trata da gestão da informação com BIM e tem como conceito central o **ambiente comum de dados** (CDE): cada arquivo passa por estados controlados — em elaboração, compartilhado, publicado e arquivado. Leitura de sensor, ortomosaico e nuvem de pontos também são informação da obra: precisam de dono, versão e estado.
 
@@ -291,11 +291,11 @@ Roteiro sintético da videoaula, em tópicos e falas-guia, com foco na aplicaç�
 
 ## Aula 15 — Segurança do trabalho, NR-18 e tecnologia para prevenção
 
-> Terça-feira, 10h. O anemômetro da grua marca rajadas de 13 m/s, mas o operador não tem o número na cabine e continua içando fôrmas. Na rampa da escavação, um caminhão dá ré com o alarme sonoro desligado "porque incomodava a vizinhança" e passa a meio metro de um ajudante. No 9º pavimento, falta um trecho de guarda-corpo retirado para passar material. Nenhum desses riscos é novo — a **NR-18** trata de todos eles. O que mudou é que hoje temos sensores, câmeras e drones capazes de **ver o risco antes do acidente**. Nesta aula, você vai ligar a norma à tecnologia, sem esquecer os limites de cada uma.
+> Terça-feira, 10h. O anemômetro da grua marca rajadas de 13 m/s, mas o número só aparece no visor da cabine: o operador, concentrado na carga, não repara e continua içando fôrmas. Na rampa da escavação, um caminhão dá ré com o alarme sonoro desligado "porque incomodava a vizinhança" e passa a meio metro de um ajudante. No 9º pavimento, falta um trecho de guarda-corpo retirado para passar material. Nenhum desses riscos é novo — a **NR-18** trata de todos eles. O que mudou é que hoje temos sensores, câmeras e drones capazes de **ver o risco antes do acidente**. Nesta aula, você vai ligar a norma à tecnologia, sem esquecer os limites de cada uma.
 
 ### A NR-18 hoje: estrutura e o PGR
 
-A **NR-18 — Segurança e Saúde no Trabalho na Indústria da Construção** teve a redação reformulada pela Portaria SEPRT nº 3.733/2020, em vigor desde 2021, com alterações posteriores. O texto vigente é organizado por temas: responsabilidades, **Programa de Gerenciamento de Riscos (PGR)**, áreas de vivência, instalações elétricas, etapas de obra, escadas e rampas, **proteção contra quedas de altura** (18.9), **máquinas, equipamentos e ferramentas** (18.10), movimentação de materiais e pessoas, andaimes, **sinalização** (18.13) e capacitação.
+A **NR-18 — Segurança e Saúde no Trabalho na Indústria da Construção** teve a redação reformulada pela Portaria SEPRT nº 3.733/2020, em vigor desde 3 de janeiro de 2022, com alterações posteriores. O texto vigente é organizado por temas: responsabilidades, **Programa de Gerenciamento de Riscos (PGR)**, áreas de vivência, instalações elétricas, etapas de obra, escadas e rampas, **proteção contra quedas de altura** (18.9), **máquinas, equipamentos e ferramentas** (18.10), movimentação de materiais e pessoas, andaimes, **sinalização** (18.13) e capacitação.
 
 O **PGR** substituiu o antigo PCMAT. É obrigatório nos canteiros, contemplando os riscos ocupacionais e suas medidas de prevenção (item 18.4.1); é elaborado por profissional legalmente habilitado em segurança do trabalho (18.4.2) e, além do exigido pela NR-01, contém os projetos dos sistemas de proteção coletiva e, quando aplicável, dos sistemas de proteção individual contra quedas, e a relação dos EPI (18.4.3). E deve estar **atualizado conforme a etapa** da obra (18.4.3.1) — exatamente o que um sistema de monitoramento ajuda a manter.
 
@@ -309,7 +309,7 @@ A tecnologia entra **dentro** dessa hierarquia: um sensor não substitui o guard
 
 ### A NR-18 já exige sensores: máquinas e gruas
 
-Parte dos dispositivos que a norma pede já é sensoriamento. Máquinas autopropelidas devem ter retrovisores e **alarme sonoro acoplado ao câmbio** na marcha a ré (18.10.1.6, alínea f). Equipamentos de guindar têm **limitador de carga ou de momento** com alarme sonoro. E a **grua** deve dispor de **anemômetro** e de dispositivo automático com alarme sonoro que indique **ventos acima de 42 km/h** (18.10.1.33, j); acima desse valor, o trabalho exige análise de risco e permissão de trabalho, e **acima de 72 km/h a operação é proibida** (18.10.1.34). Conectados à plataforma IoT (Aulas 11 e 12), esses sinais deixam de ser locais: o anemômetro aparece no painel da Aula 13, com histórico e alerta ao encarregado.
+Parte dos dispositivos que a norma pede já é sensoriamento. Máquinas autopropelidas devem ter retrovisores e **alarme sonoro acoplado ao câmbio** na marcha a ré (18.10.1.6, alínea f). Equipamentos de guindar têm **limitador de carga ou de momento** com alarme sonoro. E a **grua** deve dispor de **anemômetro** que indique a velocidade do vento no interior da cabine (18.10.1.26, b) e de dispositivo automático com alarme sonoro que indique **ventos acima de 42 km/h** (18.10.1.33, j); acima desse valor, o trabalho exige análise de risco e permissão de trabalho, e **acima de 72 km/h a operação é proibida** (18.10.1.34). Conectados à plataforma IoT (Aulas 11 e 12), esses sinais deixam de ser locais: o anemômetro aparece no painel da Aula 13, com histórico e alerta ao encarregado.
 
 ![Mastro alaranjado de uma grua torre montado no poço de uma edificação em construção, visto de baixo, com trabalhadores de capacete e colete de alta visibilidade ao lado](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Tower_crane_at_a_building_construction_site_in_Taichung_2023-05-13_01.jpg/1280px-Tower_crane_at_a_building_construction_site_in_Taichung_2023-05-13_01.jpg)
 
@@ -391,7 +391,7 @@ Roteiro sintético da videoaula, em tópicos e falas-guia, com foco na aplicaç�
 
 **[TELA]** Slides 1–3 — capa, sumário e a terça-feira dos três riscos.
 
-> "Rajada de 13 metros por segundo na grua, e o operador sem o número na cabine. Um caminhão de ré com o alarme desligado. Um trecho de guarda-corpo retirado no nono pavimento. A NR-18 trata de todos. Hoje, a tecnologia que ajuda a ver o risco antes do acidente."
+> "Rajada de 13 metros por segundo na grua, e o número só no visor da cabine. Um caminhão de ré com o alarme desligado. Um trecho de guarda-corpo retirado no nono pavimento. A NR-18 trata de todos. Hoje, a tecnologia que ajuda a ver o risco antes do acidente."
 
 ### 2. Desenvolvimento — parte 1
 
@@ -413,7 +413,7 @@ Roteiro sintético da videoaula, em tópicos e falas-guia, com foco na aplicaç�
 
 ### 5. Encerramento
 
-**[TELA]** Slides 17–20 — laboratório, atividade, pontos-chave e encerramento. Slide 17 — laboratório no simulador da obra Torre A: a rajada no anemômetro AN-01 passa de 35 e de 42 km/h, e cada notificação chega com a ação do TARP.
+**[TELA]** Slides 17–20 — laboratório, atividade, pontos-chave e encerramento. Slide 17 — laboratório no simulador da obra Torre A: a rajada no anemômetro AN-01 passa de 30 e de 42 km/h, e cada notificação chega com a ação do TARP.
 
 > "Câmeras, crachás e sensores protegem pessoas, mas também coletam dados delas e abrem portas para invasores. Na última aula, LGPD e cibersegurança em IoT, e o fechamento da disciplina. Te espero na Aula 16!"
 

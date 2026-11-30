@@ -216,7 +216,7 @@
       <h2>Meça no local e consulte as fontes oficiais</h2>
       <div class="dupla-fotos">
         <figure class="figura">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Windsock_Hodenhagen_Aerodrome_2013.jpg/1280px-Windsock_Hodenhagen_Aerodrome_2013.jpg" alt="Biruta listrada de vermelho e branco, quase toda inflada pelo vento, no alto de um mastro em um aeródromo, com céu azul ao fundo" loading="lazy">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Windsock_Hodenhagen_Aerodrome_2013.jpg/1280px-Windsock_Hodenhagen_Aerodrome_2013.jpg" alt="Biruta listrada de laranja e branco, quase toda inflada pelo vento, no alto de um mastro em um aeródromo, com céu azul ao fundo" loading="lazy">
           <figcaption>Biruta quase toda inflada: vento considerável.</figcaption>
           <p class="credito">Foto: Olaf Oliviero Riemer — Wikimedia Commons (CC BY-SA 3.0)</p>
         </figure>
@@ -230,7 +230,7 @@
           <p>Não passe de <strong>⅔ do limite de resistência ao vento</strong> do fabricante.</p>
           <p><strong>REDEMET</strong> (DECEA): <strong>METAR</strong>, o boletim, e <strong>TAF</strong>, a previsão dos aeródromos próximos.</p>
           <p><strong>INMET</strong>: previsão do tempo.</p>
-          <p class="mini">E lembre: o anemômetro mede no chão. A conta para 70 m vem no slide 17.</p>
+          <p class="mini">E lembre: o anemômetro mede perto do chão; a referência da conta é o vento a 10 m (METAR do aeródromo próximo ou anemômetro num mastro ou na laje). A conta para 70 m vem no slide 17.</p>
         </div>
       </div>
     </div>
@@ -804,7 +804,7 @@
       ctx.fillStyle = vz(70) > 8 ? '#FF8A1F' : '#95DE68'; ctx.font = '800 15px Montserrat, Arial'; ctx.textAlign = 'center';
       ctx.fillText('a 70 m: ' + fmt(vz(70), 1) + ' m/s', xd, yd + 18);
       ctx.fillStyle = '#fff'; ctx.font = '700 13px Montserrat, Arial'; ctx.textAlign = 'left';
-      ctx.fillText('No chão (10 m): ' + fmt(v10, 1) + ' m/s · velocidade do vento (m/s) em cada altura', gx, 34);
+      ctx.fillText('Referência (10 m): ' + fmt(v10, 1) + ' m/s · velocidade do vento (m/s) em cada altura', gx, 34);
     });
     return { start: lp.start, stop: lp.stop };
   });
@@ -900,9 +900,10 @@
       [0, 6, 12, 18, 24].forEach((h) => ctx.fillText(h === 18 ? '18h · pôr do sol' : h + 'h', HX(h), fy + fh + 15));
       const hora = (t * 2) % 24, risco = hora >= 19 || hora < 1;
       ctx.fillStyle = '#F2CB0A'; ctx.fillRect(HX(hora) - 1.5, fy - 4, 3, fh + 8);
-      const rtk = risco ? 'RTK: FLOAT (sem fixar)' : (tempestade && atual[12] >= 5 ? 'RTK: instável (Kp alto)' : 'RTK: FIX');
+      const kpAlto = tempestade && Math.max(...atual) >= 5;
+      const rtk = risco ? 'RTK: FLOAT (sem fixar)' : (kpAlto ? 'RTK: instável (Kp alto)' : 'RTK: FIX');
       ctx.font = '800 15px Montserrat, Arial'; ctx.textAlign = 'left';
-      ctx.fillStyle = risco || (tempestade && atual[12] >= 5) ? '#FF8A1F' : '#95DE68';
+      ctx.fillStyle = risco || kpAlto ? '#FF8A1F' : '#95DE68';
       ctx.fillText(fmt(Math.floor(hora)) + 'h · ' + rtk, gx, fy + fh + 42);
     });
     return { start: lp.start, stop: lp.stop };

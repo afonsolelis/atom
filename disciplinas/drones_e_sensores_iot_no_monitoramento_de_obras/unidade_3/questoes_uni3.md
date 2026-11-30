@@ -79,7 +79,7 @@ e) As asserções I e II são proposições falsas.
 >
 > **porque**
 >
-> **Razão II:** Num nó sensor que lê e transmite a cada 15 minutos, o período de sono ocupa quase todo o ciclo, de modo que o consumo durante o sono governa a autonomia da bateria.
+> **Razão II:** Num nó sensor que lê e transmite a cada 15 minutos, o período de sono ocupa quase todo o ciclo, de modo que uma corrente de sono de miliamperes, em vez de microamperes, passa a dominar o consumo e reduz a autonomia de anos para semanas.
 
 A respeito dessas asserções, assinale a opção correta:
 
@@ -352,7 +352,7 @@ e) Incorreta. As duas proposições são verdadeiras.
 a) Incorreta. A Asserção é falsa: placas de desenvolvimento costumam consumir miliamperes em sono.
 b) Incorreta. A Asserção é falsa.
 c) Incorreta. A Asserção é falsa e a Razão é verdadeira.
-d) Correta! A Asserção é falsa: o chip ESP32 em sono profundo consome da ordem de 10 µA, mas placas de desenvolvimento comuns gastam miliamperes por causa do regulador de tensão e do conversor USB — e a autonomia cai de anos para semanas. A Razão é verdadeira: o sono ocupa quase todo o ciclo, e por isso é o consumo em sono que governa a autonomia.
+d) Correta! A Asserção é falsa: o chip ESP32 em sono profundo consome da ordem de 10 µA, mas placas de desenvolvimento comuns gastam miliamperes por causa do regulador de tensão e do conversor USB — e a autonomia cai de anos para semanas. A Razão é verdadeira: o sono ocupa quase todo o ciclo; se a placa dorme a miliamperes, e não a microamperes, é essa parcela que passa a dominar o consumo, mesmo que a carga gasta acordado continue a mesma.
 e) Incorreta. A Razão é verdadeira.
 
 ### 6. Feedback

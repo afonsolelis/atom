@@ -152,7 +152,7 @@ Na tela (passo a passo do que clicar, na ordem):
 
 > "Na medição do mês 5, o drone mediu 39 mil metros cúbicos escavados, de um total de 60 mil: 65% da terraplenagem. A medição de campo indicou 40% da contenção, 20% das fundações e a estrutura ainda não começou. O avanço físico: 0,30 vezes 0,65, mais 0,20 vezes 0,40, mais 0,25 vezes 0,20, mais zero. Dá 0,195 mais 0,08 mais 0,05: 0,325, ou 32 e meio por cento. O VA: 0,325 vezes 4 milhões, 1 milhão e 300 mil reais."
 
-> "O cronograma previa 37 e meio por cento: VP de 1 milhão e 500 mil. O financeiro informou CR de 1 milhão e 450 mil. IDP: 1,3 dividido por 1,5, aproximadamente 0,87. IDC: 1,3 dividido por 1,45, aproximadamente 0,90. ENT: 4 milhões dividido por 0,90, cerca de 4 milhões e 460 mil."
+> "O cronograma previa 37 e meio por cento: VP de 1 milhão e 500 mil. O financeiro informou CR de 1 milhão e 450 mil. IDP: 1,3 dividido por 1,5, aproximadamente 0,87. IDC: 1,3 dividido por 1,45, aproximadamente 0,90. ENT: 4 milhões dividido pelo IDC — sem arredondar, 0,897 —, cerca de 4 milhões e 460 mil."
 
 > "Agora a resposta ao cliente, em duas frases. 'A obra está atrasada: agregamos 87% do valor que deveríamos ter agregado até hoje. E estamos acima do custo: cada real gasto agregou 90 centavos de obra; mantido esse desempenho, o custo final ficaria cerca de 460 mil reais acima do orçamento.' Isso é muito diferente de 'está mais ou menos em dia'."
 
@@ -170,7 +170,7 @@ Na tela (passo a passo do que clicar, na ordem):
 
 Na tela (passo a passo do que clicar, na ordem):
 1. O simulador abre reiniciado na aba "Canteiro", com o relógio em "07:00" e a velocidade em "1 s = 5 min" (não mudar). Na fala "Clico em Iniciar": clicar em "Iniciar" (o botão passa a "Pausar"); os pontos azuis ("pacote no ar") saem dos sensores rumo ao GW-01, no topo da grua.
-2. Na fala "Clico no I-2": clicar no ponto "I-2" da planta, na cortina, do lado do prédio vizinho. No painel "Sensor — Inclinômetro I-2", esperar a "Última leitura" aparecer (cerca de 8,6 mm, nível "normal") e apontar a linha "Limites: 10,0 · 14,0 · 18,0 mm" e a linha "Ação (TARP)" (hoje, a rotina).
+2. Na fala "Clico no I-2": clicar no ponto "I-2" da planta, na cortina, do lado do prédio vizinho. No painel "Sensor Inclinômetro I-2", esperar a "Última leitura" aparecer (cerca de 8,6 mm, nível "normal") e apontar a linha "Limites: 10,0 · 14,0 · 18,0 mm" e a linha "Ação (TARP)" (hoje, a rotina).
 3. Na fala "Na aba Leituras": clicar na aba "Leituras"; no filtro "Sensor", escolher "I-2"; apontar as colunas "Medição (UTC)", "Bruto" e "Engenharia" da linha mais recente, no topo.
 4. Na fala "E na aba Drone e BIM": clicar na aba "Drone e BIM"; apontar os indicadores "Avanço medido: 38,7%", "Previsto (curva S): 45,0%", "Dito na reunião: 62%" e "IDP = VA/VP: 0,86"; descer até "Avanço físico ponderado" e mostrar as barras de Fundações, Estrutura, Alvenaria e Instalações (executado / previsto).
 5. Clicar em "Pausar" antes de passar para o slide 17.
@@ -261,13 +261,13 @@ Na tela (passo a passo do que clicar, na ordem):
 **[TELA]** Slide 9 — a câmera RGB: tamanho do sensor, distância focal e obturador (alterne global × rolling shutter na simulação).
 
 Na tela (passo a passo do que clicar, na ordem):
-1. A simulação abre com o botão "Global (mecânico)" aceso: à esquerda, "Cena real (drone indo para a direita →)"; à direita, "Foto: quadro inteiro de uma vez", com os postes retos e a legenda "Global: todos os pixels expostos no mesmo instante. Postes retos, geometria fiel." Apontar essa foto na fala "Olha a simulação".
-2. Na fala "Agora eu troco para eletrônico, o rolling shutter": clicar em "Rolling shutter (eletrônico)". Uma linha vermelha desce pela foto ("Foto: linhas lidas em sequência") e os postes saem inclinados; a legenda passa a "Rolling shutter: enquanto as linhas são lidas, o drone anda. Postes saem inclinados." (embaixo, "Efeito exagerado para ficar visível.").
-3. Na fala "o obturador mecânico é o preferido": clicar de novo em "Global (mecânico)".
+1. A simulação abre com o botão "Mecânico ou global" aceso: à esquerda, "Cena real (drone indo para a direita →)"; à direita, "Foto: quadro inteiro de uma vez", com os postes retos e a legenda "Global: todos os pixels expostos no mesmo instante. Postes retos, geometria fiel." Apontar essa foto na fala "Olha a simulação".
+2. Na fala "Agora eu troco para o rolling shutter": clicar em "Rolling shutter (eletrônico)". Uma linha vermelha desce pela foto ("Foto: linhas lidas em sequência") e os postes saem inclinados; a legenda passa a "Rolling shutter: enquanto as linhas são lidas, o drone anda. Postes saem inclinados." (embaixo, "Efeito exagerado para ficar visível.").
+3. Na fala "o obturador mecânico é o preferido": clicar de novo em "Mecânico ou global".
 
 > "A carga útil — o payload — é o que o drone leva para trabalhar. A mais usada, de longe, é a câmera RGB — de red, green e blue, a câmera comum. Com ela se faz a fotogrametria, que gera o ortomosaico, o modelo 3D e o cálculo de volumes — exatamente o volume de terraplenagem que alimentou o valor agregado da Aula 1."
 
-> "E aqui vai um aviso de quem já viu muita compra errada: megapixel não é tudo. Três características pesam mais. O tamanho do sensor: sensores maiores captam mais luz e têm pixels maiores, com menos ruído. A distância focal: junto com a altura de voo, ela define o tamanho de cada pixel no terreno — o GSD, que a gente calcula na Aula 4. E o obturador. Olha a simulação: com obturador mecânico, global, o quadro inteiro é exposto ao mesmo tempo. Agora eu troco para eletrônico, o rolling shutter: as linhas são lidas em sequência, e, com o drone em movimento, a imagem sai levemente torta. Para fotogrametria de precisão, o obturador mecânico é o preferido; com rolling shutter, voa-se mais devagar ou o software corrige."
+> "E aqui vai um aviso de quem já viu muita compra errada: megapixel não é tudo. Três características pesam mais. O tamanho do sensor: sensores maiores captam mais luz e têm pixels maiores, com menos ruído. A distância focal: junto com a altura de voo, ela define o tamanho de cada pixel no terreno — o GSD, que a gente calcula na Aula 4. E o obturador. Olha a simulação: com obturador mecânico — ou eletrônico global —, o quadro inteiro é exposto ao mesmo tempo. Agora eu troco para o rolling shutter, que também é eletrônico: as linhas são lidas em sequência, e, com o drone em movimento, a imagem sai levemente torta. Para fotogrametria de precisão, o obturador mecânico é o preferido; com rolling shutter, voa-se mais devagar ou o software corrige."
 
 ### 6. Multiespectral e térmica (7:50 – 10:50)
 
@@ -540,8 +540,8 @@ Na tela (passo a passo do que clicar, na ordem):
 **[TELA]** Slide 8 — o vento cresce com a altura: perfil de vento animado de 10 m a 120 m.
 
 Na tela (passo a passo do que clicar, na ordem):
-1. Os controles abrem em "Vento medido a 10 m": 6,0 m/s e "Expoente α": 0,20; no alto, "No chão (10 m): 6,0 m/s · velocidade do vento (m/s) em cada altura". Não mexer: a conta volta no slide 17.
-2. Na fala "Olha o perfil na tela": apontar as setas, de 6,0 m/s a 10 m até 9,9 m/s a 120 m; de 60 m para cima elas ficam laranja, além da linha "limite prático: 8 m/s", e o drone mostra "a 70 m: 8,9 m/s".
+1. Os controles abrem em "Vento medido a 10 m": 6,0 m/s e "Expoente α": 0,20; no alto, "Referência (10 m): 6,0 m/s · velocidade do vento (m/s) em cada altura". Não mexer: a conta volta no slide 17.
+2. Na fala "Olha o perfil na tela": apontar as setas, de 6,0 m/s a 10 m até 9,9 m/s a 120 m; de 50 m para cima elas ficam laranja, além da linha "limite prático: 8 m/s", e o drone mostra "a 70 m: 8,9 m/s".
 
 > "Agora, o tempo. O vento é o principal limitador do voo, e eu quero que você guarde três coisas. Primeira: o vento aumenta com a altura. O que você sente no chão, junto ao tapume, subestima o que o drone enfrenta a 70 metros. Olha o perfil na tela: a seta cresce à medida que sobe. Segunda: as rajadas mandam mais do que a média. Um vento médio aceitável com rajadas fortes derruba a qualidade das fotos e a margem de segurança. Terceira: o voo contra o vento consome mais bateria — e a volta para casa, se for contra o vento, pode ser a parte mais cara da missão. Foi exatamente o que aconteceu com o nosso piloto."
 
@@ -568,7 +568,7 @@ Na tela (passo a passo do que clicar, na ordem):
 
 Na tela (passo a passo do que clicar, na ordem):
 1. O gráfico abre com o botão "Período calmo" aceso: barras verdes do "Índice Kp a cada 3 horas, em 3 dias", todas abaixo da linha "Kp 5: tempestade geomagnética". Embaixo, a faixa "Um dia no Brasil, perto do equador magnético (alta atividade solar)", com o cursor amarelo correndo as 24 horas (um dia a cada 12 s) e a linha "…h · RTK: FIX".
-2. Na fala "a partir de 5 temos tempestade geomagnética": clicar em "Tempestade geomagnética". Nos dias 1 e 2 as barras sobem até Kp 7 e ficam vermelhas acima da linha de Kp 5.
+2. Na fala "a partir de 5 temos tempestade geomagnética": clicar em "Tempestade geomagnética". Nos dias 1 e 2 as barras sobem até Kp 7 e ficam vermelhas acima da linha de Kp 5; embaixo, fora da faixa "cintilação", a linha passa a "…h · RTK: instável (Kp alto)".
 3. Na fala "como o Brasil está perto do equador magnético": clicar em "Período calmo" e esperar o cursor passar de "18h · pôr do sol" e entrar na faixa "cintilação": das 19h à 1h a linha muda para "RTK: FLOAT (sem fixar)", com o Kp baixo.
 
 > "E tem um 'tempo' que pouca gente olha: o clima espacial. O índice Kp, de 0 a 9, mede a atividade geomagnética; a partir de 5 temos tempestade geomagnética, que pode degradar o GNSS. E aqui tem uma particularidade brasileira: como o Brasil está perto do equador magnético, a cintilação ionosférica — uma perturbação nos sinais dos satélites —, comum depois do pôr do sol em períodos de alta atividade solar, pode prejudicar o RTK mesmo com Kp baixo. Se o seu RTK não fixa no fim da tarde, essa pode ser a explicação."
@@ -615,7 +615,7 @@ Na tela (passo a passo do que clicar, na ordem):
 3. Na fala "uns 23,8 hectares": apontar o número em destaque "Multirrotor: A = v · t · d: 23,8 ha", a linha "Voos para o canteiro de 12 ha: 1" e as barras "Multirrotor" (23,8 ha) e "Canteiro" (12 ha).
 4. Na fala do VTOL: apontar "VTOL (16 m/s, 41 min úteis): 124 ha" e a barra "VTOL".
 
-> "Quanto um voo cobre? Multirrotor com 30 minutos de autonomia, dos quais 70% são úteis — tirando reserva, decolagem, pouso e curvas —: 21 minutos, 1.260 segundos, a 6 metros por segundo. A área: 6 vezes 1.260 vezes 31,5, cerca de 238 mil metros quadrados — uns 23,8 hectares. O canteiro de 12 hectares da Aula 1 cabe num voo, com folga. Um VTOL a 16 metros por segundo, com 41 minutos úteis, cobriria uns 124 hectares — é a escolha da Aula 2 para rodovias."
+> "Quanto um voo cobre? Multirrotor com 30 minutos de autonomia, dos quais 70% são úteis — tirando reserva, decolagem, pouso e curvas —: 21 minutos, 1.260 segundos, a 6 metros por segundo. A área: 6 vezes 1.260 vezes 31,5, cerca de 238 mil metros quadrados — uns 23,8 hectares. O canteiro de 12 hectares do início desta aula cabe num voo, com folga. Um VTOL a 16 metros por segundo, com 41 minutos úteis, cobriria uns 124 hectares — é a escolha da Aula 2 para rodovias."
 
 **[TELA]** Slide 17 — calculadora do vento na altura de voo (vento no solo inicial de 6 m/s).
 
@@ -624,7 +624,7 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "o limite prático de dois terços é 8": apontar "Limite prático (⅔ da resistência): 8,0 m/s", "Decisão: ADIAR ou voar mais baixo" e as barras "Vento a 10 m" (6,0), "Vento na altura" (8,9) e "Limite" (8,0).
 3. Na fala "digamos a 50 metros": arrastar "Altura de voo" até 50 m (passo de 5 m): fator 1,38, vento 8,3 m/s, e a decisão continua "ADIAR ou voar mais baixo". Na fala "só a 40 metros": levar a 40 m: fator 1,32, vento 7,9 m/s e "Decisão: voar".
 
-> "E agora a conta que teria salvado o nosso piloto. O anemômetro mede 6 metros por segundo a 10 metros de altura. Pela lei de potência do perfil de vento, com expoente ilustrativo de 0,2, típico de terreno com obstáculos, o vento a 70 metros é 6 vezes 7 elevado a 0,2. Sete elevado a 0,2 dá cerca de 1,48. O vento a 70 metros: perto de 8,9 metros por segundo. Se o fabricante indica resistência de 12 metros por segundo, o limite prático de dois terços é 8. O vento na altura de voo passa do limite: o voo deve ser adiado — ou feito mais baixo, com mais faixas. O vento 'fraco' do chão era forte lá em cima. A decisão estava numa conta de um minuto."
+> "E agora a conta que teria salvado o nosso piloto. O vento de referência é de 6 metros por segundo a 10 metros de altura — do METAR do aeródromo próximo ou de um anemômetro num mastro; o de mão, perto do chão, lê menos. Pela lei de potência do perfil de vento, com expoente ilustrativo de 0,2, típico de terreno com obstáculos, o vento a 70 metros é 6 vezes 7 elevado a 0,2. Sete elevado a 0,2 dá cerca de 1,48. O vento a 70 metros: perto de 8,9 metros por segundo. Se o fabricante indica resistência de 12 metros por segundo, o limite prático de dois terços é 8. O vento na altura de voo passa do limite: o voo deve ser adiado — ou feito mais baixo, com mais faixas. O vento 'fraco' do chão era forte lá em cima. A decisão estava numa conta de um minuto."
 
 > "E repare como as três contas conversam. Se eu decido voar mais baixo para fugir do vento, digamos a 50 metros, olha a calculadora: o vento ainda fica em 8,3 metros por segundo, acima do limite; só a 40 metros ele cai para 7,9, e a decisão vira voar. E descer tem preço: a 50 metros, o GSD melhora para uns 1,4 centímetro, mas a faixa encolhe para uns 75 metros, o espaçamento cai para uns 22 metros e a área por voo cai junto — talvez eu precise de uma segunda bateria. Planejar é isso: cada escolha mexe nas outras, e o engenheiro fecha o conjunto antes de decolar."
 

@@ -586,7 +586,7 @@
     const MODOS = [
       { nome: '10 bits · Arduino Uno', n: 10, vref: 5 },
       { nome: '12 bits · ESP32', n: 12, vref: 3.3 },
-      { nome: '16 bits · ADS1115', n: 16, vref: 4.096 }
+      { nome: '16 bits · ADS1115', n: 16, vref: 8.192, faixa: '±4,096 V' }
     ];
     let m = 0;
     const btns = botoes(host, MODOS.map((md, k) => [md.nome, () => { m = k; btns.forEach((b, j) => b.classList.toggle('on', j === k)); }, k === 0]));
@@ -616,7 +616,7 @@
       ctx.fillStyle = '#2BD9FE'; ctx.fillText('— sinal analógico', gx + 4, gy - 14);
       ctx.fillStyle = '#F2CB0A'; ctx.fillText('— o que o ADC entrega', gx + 150, gy - 14);
       cL.innerHTML = '1 LSB = <b>' + (lsb >= 1 ? fmt(lsb, 1) + ' mV' : fmt(lsb * 1000, 0) + ' µV') + '</b>';
-      cN.innerHTML = 'Níveis: <b>' + fmt(Math.pow(2, md.n)) + '</b> em ' + fmt(md.vref, md.vref % 1 ? (md.n === 16 ? 3 : 1) : 0) + ' V';
+      cN.innerHTML = 'Níveis: <b>' + fmt(Math.pow(2, md.n)) + '</b> em ' + (md.faixa || fmt(md.vref, md.vref % 1 ? 1 : 0) + ' V');
     });
     return { start: lp.start, stop: lp.stop };
   });

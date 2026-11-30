@@ -253,7 +253,7 @@
           <tr><td><b>Carimbo de tempo</b></td><td>2026-11-19T05:00:00Z</td><td>em <strong>UTC</strong>, o da <strong>medição</strong>, não o da chegada</td></tr>
           <tr><td><b>Sensor</b></td><td>PZ-03 · escavação · torre A</td><td>identificação única e posição</td></tr>
           <tr><td><b>Valor bruto</b></td><td>9,6 mA · 2.845,3 Hz · contagens do ADC</td><td>o que o transdutor realmente leu</td></tr>
-          <tr><td><b>Valor de engenharia</b></td><td>70 kPa · 7,14 m de coluna d'água</td><td>leitura zero e fatores de calibração, <strong>com versão</strong></td></tr>
+          <tr><td><b>Valor de engenharia</b></td><td>7,00 m de nível d'água</td><td>leitura zero e fatores de calibração, <strong>com versão</strong></td></tr>
           <tr><td><b>Unidade</b></td><td>kPa · m · mm</td><td>número sem unidade não é medida</td></tr>
           <tr><td><b>Qualidade</b></td><td>ok · suspeito · espúrio · interpolado</td><td>o dado ruim é <strong>marcado</strong>, não apagado</td></tr>
           <tr><td><b>Saúde do nó</b></td><td>bateria 3,61 V · sinal −111 dBm</td><td>avisa antes de o sensor calar</td></tr>
@@ -295,20 +295,20 @@
     <div class="slide-content">
       <p class="kicker">Escrevendo um ponto</p>
       <h2>O line protocol</h2>
-      <div class="proto"><span class="m">piezometro</span>,<span class="t">obra=torre-a,sensor=PZ-03</span> <span class="f">nivel_m=7.14,bruto_ma=9.6,bat_v=3.61</span> <span class="ts">1795064400000000000</span></div>
+      <div class="proto"><span class="m">piezometro</span>,<span class="t">obra=torre-a,sensor=PZ-03</span> <span class="f">nivel_m=7.00,bruto_ma=9.6,bat_v=3.61</span> <span class="ts">1795064400000000000</span></div>
       <div class="legenda-proto">
         <div style="--cor:#FF8A1F"><b>measurement</b>piezometro</div>
         <div style="--cor:#2BD9FE"><b>tags (após a vírgula)</b>obra e sensor: identificam a série</div>
-        <div style="--cor:#95DE68"><b>fields (após o espaço)</b>nível 7,14 m · 9,6 mA · bateria 3,61 V</div>
+        <div style="--cor:#95DE68"><b>fields (após o espaço)</b>nível 7,00 m · 9,6 mA · bateria 3,61 V</div>
         <div style="--cor:#F2CB0A"><b>timestamp</b>nanossegundos desde 1/1/1970 UTC = <strong>19/11/2026, 5h UTC</strong></div>
       </div>
       <div class="cards" style="--n:3;margin-top:.9rem">
-        <div class="card" style="--cor:#FF5C7F"><h3>Ponto, não vírgula</h3><p>O line protocol usa <strong>ponto decimal</strong>: <code>7.14</code>. Cuidado ao converter da planilha brasileira.</p></div>
+        <div class="card" style="--cor:#FF5C7F"><h3>Ponto, não vírgula</h3><p>O line protocol usa <strong>ponto decimal</strong>: <code>7.00</code>. Cuidado ao converter da planilha brasileira.</p></div>
         <div class="card"><h3>Bucket e retenção</h3><p>Os pontos ficam num <strong>bucket</strong> (ou banco de dados) com <strong>período de retenção</strong>.</p></div>
         <div class="card"><h3>Consultas</h3><p><strong>InfluxQL ou Flux</strong> nas versões 1 e 2; <strong>SQL ou InfluxQL</strong> na versão 3.</p></div>
       </div>
       <p style="margin:1rem 0 .3rem"><strong style="color:#FF5C7F">Errado</strong>: o identificador de cada leitura como <strong>tag</strong> (cada ponto vira uma série nova; o próximo slide mostra o estrago):</p>
-      <div class="proto" style="margin:0;font-size:clamp(.82rem,1.25vw,1.12rem)"><span class="m">piezometro</span>,<span class="t">obra=torre-a,sensor=PZ-03,</span><span style="color:#FF5C7F;text-decoration:underline">leitura=88412</span> <span class="f">nivel_m=7.14</span> <span class="ts">1795064400000000000</span></div>
+      <div class="proto" style="margin:0;font-size:clamp(.82rem,1.25vw,1.12rem)"><span class="m">piezometro</span>,<span class="t">obra=torre-a,sensor=PZ-03,</span><span style="color:#FF5C7F;text-decoration:underline">leitura=88412</span> <span class="f">nivel_m=7.00</span> <span class="ts">1795064400000000000</span></div>
     </div>
   </section>
 

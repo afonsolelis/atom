@@ -133,7 +133,7 @@ $
 O cronograma previa 37,5% ($VP = 1.500.000$ reais) e o custo real é $CR = 1.450.000$ reais:
 
 $
-IDP = \frac{1.300.000}{1.500.000} \approx 0{,}87 \qquad IDC = \frac{1.300.000}{1.450.000} \approx 0{,}90 \qquad ENT \approx \frac{4.000.000}{0{,}90} \approx 4{,}46\,\mathrm{milhões\ de\ reais}
+IDP = \frac{1.300.000}{1.500.000} \approx 0{,}87 \qquad IDC = \frac{1.300.000}{1.450.000} \approx 0{,}90 \qquad ENT \approx \frac{4.000.000}{0{,}897} \approx 4{,}46\,\mathrm{milhões\ de\ reais}
 $
 
 Resposta ao cliente: a obra está **atrasada** (agregou 87% do previsto) e **acima do custo** (cada real gasto agrega 90 centavos). Mantido o desempenho, o custo final ficaria cerca de 460 mil reais acima do orçamento. Note a sensibilidade: se a medição de volume tivesse erro de 3.000 m³ (5% do total), o avanço da terraplenagem mudaria 5 pontos e o VA, 60 mil reais — por isso a **exatidão do levantamento** (Unidade 2) importa para o controle.
@@ -225,7 +225,7 @@ Roteiro sintético da videoaula, em tópicos e falas-guia, com foco na aplicaç�
 
 ### Câmera RGB: a carga útil da fotogrametria
 
-A **câmera RGB** (a câmera "comum") é de longe a mais usada: com ela se faz a **fotogrametria**, que gera ortomosaico, modelo 3D e volumes, além do registro do avanço físico. Três características importam mais que os megapixels: o **tamanho do sensor** (sensores maiores captam mais luz e têm pixels maiores), a **distância focal** (que, com a altura, define o tamanho do pixel no terreno — o GSD da Aula 4) e o **obturador**. Com obturador **mecânico (global)**, o quadro inteiro é exposto ao mesmo tempo; com obturador **eletrônico (rolling shutter)**, as linhas são lidas em sequência e a imagem sai levemente distorcida em movimento.
+A **câmera RGB** (a câmera "comum") é de longe a mais usada: com ela se faz a **fotogrametria**, que gera ortomosaico, modelo 3D e volumes, além do registro do avanço físico. Três características importam mais que os megapixels: o **tamanho do sensor** (sensores maiores captam mais luz e têm pixels maiores), a **distância focal** (que, com a altura, define o tamanho do pixel no terreno — o GSD da Aula 4) e o **obturador**. Com obturador **mecânico** (ou eletrônico **global**), o quadro inteiro é exposto ao mesmo tempo; com obturador eletrônico do tipo ***rolling shutter***, as linhas são lidas em sequência e a imagem sai levemente distorcida em movimento.
 
 ### Multiespectral e térmica
 
@@ -517,9 +517,9 @@ $
 A = 6 \times 1.260 \times 31{,}5 \approx 238.000\,\mathrm{m^2} \approx 23{,}8\,\mathrm{ha}
 $
 
-O canteiro de 12 ha da Aula 1 cabe num voo. Um VTOL a $16\,\mathrm{m/s}$ com 41 min úteis cobriria $16 \times 2.460 \times 31{,}5 \approx 124\,\mathrm{ha}$ — a escolha da Aula 2 para rodovias.
+O canteiro de 12 ha do início desta aula cabe num voo, com folga. Um VTOL a $16\,\mathrm{m/s}$ com 41 min úteis cobriria $16 \times 2.460 \times 31{,}5 \approx 124\,\mathrm{ha}$ — a escolha da Aula 2 para rodovias.
 
-**(c) Vento na altura de voo.** O anemômetro mede $v_{10} = 6\,\mathrm{m/s}$ a 10 m. Pela lei de potência do perfil de vento, com expoente ilustrativo $\alpha = 0{,}2$ (terreno com obstáculos):
+**(c) Vento na altura de voo.** O vento de referência, a 10 m de altura (METAR do aeródromo próximo ou anemômetro em mastro ou na laje; o anemômetro de mão, perto do chão, lê menos), é $v_{10} = 6\,\mathrm{m/s}$. Pela lei de potência do perfil de vento, com expoente ilustrativo $\alpha = 0{,}2$ (terreno com obstáculos):
 
 $
 v_{70} = v_{10} \left(\frac{70}{10}\right)^{\alpha} = 6 \times 7^{0{,}2} \approx 6 \times 1{,}48 \approx 8{,}9\,\mathrm{m/s}
@@ -572,7 +572,7 @@ Roteiro sintético da videoaula, em tópicos e falas-guia, com foco na aplicaç�
 ### 4. Desenvolvimento — parte 3
 **[TELA]** Slides 13–17 — checklist antes, durante e depois; emergências; as calculadoras de altura, de área por voo e de vento.
 
-> "Segurança é procedimento: documentos, aeronave, área de segurança, altura de retorno acima do maior obstáculo. Durante, linha de visada e reserva de bateria. Perdeu o link? Retorno automático. Perdeu o GNSS? Assuma manual. Avião à vista? Desça. As contas: GSD de 2 centímetros pede no máximo 73 metros; a 70, a faixa tem 105 metros e um multirrotor cobre uns 24 hectares por voo. E o vento de 6 metros por segundo no chão vira quase 9 a 70 metros: acima do limite prático de 8. Não voa."
+> "Segurança é procedimento: documentos, aeronave, área de segurança, altura de retorno acima do maior obstáculo. Durante, linha de visada e reserva de bateria. Perdeu o link? Retorno automático. Perdeu o GNSS? Assuma manual. Avião à vista? Desça. As contas: GSD de 2 centímetros pede no máximo 73 metros; a 70, a faixa tem 105 metros e um multirrotor cobre uns 24 hectares por voo. E o vento de 6 metros por segundo a 10 metros de altura vira quase 9 a 70 metros: acima do limite prático de 8. Não voa."
 
 ### 5. Encerramento
 **[TELA]** Slides 18–20 — atividade e pontos-chave, prévia da Unidade 2 e encerramento.

@@ -168,7 +168,7 @@ O microcontrolador decide **quando** ler. A taxa de amostragem segue a velocidad
 
 ### Energia: o orçamento que define a autonomia
 
-No canteiro, nem sempre há tomada. O consumo médio de um nó é a carga gasta num ciclo dividida pela duração do ciclo, e a autonomia é a capacidade útil da bateria dividida pelo consumo médio. O que governa a conta é o **tempo dormindo**: o chip ESP32 em sono profundo consome da ordem de 10 µA, mas uma **placa de desenvolvimento** comum consome miliamperes dormindo, por causa do regulador de tensão e do conversor USB. Em campo, usam-se placas de baixo consumo, baterias de lítio e, onde a demanda é maior, **painel solar** com controlador de carga e bateria dimensionados para os dias nublados.
+No canteiro, nem sempre há tomada. O consumo médio de um nó é a carga gasta num ciclo dividida pela duração do ciclo, e a autonomia é a capacidade útil da bateria dividida pelo consumo médio. O que mais muda de uma placa para outra é o consumo **dormindo**: o chip ESP32 em sono profundo consome da ordem de 10 µA, mas uma **placa de desenvolvimento** comum consome miliamperes dormindo, por causa do regulador de tensão e do conversor USB. Em campo, usam-se placas de baixo consumo, baterias de lítio e, onde a demanda é maior, **painel solar** com controlador de carga e bateria dimensionados para os dias nublados.
 
 ![Estação automática de monitoramento em campo: caixa branca de datalogger fixada num mastro metálico, com um painel solar inclinado logo abaixo, cabos enrolados e um sensor de temperatura e umidade com abrigo no alto. Foto: Rory Finneren, Wikimedia Commons, CC BY 2.0](https://upload.wikimedia.org/wikipedia/commons/3/39/Solar_powered_weather_station%2C_Laurel_Airport%2C_Delaware.jpg)
 
@@ -192,7 +192,7 @@ O sinal é menor que um degrau do ADC: a leitura não muda. Com um amplificador 
 
 **(b) Um piezômetro 4–20 mA no ESP32.** O transdutor de 0–200 kPa, com resistor de 120 Ω, fornece 9,6 mA: $V = 9{,}6 \times 10^{-3} \times 120 \approx 1{,}15\,\mathrm{V}$, e a pressão é $p = (9{,}6 - 4) \times 200/16 = 70\,\mathrm{kPa}$. Um nível do ADC equivale a $806\,\mu\mathrm{V}/120\,\Omega \approx 6{,}7\,\mu\mathrm{A}$; como $200/16 = 12{,}5\,\mathrm{kPa/mA}$, isso vale $0{,}0067 \times 12{,}5 \approx 0{,}084\,\mathrm{kPa}$ — cerca de 9 mm de coluna d'água.
 
-**(c) Quanto dura a bateria?** A cada 15 min (900 s), o nó acorda 5 s a 120 mA (leitura, Wi-Fi e envio) e dorme 895 s. Com 7.200 mAh úteis:
+**(c) Quanto dura a bateria?** A cada 15 min (900 s), o nó acorda 5 s a 120 mA (leitura, Wi-Fi e envio) e dorme 895 s. Numa placa de baixo consumo, que dorme a 0,15 mA, com 7.200 mAh úteis:
 
 $
 \bar{I}_{otim} = \frac{5 \times 120 + 895 \times 0{,}15}{900} \approx 0{,}82\,\mathrm{mA} \Rightarrow t \approx \frac{7.200}{0{,}82} \approx 8.800\,\mathrm{h} \approx 1\,\mathrm{ano}
@@ -213,7 +213,7 @@ No simulador gratuito **Wokwi** (wokwi.com), monte um ESP32 com um sensor de tem
 - A cadeia embarcada vai do **sensor** ao **condicionamento**, ao **ADC**, ao **microcontrolador**, à **memória** e ao **rádio**; o dado tem a qualidade do elo mais fraco.
 - Sinais fracos (pontes de extensômetros) exigem amplificação; o **4–20 mA** é robusto e detecta cabo rompido; o **LSB** de um ADC de $n$ bits é $V_{ref}/2^n$.
 - **Arduino e ESP32** servem a protótipos e monitoramentos de baixa criticidade; decisões de segurança pedem **dataloggers** e instrumentos calibrados.
-- A **autonomia** é governada pelo consumo em sono; a **instalação** exige grau de proteção, proteção contra surtos, ficha, leitura zero e comissionamento.
+- A **autonomia** depende do consumo médio do ciclo; como o nó dorme quase o tempo todo, uma placa que dorme a miliamperes perde a bateria em semanas. A **instalação** exige grau de proteção, proteção contra surtos, ficha, leitura zero e comissionamento.
 
 ### Para saber mais
 
@@ -416,7 +416,7 @@ Uma **série temporal** é uma sequência de valores ordenados no tempo. Cada po
 
 Os **bancos de séries temporais** são otimizados para gravar dados em ordem de chegada, comprimir valores parecidos e consultar por intervalo de tempo. No **InfluxDB**, cada ponto tem quatro partes: a **measurement** (o "tipo" de dado, como `piezometro`); as **tags**, pares chave-valor de texto que descrevem e **indexam** a série (`obra`, `setor`, `sensor`); os **fields**, os valores medidos (`nivel_m`, `bruto_ma`, `bat_v`); e o **timestamp**. Os pontos são escritos no formato texto chamado **line protocol**, por exemplo:
 
-`piezometro,obra=torre-a,sensor=PZ-03 nivel_m=7.14,bruto_ma=9.6,bat_v=3.61 1795064400000000000`
+`piezometro,obra=torre-a,sensor=PZ-03 nivel_m=7.00,bruto_ma=9.6,bat_v=3.61 1795064400000000000`
 
 — a measurement, as tags, um espaço, os fields, outro espaço e o instante em nanossegundos desde 1/1/1970, em UTC (aqui, 19/11/2026 às 5h). O separador decimal é o **ponto**. Cada combinação única de measurement e tags forma uma **série**, e o número de séries é a **cardinalidade**: tags devem ter poucos valores possíveis (sensores, setores), e o que varia a cada leitura vai para os fields. Os dados ficam num **bucket** (ou banco), com **período de retenção**; as consultas usam InfluxQL ou Flux (versões 1.x e 2.x) e SQL ou InfluxQL (3.x).
 

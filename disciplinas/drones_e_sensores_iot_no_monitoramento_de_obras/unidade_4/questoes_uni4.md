@@ -43,7 +43,7 @@ e) As asserções I e II são proposições falsas.
 
 ### Questão 3 (Asserção-Razão)
 
-> **Asserção I:** Em um painel de monitoramento, um sensor que deixou de enviar leituras pode continuar exibido como verde (normal), já que a última leitura recebida estava abaixo do nível de atenção.
+> **Asserção I:** Em um painel de monitoramento, um sensor que deixou de enviar leituras deve ser mantido como verde (normal), pois a última leitura recebida estava abaixo do nível de atenção.
 >
 > **porque**
 >
@@ -355,7 +355,7 @@ e) Correta! A Asserção é falsa, porque o avanço físico global é ponderado 
 
 ### 6. Feedback
 
-a) Correta! A Asserção é verdadeira: a NR-18 (item 18.10.1.33, alínea j) exige o dispositivo automático com alarme sonoro para ventos acima de 42 km/h. A Razão é verdadeira e explica a exigência: acima desse valor, o trabalho exige análise de risco e permissão de trabalho, e acima de 72 km/h a operação é proibida (18.10.1.34) — o alarme existe para que essas regras possam ser cumpridas a tempo.
+a) Correta! A Asserção é verdadeira: a NR-18 exige o anemômetro com indicação na cabine (item 18.10.1.26, alínea b) e o dispositivo automático com alarme sonoro para ventos acima de 42 km/h (item 18.10.1.33, alínea j). A Razão é verdadeira e explica a exigência: acima desse valor, o trabalho exige análise de risco e permissão de trabalho, e acima de 72 km/h a operação é proibida (18.10.1.34) — o alarme existe para que essas regras possam ser cumpridas a tempo.
 b) Incorreta. A Razão explica por que o alarme é exigido; há relação de justificativa.
 c) Incorreta. A Razão é verdadeira: reproduz as restrições da NR-18 para ventos em gruas.
 d) Incorreta. A Asserção é verdadeira.

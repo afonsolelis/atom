@@ -134,7 +134,7 @@
     <div class="slide-content">
       <p class="kicker">O modelo ficou lindo. Mas está certo?</p>
       <h2>18 cm de diferença na cota de um marco</h2>
-      <p>As <strong>330 fotos</strong> do plano da Aula 4 viraram um modelo 3D com texturas nítidas. A topografia confere um marco de concreto no meio do terreno e encontra <strong>18 cm</strong> de diferença na cota.</p>
+      <p>As <strong>330 fotos</strong> do plano da Aula 4, voadas com RTK e ainda sem pontos de controle, viraram um modelo 3D com texturas nítidas. A topografia confere um marco de concreto no meio do terreno e encontra <strong>18 cm</strong> de diferença na cota.</p>
       <p>O modelo é <strong>coerente por dentro</strong> (as distâncias batem), mas está <strong>deslocado</strong> e levemente "embarrigado". Hoje: como as fotos viram 3D, por que isso acontece e como evitar.</p>
     </div>
     <p class="credito">Foto: SweetCanadianMullet — Wikimedia Commons (CC BY 4.0)</p>
@@ -201,7 +201,7 @@
         <div class="viz-lado">
           <h3>Comece em 80% e 70%</h3>
           <p><span class="formula">B = 70 × (1 − 0,80) = 14 m</span> · umas <strong>11 faixas de 30 fotos</strong> no canteiro de 12 ha: as 330 fotos.</p>
-          <p><span class="formula">n ≈ 1 / [(1 − s<sub>f</sub>)(1 − s<sub>l</sub>)] = 1 / (0,2 × 0,3) ≈ 16</span></p>
+          <p><span class="formula">n ≈ 1 / [(1 − s<sub>f</sub>)(1 − s<sub>l</sub>)] = 1 / (0,2 × 0,3) ≈ 17</span></p>
           <div data-controles></div>
           <p class="mini">Baixe para 50% e 40%: n ≈ 3, com faixas vistas em só duas fotos. Mais raios por ponto = <strong>redundância</strong>.</p>
         </div>
@@ -300,7 +300,7 @@
           </ul>
         </div>
       </div>
-      <div class="callout-azul" style="margin-top:1rem;background:rgba(0,0,0,.25)"><p><strong>Sem nenhum dos dois:</strong> além do deslocamento, aparece o <strong>efeito de domo</strong> — erros de calibração da lente que o ajustamento confunde com a forma do terreno, típicos de blocos só com fotos verticais e paralelas (JAMES; ROBSON, 2014. DOI: 10.1002/esp.3609).</p></div>
+      <div class="callout-azul" style="margin-top:1rem;background:rgba(0,0,0,.25)"><p><strong>Sem nenhum dos dois:</strong> metros de deslocamento. <strong>Só com RTK, sem GCP:</strong> ainda sobram centímetros na cota e aparece o <strong>efeito de domo</strong> — erros de calibração da lente que o ajustamento confunde com a forma do terreno, típicos de blocos só com fotos verticais e paralelas (JAMES; ROBSON, 2014. DOI: 10.1002/esp.3609).</p></div>
     </div>
   </section>
 
@@ -351,7 +351,7 @@
       <p class="kicker">Interativo</p>
       <h2>Onde colocar os pontos de controle?</h2>
       <div class="viz-grid">
-        <div class="viz" data-viz="gcp" role="img" aria-label="Vista de cima de uma área de 20 hectares com um mapa de cores do erro vertical esperado do modelo. Botões alternam a distribuição dos pontos de controle: só nos quatro cantos, o centro fica vermelho e o checkpoint do meio lê quase 19 centímetros; concentrados num lado, o lado oposto fica solto; seis pontos no perímetro e no interior, a área fica verde. Cinco pontos de verificação brancos mostram o erro lido em cada um."></div>
+        <div class="viz" data-viz="gcp" role="img" aria-label="Vista de cima de uma área de 20 hectares com um mapa de cores do erro vertical esperado do modelo. Botões alternam a distribuição dos pontos de controle: só nos quatro cantos, o centro fica vermelho e o checkpoint do meio lê quase 19 centímetros; concentrados num lado, o lado oposto fica solto; seis pontos no perímetro e no interior, a área fica quase toda verde, com amarelo no meio dos lados. Cinco pontos de verificação brancos mostram o erro lido em cada um."></div>
         <div class="viz-lado">
           <h3>Compare as distribuições</h3>
           <p>Laranja = <strong>GCP</strong>; branco = <strong>checkpoint</strong>. O modelo fica bem amarrado <strong>perto</strong> dos GCPs e solto longe deles.</p>

@@ -11,7 +11,7 @@ Questões autorais e de banca
 
 ### Questão 1 (Asserção-Razão)
 
-> **Asserção I:** Num voo fotogramétrico com sobreposição frontal de 80% e lateral de 70%, cada ponto do terreno aparece, em média, em cerca de 16 fotos.
+> **Asserção I:** Num voo fotogramétrico com sobreposição frontal de 80% e lateral de 70%, cada ponto do terreno aparece, em média, em cerca de 17 fotos.
 >
 > **porque**
 >

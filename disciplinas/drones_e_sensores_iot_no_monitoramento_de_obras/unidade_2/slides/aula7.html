@@ -190,7 +190,7 @@
         <div class="viz" data-viz="relevo" role="img" aria-label="À esquerda, vista lateral: uma câmera a 100 metros de altura fotografa um prédio de 30 metros a 40 metros do nadir; o raio azul vai até a base e o raio vermelho, que passa pelo topo, chega ao solo mais longe, mostrando o deslocamento devido ao relevo. À direita, vista de cima: o telhado aparece deslocado em relação à base. O botão Ortorretificar reprojeta o topo na vertical, com um raio verde, e telhado e base passam a coincidir."></div>
         <div class="viz-lado">
           <h3>Deslocamento devido ao relevo</h3>
-          <p><span class="formula">Δ = R · h / (H − h) = 40 × 30 / 70 ≈ 17 m</span></p>
+          <p><span class="formula">δ = R · h / (H − h) = 40 × 30 / 70 ≈ 17 m</span></p>
           <p>O topo aparece deslocado <strong>para fora</strong>. Prédio no nadir: some. Mais alto e mais longe: cresce. Vale para morro, talude e pilha.</p>
           <div data-controles></div>
           <p class="mini">Clique em <strong>Ortorretificar</strong>: o modelo de superfície reprojeta cada ponto como se fosse visto na vertical.</p>
@@ -472,7 +472,7 @@ Obra.register('relevo', (host, opts, painel) => {
     const h = +sH.value, x0 = +sX.value;
     const desl = x0 * h / (H - h);             // deslocamento do topo projetado no solo (m)
     res.innerHTML = `Topo projetado <span class="num">${Obra.fmt(desl * (1 - f), 1)} m</span> para fora da base` +
-      `<br><small>Δ = x · h / (H − h) = ${Obra.fmt(x0)} × ${Obra.fmt(h)} / (100 − ${Obra.fmt(h)}); H = 100 m${orto ? ' · ortorretificado: Δ = 0' : ''}</small>`;
+      `<br><small>δ = R · h / (H − h) = ${Obra.fmt(x0)} × ${Obra.fmt(h)} / (100 − ${Obra.fmt(h)}); H = 100 m${orto ? ' · ortorretificado: δ = 0' : ''}</small>`;
     // ---- vista lateral (esquerda) ----
     const LW = W * 0.62, m = 30, base = Hc - 46;
     const esc = Math.min((LW - 2 * m) / 130, (base - 50) / (H + 8));

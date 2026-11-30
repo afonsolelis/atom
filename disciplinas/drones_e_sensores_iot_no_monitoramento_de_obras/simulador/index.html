@@ -45,7 +45,7 @@ if (new URLSearchParams(location.search).get('embed') === '1') {
     <a href="#mqtt" data-dica="MQTT: protocolo de mensagens em que o sensor publica num tópico (um endereço como obra/torre-a/escavacao/piezometro/PZ-03/nivel) e o broker entrega a quem assinou aquele tópico. Os curingas + e # assinam vários tópicos de uma vez."><span class="n">4</span>MQTT</a>
     <a href="#series" data-dica="Séries temporais: as leituras guardadas em ordem no tempo, como no InfluxDB, e desenhadas com os limites de atenção, alerta e alarme, como num painel do Grafana."><span class="n">5</span>Séries temporais</a>
     <a href="#alarmes" data-dica="Alarmes: as regras que decidem quando avisar (limite por valor, por velocidade, histerese, persistência) e o TARP, a tabela que diz o que fazer, quem faz e em quanto tempo em cada nível."><span class="n">6</span>Alarmes<span class="badge" id="badge-alm"></span></a>
-    <a href="#cenarios" data-dica="Cenários: situações reais de obra para rodar no simulador — recalque, escora no sol, rajada na grua, gateway sem energia, poeira com ar úmido, fim de semana de alarmes falsos e invasão pela senha de fábrica."><span class="n">7</span>Cenários</a>
+    <a href="#cenarios" data-dica="Cenários: situações reais de obra para rodar no simulador — recalque, escora no sol, rajada na grua, três horas sem internet, poeira com ar úmido, fim de semana de alarmes falsos e invasão pela senha de fábrica."><span class="n">7</span>Cenários</a>
     <a href="#drone" data-dica="Drone e BIM: os voos semanais (GSD, pontos de controle, erro), o volume escavado e o avanço físico medido, ligados ao modelo BIM e ao valor agregado (IDP e IDC)."><span class="n">8</span>Drone e BIM</a>
     <a href="#seguranca" data-dica="Segurança e LGPD: as proteções do sistema IoT (senha única, TLS, ACL por tópico, rede separada, firmware) e o cuidado com dados pessoais das câmeras. Desligue uma proteção e rode o cenário da senha de fábrica para ver o efeito."><span class="n">9</span>Segurança e LGPD</a>
   </nav>
@@ -114,12 +114,12 @@ if (new URLSearchParams(location.search).get('embed') === '1') {
   <!-- 5 SÉRIES -->
   <section class="view" id="v-series">
     <div class="head"><span class="k">Banco e painel</span><h1>Séries temporais: o InfluxDB guarda, o Grafana mostra</h1>
-      <p>Cada ponto tem <i>measurement</i>, <i>tags</i> (o que identifica a série: obra, setor, sensor), <i>fields</i> (o que se mede: valor, bruto, bateria) e o carimbo de tempo. As faixas coloridas são os limites de atenção, alerta e alarme do projeto.</p></div>
+      <p>Cada ponto tem <i>measurement</i>, <i>tags</i> (o que identifica a série: obra, setor, tipo, sensor), <i>fields</i> (o que se mede: valor, bruto, bateria, qualidade) e o carimbo de tempo. As faixas coloridas são os limites de atenção, alerta e alarme do projeto.</p></div>
     <div class="grid">
       <div class="panel c12"><div class="filtros"><label>Sensor <select id="s-sensor"></select></label><span class="hint" id="s-info"></span></div>
         <svg id="grafico" viewBox="0 0 1000 300" role="img" aria-label="Gráfico da série temporal do sensor escolhido com as faixas de limite"></svg></div>
       <div class="panel c7"><h2>Line protocol <small>como o Node-RED grava no InfluxDB</small></h2><pre class="msg" id="lp"></pre></div>
-      <div class="panel c5"><h2>Volume de dados</h2><div class="kpis" id="kpis-series"></div><p class="hint">O acelerômetro contínuo a 100 Hz geraria 8,6 milhões de valores por dia: por isso a vibração é gravada por evento e agregada para o painel.</p></div>
+      <div class="panel c5"><h2>Volume de dados</h2><div class="kpis" id="kpis-series"></div><p class="hint">Um acelerômetro triaxial gravando continuamente a 500 Hz geraria cerca de 130 milhões de valores por dia: por isso a vibração é gravada por evento e agregada para o painel.</p></div>
     </div>
   </section>
 
