@@ -175,6 +175,36 @@ def fmt_par(par, recuo=0.0, antes=0, depois=6):
         pf.left_indent = Cm(recuo)
 
 
+def largura_tabela(t, cont, ncol):
+    """Fixa a largura da tabela na largura útil do contêiner.
+
+    Dentro de uma célula sem <w:tcW> (as caixas dos modelos), o python-docx cria a
+    tabela com 1 polegada no total; o Word disfarça com o autoajuste, mas o Google
+    Docs respeita a medida e espreme as colunas até quebrar letra a letra.
+    """
+    larg = getattr(cont, "width", None)
+    if hasattr(cont, "width") and not larg:  # célula sem largura declarada
+        sec = cont.part.document.sections[0]
+        larg = sec.page_width - sec.left_margin - sec.right_margin
+    if not larg:
+        return  # corpo do documento: o python-docx já usa a largura da página
+    if hasattr(cont, "width"):
+        larg -= Cm(0.5)  # margens internas da célula que contém a tabela
+    col = int(larg / ncol)
+    tblPr = t._tbl.tblPr
+    for velho in tblPr.findall(qn("w:tblW")):
+        tblPr.remove(velho)
+    w = OxmlElement("w:tblW")
+    w.set(qn("w:w"), str(int(col * ncol / 635)))  # EMU -> twips (dxa)
+    w.set(qn("w:type"), "dxa")
+    tblPr.append(w)
+    for c in t.columns:
+        c.width = col
+    for r in t.rows:
+        for c in r.cells:
+            c.width = col
+
+
 class Escritor:
     """Escreve blocos Markdown num contêiner (célula ou documento)."""
 
@@ -226,6 +256,7 @@ class Escritor:
         t = self.cont.add_table(rows=len(cel), cols=ncol)
         self.primeiro = False
         bordas_tabela(t)
+        largura_tabela(t, self.cont, ncol)
         for i, r in enumerate(cel):
             for j in range(ncol):
                 c = t.cell(i, j)
