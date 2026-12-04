@@ -1,6 +1,7 @@
 """Gera os DOCX de entrega a partir dos modelos do Drive (documentos/) e do Markdown.
 
 Uso:  python scripts/gerar_docx.py            (gera tudo em entregas_docx/)
+      python scripts/gerar_docx.py 2 3 4      (só os templates das unidades 2, 3 e 4)
 
 Cada DOCX parte de uma cópia do modelo original: mantém cabeçalho, logo, a tabela da
 coordenação, a caixa de validação e o "Plano de Ensino"; remove as orientações e os
@@ -175,34 +176,78 @@ def fmt_par(par, recuo=0.0, antes=0, depois=6):
         pf.left_indent = Cm(recuo)
 
 
-def largura_tabela(t, cont, ncol):
+def larguras_colunas(textos, total):
+    """Divide `total` (twips) entre as colunas.
+
+    O peso é a raiz do maior texto da coluna, para que colunas curtas ("Nº", "Peso")
+    fiquem estreitas; nenhuma coluna fica menor que a sua palavra mais longa.
+    """
+    ncol = max(len(r) for r in textos)
+    col = lambda j: [r[j] for r in textos if j < len(r)]
+    pesos = [max(max((len(c) for c in col(j)), default=0), 6) ** 0.5 for j in range(ncol)]
+    minimos = [max((len(w) for c in col(j) for w in re.split(r"[\s/→-]+", c)), default=0) * 125 + 260
+               for j in range(ncol)]
+    if sum(minimos) >= total:
+        return [int(total * m / sum(minimos)) for m in minimos]
+    larg, livres = [0] * ncol, set(range(ncol))
+    while True:
+        resto = total - sum(larg[j] for j in range(ncol) if j not in livres)
+        soma = sum(pesos[j] for j in livres)
+        presas = {j for j in livres if resto * pesos[j] / soma < minimos[j]}
+        if not presas:
+            for j in livres:
+                larg[j] = int(resto * pesos[j] / soma)
+            return larg
+        for j in presas:
+            larg[j] = minimos[j]
+        livres -= presas
+
+
+def largura_util(documento):
+    """Largura da área de texto, em twips (lida do XML: alguns modelos têm margens fracionárias)."""
+    sect = documento.element.body.find(qn("w:sectPr"))
+    pg, mar = sect.find(qn("w:pgSz")), sect.find(qn("w:pgMar"))
+    return int(float(pg.get(qn("w:w"))) - float(mar.get(qn("w:left"))) - float(mar.get(qn("w:right"))))
+
+
+def aplicar_larguras(tbl_el, cols):
+    """Grava as larguras (em twips) em <w:tblW>, <w:tblGrid> e em cada <w:tcW> da tabela."""
+    tblPr = tbl_el.find(qn("w:tblPr"))
+    for velho in tblPr.findall(qn("w:tblW")):
+        tblPr.remove(velho)
+    w = OxmlElement("w:tblW")
+    w.set(qn("w:w"), str(sum(cols)))
+    w.set(qn("w:type"), "dxa")
+    tblPr.insert(1 if tblPr.find(qn("w:tblStyle")) is not None else 0, w)
+    grid = tbl_el.find(qn("w:tblGrid"))
+    for g, c in zip(grid.findall(qn("w:gridCol")), cols):
+        g.set(qn("w:w"), str(c))
+    for tr in tbl_el.findall(qn("w:tr")):
+        for j, tc in enumerate(tr.findall(qn("w:tc"))):
+            if j >= len(cols):
+                break
+            tcPr = tc.get_or_add_tcPr()
+            for velho in tcPr.findall(qn("w:tcW")):
+                tcPr.remove(velho)
+            tcW = OxmlElement("w:tcW")
+            tcW.set(qn("w:w"), str(cols[j]))
+            tcW.set(qn("w:type"), "dxa")
+            tcPr.insert(0, tcW)
+
+
+def largura_tabela(t, cont, textos):
     """Fixa a largura da tabela na largura útil do contêiner.
 
     Dentro de uma célula sem <w:tcW> (as caixas dos modelos), o python-docx cria a
     tabela com 1 polegada no total; o Word disfarça com o autoajuste, mas o Google
     Docs respeita a medida e espreme as colunas até quebrar letra a letra.
     """
-    larg = getattr(cont, "width", None)
-    if hasattr(cont, "width") and not larg:  # célula sem largura declarada
-        sec = cont.part.document.sections[0]
-        larg = sec.page_width - sec.left_margin - sec.right_margin
-    if not larg:
-        return  # corpo do documento: o python-docx já usa a largura da página
-    if hasattr(cont, "width"):
-        larg -= Cm(0.5)  # margens internas da célula que contém a tabela
-    col = int(larg / ncol)
-    tblPr = t._tbl.tblPr
-    for velho in tblPr.findall(qn("w:tblW")):
-        tblPr.remove(velho)
-    w = OxmlElement("w:tblW")
-    w.set(qn("w:w"), str(int(col * ncol / 635)))  # EMU -> twips (dxa)
-    w.set(qn("w:type"), "dxa")
-    tblPr.append(w)
-    for c in t.columns:
-        c.width = col
-    for r in t.rows:
-        for c in r.cells:
-            c.width = col
+    em_celula = hasattr(cont, "width")
+    larg = cont.width if em_celula else None
+    larg = int(larg / 635) if larg else largura_util(cont.part.document)  # EMU -> twips
+    if em_celula:
+        larg -= 283  # 0,5 cm de margens internas da célula que contém a tabela
+    aplicar_larguras(t._tbl, larguras_colunas(textos, larg))
 
 
 class Escritor:
@@ -256,7 +301,7 @@ class Escritor:
         t = self.cont.add_table(rows=len(cel), cols=ncol)
         self.primeiro = False
         bordas_tabela(t)
-        largura_tabela(t, self.cont, ncol)
+        largura_tabela(t, self.cont, cel)
         for i, r in enumerate(cel):
             for j in range(ncol):
                 c = t.cell(i, j)
@@ -662,8 +707,19 @@ def gerar_trabalho():
     return d, "Instrumentos Avaliativos", f"TEMPLATE ENTREGA DE TRABALHO - {DISCIPLINA}.docx"
 
 
+def salvar(gerados):
+    for d, pasta, nome in gerados:
+        destino = SAIDA / pasta / nome
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        d.save(destino)
+        print(destino.relative_to(RAIZ))
+
+
 def main():
     SAIDA.mkdir(exist_ok=True)
+    so_unidades = [int(a) for a in sys.argv[1:] if a in "1234"]
+    if so_unidades:  # só os templates das unidades pedidas (basta ter os modelos delas)
+        return salvar([gerar_unidade(u) for u in so_unidades])
     gerados = []
     for u in (1, 2, 3, 4):
         gerados.append(gerar_unidade(u))
@@ -679,11 +735,7 @@ def main():
     st = ementa.styles["Normal"]; st.font.name = FONTE; st.font.size = Pt(12)
     Escritor(ementa).escrever((RAIZ / "EMENTA.md").read_text(encoding="utf-8"))
     gerados.append((ementa, ".", f"Ementa oficial - {DISCIPLINA}.docx"))
-    for d, pasta, nome in gerados:
-        destino = SAIDA / pasta / nome
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        d.save(destino)
-        print(destino.relative_to(RAIZ))
+    salvar(gerados)
 
 
 if __name__ == "__main__":
