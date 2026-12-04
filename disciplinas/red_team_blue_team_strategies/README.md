@@ -22,6 +22,8 @@ Os IDs do MITRE ATT&CK seguem a versão atual (v19 em diante), em que a antiga *
 
 `python scripts/validar.py` confere as regras dos templates (estrutura, 700–1200 palavras e 3–5 imagens por aula, seções obrigatórias, formato e distribuição das questões, pesos do PBL). Os DOCX preenchidos são gerados por `python scripts/gerar_docx.py` (em `entregas_docx/`, fora do git), a partir dos modelos de `documentos/`, e foram reenviados ao Drive em 22/11/2026, substituindo os de 15/11. Nada foi validado pela coordenação ainda.
 
+**Atualização de 04/12/2026 (retorno do Osvaldo).** As tabelas dentro das caixas dos templates saíam com 1 polegada de largura e quebravam letra a letra no Drive; o `gerar_docx.py` passou a fixar a largura pela caixa e pelo conteúdo. No Drive foram substituídos os templates das Unidades 1 a 4 e a entrega de trabalho (a Unidade 1 e o trabalho foram corrigidos sobre o arquivo que estava lá, para preservar as edições da coordenação); questões e avaliação final não tinham o problema. Os roteiros das videoaulas 5 a 16 foram reescritos para explicar cada termo técnico na primeira vez que aparece e ler comandos e código passo a passo, com duração-alvo de 20 a 25 minutos. `python scripts/sincronizar_roteiros.py` regrava as cópias `unidade_N_roteiro.md`; `python scripts/gerar_docx.py 2 3 4` gera só os templates das unidades indicadas.
+
 Os slides das 16 aulas e da apresentação estão em HTML, com laboratórios embutidos (ver [Slides HTML e laboratórios](#slides-html-e-laboratórios)). O portal da disciplina é o [`index.html`](index.html).
 
 ## Fonte de verdade: o Google Drive
