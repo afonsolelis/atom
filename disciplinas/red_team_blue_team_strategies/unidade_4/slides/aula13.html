@@ -640,7 +640,7 @@ Labs.siem('#lab-siem', {
     { group: 'INC-2026-1202-01', name: '2. Quem abriu a sessão?', q: 'agent.name:SRV-ERP-01 and data.win.system.eventID:4624 and data.win.eventdata.logonType:10',
       cols: ['timestamp', 'agent.name', 'eventID', 'logonType', 'targetUserName', 'ipAddress'], total: 1, unit: 'evento',
       hist: [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], hot: [3],
-      rows: [['01/12 23:06:42', 'SRV-ERP-01', '4624', '10', 'caio.mendes', '10.10.200.41 (VPN)']],
+      rows: [['01/12 23:06:42', 'SRV-ERP-01', '4624', '10', 'caio.mendes', '10.10.200.15 (VPN)']],
       note: 'O evento 4624 com tipo 10 é um logon remoto por RDP. Ele chegou ao Wazuh, mas a R5, que alertaria RDP para servidor, está desligada.' },
     { group: 'INC-2026-1202-01', name: '3. De onde veio a conta?', q: 'decoder.name:netguard-vpn and data.srcuser:caio.mendes',
       cols: ['timestamp', 'usuário', 'IP de origem', 'evento', 'resultado'], total: 7, unit: 'eventos',
