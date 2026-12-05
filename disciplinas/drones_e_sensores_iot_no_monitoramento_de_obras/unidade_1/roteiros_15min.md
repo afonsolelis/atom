@@ -1,9 +1,9 @@
-# Roteiros Estendidos (17–19 minutos) — Unidade 1: Fundamentos, Regulamentação e Planejamento de Voo
+# Roteiros Estendidos (17–20 minutos) — Unidade 1: Fundamentos, Regulamentação e Planejamento de Voo
 
 - **Disciplina:** Drones e Sensores IoT no Monitoramento de Obras
 - **Conteudista:** Afonso Cesar Lelis Brandão
 - **Videoaulas:** 1 a 4
-- **Formato:** roteiro de narração **integral** — o texto em citação (>) é a fala completa. **Esta é a versão a gravar.** Duração-alvo: **17 a 19 minutos** por aula (cerca de 2.150 a 2.550 palavras faladas, a uns 135 palavras/min, já contando as pausas curtas das demonstrações). Os roteiros curtos de `unidade_1.md` são só um guia da sequência.
+- **Formato:** roteiro de narração **integral** — o texto em citação (>) é a fala completa. **Esta é a versão a gravar.** Duração-alvo: **17 a 20 minutos** por aula (cerca de 2.400 a 2.800 palavras faladas, a uns 140 palavras/min, já contando as pausas curtas das demonstrações). Os roteiros curtos de `unidade_1.md` são só um guia da sequência.
 
 > **Como usar:** leia as falas em citação na ordem. As marcações **[TELA]** indicam o slide no ar naquele momento, pelo número no deck da aula (`slides/aulaN.html`), na mesma ordem dos slides. Quando a fala manda clicar, o efeito descrito aparece na tela em poucos segundos; tabelas e listas dos slides **não** são lidas item a item: a fala comenta o essencial e o aluno lê o resto na tela. Nos slides interativos, o trecho **Na tela (passo a passo do que clicar, na ordem)** diz qual controle operar, com o rótulo exato que aparece no slide, e em que ponto da fala.
 
@@ -11,35 +11,35 @@
 
 ## Roteiro da Videoaula 1 — "A obra está atrasada? Como o drone transforma medição em resposta"
 
-**Duração-alvo:** cerca de 19:00 (17 a 19 minutos).
+**Duração-alvo:** cerca de 19:20 (17 a 20 minutos).
 
-### 1. Abertura (0:00 – 1:40)
+### 1. Abertura (0:00 – 2:00)
 
 **[TELA]** Slide 1 — capa; Slide 2 — sumário.
 
-> "Olá! Eu sou o professor Afonso Brandão, e seja muito bem-vindo, muito bem-vinda à primeira aula da disciplina Drones e Sensores IoT no Monitoramento de Obras. IoT é a sigla em inglês para Internet das Coisas: objetos que medem e conversam com a rede sozinhos. E eu quero começar com uma cena que todo engenheiro de obra já viveu, ou vai viver. Reunião mensal com o cliente. Sala do contêiner, café, projetor ligado."
+> "Bem-vinda e bem-vindo! Eu sou o professor Afonso Brandão, e esta é a primeira aula da disciplina Drones e Sensores IoT no Monitoramento de Obras. IoT é a sigla em inglês para Internet das Coisas: objetos que medem e conversam com a rede sozinhos. Olhando o sumário, a gente sai de um problema de obra, passa pelos conceitos e pelas contas e chega ao laboratório e à atividade final. E o problema de hoje é uma cena que todo engenheiro de obra já viveu, ou vai viver. Reunião mensal com o cliente. Sala do contêiner, café, projetor ligado."
 
 **[TELA]** Slide 3 — foto aérea do canteiro com a pergunta: "Afinal, estamos atrasados?".
 
-> "O cronograma diz que, nesta data, a obra deveria estar com 37 e meio por cento executados. O mestre de obras acha que está 'mais ou menos em dia'. O financeiro informa que já foram gastos 1 milhão e 450 mil reais. E o cliente olha para você e pergunta: 'Afinal, engenheiro, estamos atrasados? Estamos gastando mais do que deveríamos?' Repara que ninguém na sala tem a resposta. O mestre tem uma impressão. O financeiro tem um número de gasto, mas não sabe quanto esse gasto comprou de obra. E o cronograma tem uma previsão, mas ninguém mediu o realizado com rigor."
+> "O cronograma diz que, nesta data, a obra deveria estar com 37 e meio por cento executados. O mestre de obras acha que está 'mais ou menos em dia'. O financeiro informa que já foram gastos 1 milhão e 450 mil reais. Aí o cliente olha para você e pergunta: 'Afinal, engenheiro, estamos atrasados? Estamos gastando mais do que deveríamos?' E agora? Repara que ninguém na sala tem a resposta. O mestre tem uma impressão. O financeiro tem um número de gasto, mas não sabe quanto esse gasto comprou de obra. E o cronograma tem uma previsão, só que ninguém mediu o realizado com rigor. Todo mundo tem um pedaço, e ninguém tem a resposta inteira."
 
-> "Nesta aula, a gente vai entender por que e como se monitora uma obra, como se mede o avanço físico quando os serviços são tão diferentes entre si, e como dois índices simples — o IDP e o IDC — transformam medição em diagnóstico de prazo e de custo. E você vai ver exatamente onde o drone entra nessa conta. Vamos nessa."
+> "É essa resposta que a gente vai construir hoje. Vamos entender por que e como se monitora uma obra. Vamos ver como se mede o avanço físico quando os serviços são tão diferentes entre si. E vamos conhecer dois índices simples, o IDP e o IDC, que transformam medição em diagnóstico de prazo e de custo. No caminho, você vai ver exatamente onde o drone entra nessa conta. Vamos nessa?"
 
-### 2. Por que monitorar uma obra? (1:40 – 3:30)
+### 2. Por que monitorar uma obra? (2:00 – 4:00)
 
 **[TELA]** Slide 4 — Por que monitorar: as quatro dimensões (prazo, custo, segurança, qualidade).
 
-> "Primeiro, uma definição que eu quero que você leve para a vida profissional. Monitorar é medir de forma sistemática, ao longo do tempo, grandezas que indicam se a obra está se comportando como o projeto e o planejamento previram. Repara nas três ideias dentro dessa frase. 'Sistemática' quer dizer que tem método: sempre do mesmo jeito, com o mesmo critério. 'Ao longo do tempo' quer dizer que uma medição isolada vale pouco — o que conta é a tendência. E 'como previram' quer dizer que existe uma referência para comparar. Sem referência, você tem um número, não tem uma informação."
+> "Primeiro, uma definição que eu quero que você leve para a vida profissional. Monitorar é medir de forma sistemática, ao longo do tempo, grandezas que indicam se a obra está se comportando como o projeto e o planejamento previram. Parece frase de livro, né? Mas repara nas três ideias que moram dentro dela. 'Sistemática' quer dizer que tem método: sempre do mesmo jeito, com o mesmo critério. 'Ao longo do tempo' quer dizer que uma medição isolada vale pouco; o que conta é a tendência. É como se pesar na balança: um dia só não diz nada, a sequência das semanas diz. E 'como previram' quer dizer que existe uma referência para comparar. Sem referência, você tem um número, não tem uma informação."
 
-> "E por que a gente monitora? As razões cabem em quatro dimensões clássicas da gestão. Prazo: o avanço físico real comparado ao cronograma — quantos metros cúbicos foram escavados, quantos pavimentos foram concretados. Custo: a medição de serviços para pagamento, o controle de perdas e de retrabalho. Segurança: das pessoas e das estruturas — recalques, deslocamento de contenções, nível d'água em escavações. E qualidade: prumo, nível, espessura, desempenho dos materiais."
+> "E por que a gente monitora? As razões cabem em quatro dimensões clássicas da gestão. Prazo: o avanço físico real comparado ao cronograma. Quantos metros cúbicos foram escavados, quantos pavimentos foram concretados. Custo: a medição de serviços para pagamento, o controle de perdas e de retrabalho. Segurança, das pessoas e das estruturas: recalques, deslocamento de contenções, nível d'água em escavações. E qualidade: prumo, nível, espessura, desempenho dos materiais."
 
-> "Monitorar não é luxo: é a forma de transformar incerteza em informação. O orçamento partiu de uma produtividade estimada; o projeto de fundação partiu de alguns furos de sondagem. A realidade nunca é exatamente igual. O monitoramento é a obra respondendo ao planejamento: a hipótese estava certa — ou não. Nesta aula o foco vai ser prazo e custo; segurança e qualidade vão aparecer com força nas Unidades 3 e 4."
+> "Então monitorar não é luxo: é a forma de transformar incerteza em informação. Pensa comigo. O orçamento partiu de uma produtividade estimada. O projeto de fundação partiu de alguns furos de sondagem. E a realidade nunca é exatamente igual ao papel. O monitoramento é a obra respondendo ao planejamento: a hipótese estava certa, ou não estava. Nesta aula, o foco vai ser prazo e custo; segurança e qualidade vão aparecer com força nas Unidades 3 e 4. E como é que isso sempre foi feito?"
 
-### 3. Do diário de obra ao canteiro conectado (3:30 – 5:10)
+### 3. Do diário de obra ao canteiro conectado (4:00 – 5:40)
 
 **[TELA]** Slide 5 — foto aérea do canteiro do Pronto-Socorro Central de Itapevi: as três fragilidades do jeito tradicional.
 
-> "Como isso é feito tradicionalmente? Com o diário de obra, com vistorias visuais, com fotos de celular e com campanhas periódicas de topografia. Um técnico vai lá uma vez por mês, mede, anota na planilha, e o dado vira relatório alguns dias depois. Isso funciona — muita obra boa foi feita assim. Mas tem três fragilidades. A primeira é a baixa frequência: a medição é mensal, e muita coisa acontece entre duas medições. A segunda é o atraso: o dado leva dias para virar relatório e chegar a quem decide. E a terceira é a subjetividade: 'a escavação está quase no fim' significa uma coisa para o encarregado e outra para o fiscal do cliente."
+> "Tradicionalmente, com o diário de obra, com vistorias visuais, com fotos de celular e com campanhas periódicas de topografia. Um técnico vai lá uma vez por mês, mede, anota na planilha, e o dado vira relatório alguns dias depois. Isso funciona, e muita obra boa foi feita assim. Mas tem três fragilidades. A primeira é a baixa frequência: a medição é mensal, e muita coisa acontece entre duas medições. A segunda é o atraso: o dado leva dias para virar relatório e chegar a quem decide. E a terceira é a subjetividade: 'a escavação está quase no fim' significa uma coisa para o encarregado e outra, bem diferente, para o fiscal do cliente."
 
 **[TELA]** Slide 6 — o canteiro conectado em 3D (gire a cena).
 
@@ -48,13 +48,13 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "Um drone sobrevoa o canteiro inteiro": arrastar a cena com o mouse até o drone ficar de frente, varrendo o terreno em faixas paralelas; rolar a roda do mouse para aproximar (a dica "Arraste para girar · role para aproximar" fica no rodapé da cena).
 3. Na fala "Sensores em contenções e estruturas": apontar os sensores pulsando na escavação e os pacotes indo ao gateway e à nuvem, e o contador "Leituras recebidas".
 
-> "No canteiro conectado, a lógica muda. Um drone sobrevoa o canteiro inteiro em vinte minutos e gera uma ortofoto — uma foto aérea com escala constante, que funciona como mapa — e um modelo 3D do terreno, de onde sai o volume escavado. Sensores em contenções e estruturas mandam leituras sozinhos para a nuvem. A frequência sobe, o atraso cai de dias para horas e, principalmente, o dado passa a ser quantitativo, datado e rastreável. Não é mais 'quase no fim': é 39 mil metros cúbicos medidos no dia 14, com o arquivo guardado. E repara que isso é exatamente o que os indicadores de controle precisam para funcionar."
+> "No canteiro conectado, a lógica muda. Um drone sobrevoa o canteiro inteiro em vinte minutos e gera dois produtos. Um é a ortofoto, uma foto aérea com escala constante, que funciona como mapa. O outro é um modelo 3D do terreno, de onde sai o volume escavado. Sensores em contenções e estruturas mandam leituras sozinhos para a nuvem, dia e noite. O que muda com isso? A frequência sobe, o atraso cai de dias para horas e, principalmente, o dado passa a ser quantitativo, datado e rastreável. Não é mais 'quase no fim': é 39 mil metros cúbicos medidos no dia 14, com o arquivo guardado. E olha só: isso é exatamente o que os indicadores de controle precisam para funcionar."
 
-### 4. O ciclo do controle: medir, comparar, decidir, agir (5:10 – 7:00)
+### 4. O ciclo do controle: medir, comparar, decidir, agir (5:40 – 8:00)
 
 **[TELA]** Slide 7 — o ciclo dado → informação → decisão → ação, revelado passo a passo.
 
-> "Agora, o primeiro alerta da disciplina: dado sozinho não salva obra nenhuma. O valor está no ciclo que o dado percorre. Primeira etapa: dado — a leitura bruta. 'Foram escavados 39 mil metros cúbicos.' Isso, sozinho, não diz se é bom ou ruim. Segunda: informação — o dado comparado a uma referência. 'O previsto para hoje era 45 mil.' Agora eu entendo: estou atrasado na terraplenagem. Terceira: decisão — o julgamento técnico de quem tem conhecimento e autoridade. 'Vamos mobilizar mais uma escavadeira na frente norte.' E quarta: ação — a escavadeira chegando de fato ao canteiro."
+> "Agora, o primeiro alerta da disciplina: dado sozinho não salva obra nenhuma. O valor está no caminho que o dado percorre, e esse caminho tem quatro etapas. Primeira: dado, a leitura bruta. 'Foram escavados 39 mil metros cúbicos.' Isso, sozinho, não diz se é bom ou ruim. Segunda: informação, que é o dado comparado a uma referência. 'O previsto para hoje era 45 mil.' Agora eu entendo: estou atrasado na terraplenagem. Terceira: decisão, o julgamento técnico de quem tem conhecimento e autoridade. 'Vamos mobilizar mais uma escavadeira na frente norte.' E quarta: ação, a escavadeira chegando de fato ao canteiro. Se o ciclo para no meio, o dado virou só arquivo."
 
 **[TELA]** Slide 8 — malha aberta × malha fechada, com a analogia do termostato.
 
@@ -64,17 +64,17 @@ Na tela (passo a passo do que clicar, na ordem):
 3. Na fala "Em malha fechada, a medição realimenta a execução": clicar em "Malha fechada (termostato)". A curva fica colada na meta de 23 °C, e a faixa "compressor" liga e desliga conforme a medição.
 4. Se a animação já tiver terminado, clicar em "↺ Reiniciar" para desenhá-la de novo.
 
-> "A engenharia de controle tem um nome para isso. Em malha aberta, você mede e arquiva: a medição vira relatório, o relatório vai para a pasta, e ninguém compara com a referência a tempo de agir. Em malha fechada, a medição realimenta a execução: medir, comparar, decidir, agir — e medir de novo, para confirmar que a escavadeira extra resolveu. A analogia clássica é o ar-condicionado com termostato: ele mede a temperatura, compara com os 23 graus que você escolheu, liga ou desliga o compressor e mede de novo."
+> "A engenharia de controle tem um nome para isso. Em malha aberta, você mede e arquiva: a medição vira relatório, o relatório vai para a pasta, e ninguém compara com a referência a tempo de agir. Em malha fechada, a medição realimenta a execução: medir, comparar, decidir, agir e medir de novo, para confirmar que a escavadeira extra resolveu. A analogia clássica você tem em casa: o ar-condicionado com termostato. Ele mede a temperatura, compara com os 23 graus que você escolheu, liga ou desliga o compressor e mede de novo. Olha a diferença no gráfico quando ele trabalha só por tempo fixo, sem medir nada: bate o sol na janela, e a sala esquenta sem ninguém reagir."
 
-> "E esse ciclo não é novidade na construção. O Aldo Dórea Mattos, no livro Planejamento e controle de obras, que é bibliografia básica desta disciplina, coloca no centro do controle o ciclo PDCA: planejar, executar, verificar e agir. É a mesma malha fechada. O que a tecnologia faz é encurtar o ciclo e torná-lo confiável. Quando esse laço passa a ser automático e contínuo entre a obra e um modelo digital, a gente fala em gêmeo digital — um tema que volta na Unidade 4. Por enquanto, guarde: a tecnologia que não encurta nem torna mais confiável o ciclo de controle é enfeite."
+> "E esse ciclo não é novidade na construção. O Aldo Dórea Mattos, no livro Planejamento e controle de obras, que é bibliografia básica desta disciplina, coloca no centro do controle o ciclo PDCA: planejar, executar, verificar e agir. É a mesma malha fechada, com outro nome. O que a tecnologia faz é encurtar o ciclo e torná-lo confiável. Quando esse laço passa a ser automático e contínuo entre a obra e um modelo digital, a gente fala em gêmeo digital, um tema que volta na Unidade 4. Por enquanto, guarde uma frase: a tecnologia que não encurta nem torna mais confiável o ciclo de controle é enfeite."
 
-### 5. Avanço físico e curva S (7:00 – 9:20)
+### 5. Avanço físico e curva S (8:00 – 10:20)
 
 **[TELA]** Slide 9 — avanço físico ponderado: serviços com unidades diferentes e pesos pelo orçamento.
 
-> "Agora a pergunta técnica: como medir o avanço de uma obra em que a terraplenagem é medida em metros cúbicos, a estaca em metros, a forma em metros quadrados e a estrutura em pavimentos? Não dá para somar metros cúbicos com metros. A solução é ponderar cada serviço pelo peso dele no orçamento. O peso é o custo do serviço dividido pelo custo total. O avanço físico da obra é a soma, para todos os serviços, do peso vezes a porcentagem executada daquele serviço."
+> "Agora a pergunta técnica: como medir o avanço de uma obra em que a terraplenagem é medida em metros cúbicos, a estaca em metros, a forma em metros quadrados e a estrutura em pavimentos? Não dá para somar metros cúbicos com metros; é como somar banana com laranja. A saída é ponderar cada serviço pelo peso dele no orçamento. E o peso é simples: o custo do serviço dividido pelo custo total. Com isso, o avanço físico da obra é a soma, para todos os serviços, do peso vezes a porcentagem executada daquele serviço."
 
-> "Um exemplo rápido: se a terraplenagem representa 30% do orçamento e está 65% executada, ela contribui com 0,30 vezes 0,65, ou seja, 19,5 pontos percentuais para o avanço da obra. Faz isso para cada serviço e soma. É simples, mas tem uma consequência importante: o avanço físico depende da qualidade da medição de cada serviço. Se o volume de terraplenagem está errado, o avanço da obra inteira está errado."
+> "Um exemplo rápido. Se a terraplenagem representa 30% do orçamento e está 65% executada, ela contribui com 0,30 vezes 0,65, ou seja, 19,5 pontos percentuais para o avanço da obra. Você faz isso para cada serviço e soma. É simples, mas tem uma consequência importante: o avanço físico depende da qualidade da medição de cada serviço. Se o volume de terraplenagem está errado, o avanço da obra inteira está errado junto."
 
 **[TELA]** Slide 10 — curva S previsto × realizado (passe o mouse pelos meses).
 
@@ -84,35 +84,35 @@ Na tela (passo a passo do que clicar, na ordem):
 3. Na fala "A curva S pode ser física, em porcentagem, ou físico-financeira, em reais": clicar em "Físico-financeira (R$)". No mês 5: "Previsto: R$ 1,50 mi", "Realizado: R$ 1,30 mi", "Diferença: −R$ 200 mil".
 4. Clicar em "Física (%)" e deixar o mouse parado no mês 5 para a fala "Olha a tela: no mês 5".
 
-> "E aqui entra uma das ferramentas mais usadas do controle de obras: a curva S. Pegue o avanço previsto em cada período, acumule mês a mês e desenhe. A curva sai com formato de S. No começo, ela é suave: é a mobilização, o canteiro sendo montado, pouca produção. No meio, fica íngreme: é a produção plena, várias frentes trabalhando ao mesmo tempo. E no fim volta a se achatar: acabamentos, testes, desmobilização."
+> "E aqui entra uma das ferramentas mais usadas do controle de obras: a curva S. A receita é esta: pegue o avanço previsto em cada período, acumule mês a mês e desenhe. A curva sai com formato de S, e cada trecho conta uma fase da obra. No começo, ela é suave: é a mobilização, o canteiro sendo montado, pouca produção. No meio, fica íngreme: é a produção plena, várias frentes trabalhando ao mesmo tempo. E no fim volta a se achatar: acabamentos, testes, desmobilização."
 
-> "A curva S pode ser física, em porcentagem, ou físico-financeira, em reais. Ela é a linha de base. A cada medição, você desenha a curva do realizado por cima. Se o realizado está abaixo do previsto, a obra está atrasada; se está acima, adiantada. Olha a tela: no mês 5, a curva prevista está em 37 e meio por cento, e a realizada em 32 e meio. A diferença é visual, imediata. Qualquer pessoa na reunião entende."
+> "A curva S pode ser física, em porcentagem, ou físico-financeira, em reais. Ela é a linha de base, o combinado. A cada medição, você desenha a curva do realizado por cima. Se o realizado está abaixo do previsto, a obra está atrasada; se está acima, adiantada. Olha a tela: no mês 5, a curva prevista está em 37 e meio por cento, e a realizada em 32 e meio. A diferença é visual, imediata. Qualquer pessoa na reunião entende, mesmo sem ser engenheira."
 
-### 6. Valor agregado: IDP e IDC (9:20 – 12:20)
+### 6. Valor agregado: IDP e IDC (10:20 – 13:00)
 
 **[TELA]** Slide 11 — as três grandezas: VP, VA e CR.
 
-> "Só que a curva S física responde só metade da pergunta do cliente. Ela diz se estamos atrasados, mas não diz se estamos gastando demais. Para juntar prazo e custo, existe a análise de valor agregado. Ela usa três grandezas, todas em reais e acumuladas até a data de controle."
+> "Só que a curva S física responde só metade da pergunta do cliente. Ela diz se estamos atrasados, mas não diz se estamos gastando demais. Como juntar prazo e custo na mesma régua? Para isso existe a análise de valor agregado. Ela usa três grandezas, todas em reais e acumuladas até a data de controle."
 
-> "A primeira é o VP, valor planejado: quanto do orçamento deveria ter sido executado até hoje, segundo o cronograma. A segunda é o VA, valor agregado: quanto do orçamento corresponde ao que foi de fato executado. A conta é o avanço físico vezes o orçamento total, que a gente chama de ONT, orçamento no término. E a terceira é o CR, custo real: quanto efetivamente se gastou para executar o que foi executado."
+> "A primeira é o VP, valor planejado: quanto do orçamento deveria ter sido executado até hoje, segundo o cronograma. A segunda é o VA, valor agregado: quanto do orçamento corresponde ao que foi de fato executado. A conta é o avanço físico vezes o orçamento total, que a gente chama de ONT, orçamento no término. E a terceira é o CR, custo real: quanto efetivamente se gastou para executar o que foi executado. Em resumo: o que eu devia ter feito, o que eu fiz e o que eu paguei."
 
-> "Repara na sutileza do VA. Ele não é o que eu gastei; é o quanto vale, a preço de orçamento, aquilo que eu construí. Se eu executei 32 e meio por cento de uma obra de 4 milhões, eu agreguei 1 milhão e 300 mil reais de obra — não importa quanto eu tenha pago por isso."
+> "Repara na sutileza do VA, porque é aqui que muita gente escorrega. Ele não é o que eu gastei; é o quanto vale, a preço de orçamento, aquilo que eu construí. Se eu executei 32 e meio por cento de uma obra de 4 milhões, eu agreguei 1 milhão e 300 mil reais de obra, não importa quanto eu tenha pago por isso."
 
 **[TELA]** Slide 12 — os índices IDP e IDC e a estimativa no término.
 
-> "Com as três grandezas, saem dois índices. O IDP, índice de desempenho de prazo, é VA dividido por VP: o que eu agreguei sobre o que eu deveria ter agregado. Menor que 1, a obra está atrasada. O IDC, índice de desempenho de custo, é VA dividido por CR: o que eu agreguei sobre o que eu gastei. Menor que 1, cada real gasto está comprando menos de um real de obra. E dá para projetar: a estimativa no término, a ENT, é aproximadamente o orçamento dividido pelo IDC — quanto a obra vai custar se o desempenho de custo continuar igual."
+> "Com as três grandezas, saem dois índices. O IDP, índice de desempenho de prazo, é VA dividido por VP: o que eu agreguei sobre o que eu deveria ter agregado. Menor que 1, a obra está atrasada. O IDC, índice de desempenho de custo, é VA dividido por CR: o que eu agreguei sobre o que eu gastei. Menor que 1, cada real gasto está comprando menos de um real de obra. E dá para olhar para a frente: a estimativa no término, a ENT, é aproximadamente o orçamento dividido pelo IDC. Ela diz quanto a obra vai custar se o desempenho de custo continuar igual."
 
-> "E agora o ponto que liga tudo à nossa disciplina. O VA depende inteiramente da medição do executado. Se a medição é ruim, o IDP e o IDC são ruins, e a decisão é ruim. O drone entra justamente aqui: volumes de terraplenagem, áreas de pavimentação, número de pavimentos, frentes de fachada — tudo medido de forma rápida, frequente e rastreável."
+> "E agora o ponto que liga tudo à nossa disciplina. O VA depende inteiramente da medição do executado. Se a medição é ruim, o IDP e o IDC são ruins, e a decisão é ruim. É aí que o drone entra: volumes de terraplenagem, áreas de pavimentação, número de pavimentos, frentes de fachada, tudo medido de forma rápida, frequente e rastreável. Quer dizer que o drone resolve tudo?"
 
-### 7. O que drones e sensores resolvem — e o que não resolvem (12:20 – 13:40)
+### 7. O que drones e sensores resolvem — e o que não resolvem (13:00 – 13:50)
 
 **[TELA]** Slide 13 — o que resolve e o que não resolve, com a foto da estação total robótica e do prisma.
 
-> "Então vamos ser honestos sobre a tecnologia. Drones e sensores resolvem cobertura — o canteiro inteiro num voo; frequência — medições semanais em vez de mensais; acesso — fachadas e taludes sem expor ninguém; e rastreabilidade — o dado datado e georreferenciado, que serve até como prova numa disputa contratual sobre medição."
+> "Vamos ser honestos sobre a tecnologia. Drones e sensores resolvem quatro coisas. Cobertura: o canteiro inteiro num voo. Frequência: medições semanais em vez de mensais. Acesso: fachadas e taludes sem expor ninguém. E rastreabilidade: o dado datado e georreferenciado, que serve até como prova numa disputa contratual sobre medição."
 
-> "Mas eles não resolvem cronograma mal feito. Não resolvem orçamento sem estrutura analítica — se eu não sei quanto custa cada serviço, não tenho os pesos. Não resolvem a falta de alguém com autoridade para decidir. E a topografia não desaparece: essa foto é de uma estação total com prisma. É a topografia, com estação total e GNSS, que fornece os pontos de controle e valida o levantamento com drone. Uma tecnologia complementa a outra."
+> "Mas eles não resolvem cronograma mal feito. Não resolvem orçamento sem estrutura analítica: se eu não sei quanto custa cada serviço, não tenho os pesos. Não resolvem a falta de alguém com autoridade para decidir. E a topografia não desaparece. Olha a foto: é uma estação total com prisma. É a topografia, com estação total e GNSS, o posicionamento por satélite, que fornece os pontos de controle e valida o levantamento com drone. Uma tecnologia complementa a outra."
 
-### 8. Exemplo numérico: respondendo ao cliente (13:40 – 16:30)
+### 8. Exemplo numérico: respondendo ao cliente (13:50 – 16:20)
 
 **[TELA]** Slide 14 — calculadora do avanço ponderado e do valor agregado (valores iniciais do exemplo).
 
@@ -122,13 +122,13 @@ Na tela (passo a passo do que clicar, na ordem):
 3. Na fala "IDP: 1,3 dividido por 1,5": apontar "IDP = VA / VP: 0,87", "IDC = VA / CR: 0,90" e o número em destaque "ENT ≈ ONT / IDC: R$ 4.461.538"; apontar as barras "VP (planejado)", "VA (agregado)" e "CR (gasto)".
 4. Na resposta ao cliente: apontar "Diagnóstico: atrasada e acima do custo".
 
-> "Agora vamos responder ao cliente da abertura, com valores ilustrativos. Uma obra industrial com orçamento de 4 milhões de reais e quatro serviços. Terraplenagem: 1 milhão e 200 mil, peso 0,30. Contenção: 800 mil, peso 0,20. Fundações: 1 milhão, peso 0,25. Estrutura: 1 milhão, peso 0,25."
+> "Agora vamos responder ao cliente da abertura, com valores ilustrativos. Uma obra industrial com orçamento de 4 milhões de reais e quatro serviços. Terraplenagem: 1 milhão e 200 mil, peso 0,30. Contenção: 800 mil, peso 0,20. Fundações: 1 milhão, peso 0,25. Estrutura: 1 milhão, peso 0,25. Somou os pesos? Dá 1, como tem que dar."
 
-> "Na medição do mês 5, o drone mediu 39 mil metros cúbicos escavados, de um total de 60 mil: 65% da terraplenagem. A medição de campo indicou 40% da contenção, 20% das fundações e a estrutura ainda não começou. O avanço físico: 0,30 vezes 0,65, mais 0,20 vezes 0,40, mais 0,25 vezes 0,20, mais zero. Dá 0,195 mais 0,08 mais 0,05: 0,325, ou 32 e meio por cento. O VA: 0,325 vezes 4 milhões, 1 milhão e 300 mil reais."
+> "Na medição do mês 5, o drone mediu 39 mil metros cúbicos escavados, de um total de 60 mil: 65% da terraplenagem. A medição de campo indicou 40% da contenção, 20% das fundações, e a estrutura ainda não começou. Vamos ao avanço físico, passo a passo: 0,30 vezes 0,65, mais 0,20 vezes 0,40, mais 0,25 vezes 0,20, mais zero. Dá 0,195 mais 0,08 mais 0,05: 0,325, ou 32 e meio por cento. E o VA: 0,325 vezes 4 milhões, 1 milhão e 300 mil reais."
 
-> "O cronograma previa 37 e meio por cento: VP de 1 milhão e 500 mil. O financeiro informou CR de 1 milhão e 450 mil. IDP: 1,3 dividido por 1,5, aproximadamente 0,87. IDC: 1,3 dividido por 1,45, aproximadamente 0,90. ENT: 4 milhões dividido pelo IDC — sem arredondar, 0,897 —, cerca de 4 milhões e 460 mil."
+> "O cronograma previa 37 e meio por cento: VP de 1 milhão e 500 mil. O financeiro informou CR de 1 milhão e 450 mil. Agora os índices. IDP: 1,3 dividido por 1,5, aproximadamente 0,87. IDC: 1,3 dividido por 1,45, aproximadamente 0,90. E a ENT: 4 milhões dividido pelo IDC, que sem arredondar é 0,897. Dá cerca de 4 milhões e 460 mil."
 
-> "Agora a resposta ao cliente, em duas frases. 'A obra está atrasada: agregamos 87% do valor que deveríamos ter agregado até hoje. E estamos acima do custo: cada real gasto agregou 90 centavos de obra; mantido esse desempenho, o custo final ficaria cerca de 460 mil reais acima do orçamento.' Isso é muito diferente de 'está mais ou menos em dia'."
+> "Agora a resposta ao cliente, em duas frases. 'A obra está atrasada: agregamos 87% do valor que deveríamos ter agregado até hoje. E estamos acima do custo: cada real gasto agregou 90 centavos de obra; mantido esse desempenho, o custo final ficaria cerca de 460 mil reais acima do orçamento.' Percebe a diferença? Isso está muito longe de 'está mais ou menos em dia'."
 
 **[TELA]** Slide 15 — sensibilidade: arraste o controle do volume medido de 39.000 para 36.000 m³.
 
@@ -136,9 +136,9 @@ Na tela (passo a passo do que clicar, na ordem):
 1. O controle "Volume escavado medido (de 60.000 m³)" abre em 39.000 m³: "Terraplenagem executada: 65,0 %", "Avanço físico %AF: 32,5 %", "VA: R$ 1.300.000" e, em destaque, "Diferença de VA em relação a 39.000 m³: R$ 0".
 2. Na fala "Vou arrastar o volume medido de 39 mil para 36 mil": arrastar o controle até 36.000 m³ (passo de 500). A terraplenagem cai para 60,0 %, o %AF para 31,0 %, o VA para R$ 1.240.000, a diferença em destaque vai a R$ -60.000 e o "IDP" cai de 0,87 para 0,83; a barra "VA com o volume medido" fica menor que "VA com 39.000 m³".
 
-> "E um detalhe que mostra por que a exatidão importa. Vou arrastar o volume medido de 39 mil para 36 mil metros cúbicos — um erro de 3 mil, 5% do total. O avanço da terraplenagem cai 5 pontos, e o VA cai 60 mil reais. Sessenta mil reais de diferença na medição, que podem virar pagamento a mais ou a menos para o empreiteiro. Por isso, na Unidade 2, a gente vai se preocupar tanto com pontos de controle e precisão do levantamento: a exatidão do drone é dinheiro."
+> "E um detalhe que mostra por que a exatidão importa. Vou arrastar o volume medido de 39 mil para 36 mil metros cúbicos. É um erro de 3 mil, 5% do total. O avanço da terraplenagem cai 5 pontos, e o VA cai 60 mil reais. Sessenta mil reais de diferença na medição, que podem virar pagamento a mais ou a menos para o empreiteiro. Por isso, na Unidade 2, a gente vai se preocupar tanto com pontos de controle e com a precisão do levantamento: a exatidão do drone é dinheiro."
 
-### 9. Laboratório: a Torre A no simulador da disciplina (16:30 – 18:00)
+### 9. Laboratório: a Torre A no simulador da disciplina (16:20 – 18:00)
 
 **[TELA]** Slide 16 — laboratório no simulador da obra Torre A, aberto na aba Canteiro (planta com os onze sensores, a grua com o gateway GW-01 e o prédio vizinho).
 
@@ -151,19 +151,19 @@ Na tela (passo a passo do que clicar, na ordem):
 
 Atenção: não clicar em "Voar e processar o voo desta semana": é o laboratório da Aula 8 e muda o avanço medido para 40,8%. Ao sair e voltar a este slide, o simulador reinicia sozinho (relógio de novo em 07:00).
 
-> "Agora, tudo isso numa obra. É a Torre A, a obra fictícia que acompanha a disciplina inteira: três subsolos escavados colados a um prédio antigo, de 1968, com fundação rasa. Clico em Iniciar, e o relógio da obra começa a andar. Os pontinhos azuis saindo dos sensores são leituras viajando até o gateway, no topo da grua."
+> "Agora, tudo isso numa obra. É a Torre A, a obra fictícia que acompanha a disciplina inteira: três subsolos escavados colados a um prédio antigo, de 1968, com fundação rasa. Dá para imaginar a preocupação do vizinho, né? Clico em Iniciar, e o relógio da obra começa a andar. Os pontinhos azuis saindo dos sensores são leituras viajando até o gateway, o aparelho que recebe os dados dos sensores, no topo da grua."
 
-> "Clico no I-2, o inclinômetro da cortina junto ao prédio antigo. Ele mede quanto o topo da cortina se deslocou: uns 8,6 milímetros. Os limites são 10, 14 e 18 milímetros: atenção, alerta e alarme. E cada nível tem uma ação combinada antes: com 10, avisar o projetista; com 14, iniciar o reforço previsto; com 18, paralisar a escavação naquela frente. É a malha fechada escrita antes de o problema acontecer."
+> "Clico no I-2, o inclinômetro da cortina junto ao prédio antigo. Ele mede quanto o topo da cortina se deslocou: uns 8,6 milímetros. Os limites são 10, 14 e 18 milímetros: atenção, alerta e alarme. E cada nível tem uma ação combinada antes. Com 10, avisar o projetista; com 14, iniciar o reforço previsto; com 18, paralisar a escavação naquela frente. É a malha fechada escrita antes de o problema acontecer."
 
-> "Na aba Leituras, cada linha é uma medição, com a hora, o valor bruto do sensor e o valor já convertido em milímetros: dado datado e rastreável."
+> "Na aba Leituras, cada linha é uma medição, com a hora, o valor bruto do sensor e o valor já convertido em milímetros. É aquilo que a gente chamou de dado datado e rastreável."
 
-> "E na aba Drone e BIM: o voo do drone mediu 38,7% de avanço, e o cronograma previa 45%. IDP de 0,86: obra atrasada, o mesmo raciocínio da nossa resposta ao cliente. Medir só vale se a medida for comparada com um limite ou com um plano, e virar decisão."
+> "E na aba Drone e BIM: o voo do drone mediu 38,7% de avanço, e o cronograma previa 45%. IDP de 0,86: obra atrasada, o mesmo raciocínio da nossa resposta ao cliente. A lição é uma só: medir só vale se a medida for comparada com um limite ou com um plano, e virar decisão."
 
-### 10. Atividade prática + encerramento (18:00 – 19:00)
+### 10. Atividade prática + encerramento (18:00 – 19:20)
 
 **[TELA]** Slide 17 — Atividade prática.
 
-> "Sua missão até a próxima aula. Escolha uma obra que você conhece e liste quatro serviços principais, com um custo estimado e um avanço executado para cada um. Calcule o avanço físico ponderado e o VA, arbitre um VP e um CR plausíveis, calcule IDP e IDC e escreva o diagnóstico em duas frases. E indique quais avanços poderiam ser medidos por drone, quais por sensor e quais exigem medição convencional."
+> "Sua missão até a próxima aula. Escolha uma obra que você conhece e liste quatro serviços principais, com um custo estimado e um avanço executado para cada um. Calcule o avanço físico ponderado e o VA, arbitre um VP e um CR plausíveis, calcule IDP e IDC e escreva o diagnóstico em duas frases, como a gente fez para o cliente. E indique quais avanços poderiam ser medidos por drone, quais por sensor e quais exigem medição convencional."
 
 **[TELA]** Slide 18 — Pontos-chave; Slide 19 — encerramento e gancho para a Aula 2.
 
@@ -175,17 +175,17 @@ Atenção: não clicar em "Voar e processar o voo desta semana": é o laboratór
 
 ## Roteiro da Videoaula 2 — "Um drone serve para tudo? O sensor certo para cada pergunta da obra"
 
-**Duração-alvo:** cerca de 18:10 (17 a 19 minutos).
+**Duração-alvo:** cerca de 17:10 (17 a 20 minutos).
 
 ### 1. Abertura (0:00 – 1:20)
 
 **[TELA]** Slide 1 — capa; Slide 2 — sumário.
 
-> "Olá! Bem-vindo, bem-vinda à segunda aula. Na aula passada, a gente viu que o drone entra no controle da obra medindo o executado. Hoje eu quero abrir o drone e olhar para o que ele carrega, porque nem todo drone serve para tudo. E começo com uma cena."
+> "Bem-vinda e bem-vindo! Vamos continuar a nossa disciplina, agora com a aula de tipos de drones e sensores embarcados. Na aula passada, a gente viu que o drone entra no controle da obra medindo o executado. Hoje eu quero abrir o drone e olhar para o que ele carrega, porque nem todo drone serve para tudo. Olhando o sumário: a gente sai de um problema, conhece as aeronaves e os sensores, faz duas contas e fecha com a atividade. E o problema é esta cena."
 
 **[TELA]** Slide 3 — os dois pedidos: loteamento de 120 ha e fachada com placas descolando.
 
-> "Dois pedidos chegam no mesmo dia. O primeiro, da gerência: o volume escavado de um loteamento de 120 hectares — mais de cem campos de futebol. O segundo, do síndico de um condomínio de 15 anos: onde as placas cerâmicas da fachada estão descolando, antes que uma caia na calçada. A construtora tem um único drone, pequeno, com câmera comum. Ele serve para os dois? A resposta é não — e, no fim desta aula, você vai saber explicar por quê, e o que comprar ou contratar para cada caso. Vamos conhecer as famílias de drones, os componentes e os sensores embarcados."
+> "Dois pedidos chegam no mesmo dia. O primeiro vem da gerência: o volume escavado de um loteamento de 120 hectares, mais de cem campos de futebol. O segundo vem do síndico de um condomínio de 15 anos: onde as placas cerâmicas da fachada estão descolando, antes que uma caia na calçada. A construtora tem um único drone, pequeno, com câmera comum. Ele serve para os dois? A resposta é não. E, no fim desta aula, você vai saber explicar por quê, e o que comprar ou contratar para cada caso. Para chegar lá, vamos conhecer as famílias de drones, os componentes e os sensores embarcados."
 
 ### 2. Drone, UA, UAS e RPA: os termos (1:20 – 2:10)
 
@@ -196,21 +196,21 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "Se o rádio falha, o sistema falha": clicar em "⚡ Falha no enlace". A linha fica vermelha e tracejada, com um ✕ e o aviso "enlace perdido: o sistema falhou"; a aeronave mostra "sem comando…" e, cerca de um segundo depois, "retorno automático (RTH)", voltando para o lado da estação.
 3. Na fala "A literatura técnica também usa RPA": clicar em "Enlace normal" para religar o enlace.
 
-> "Primeiro, os nomes. 'Drone' é o nome popular — o que a gente fala no canteiro. A regulamentação fala em aeronave não tripulada, a UA, e em sistema de aeronave não tripulada, o UAS. E por que 'sistema'? Porque o UAS é a aeronave mais a estação de pilotagem remota e o enlace de comando entre elas. Se o rádio falha, o sistema falha, mesmo com a aeronave perfeita. A literatura técnica também usa RPA, a aeronave remotamente pilotada. E um lembrete: drone sobre obra, para uma construtora, é uso profissional, e segue as regras que você vai ver na Aula 3."
+> "Primeiro, os nomes, para ninguém se perder. 'Drone' é o nome popular, o que a gente fala no canteiro. A regulamentação fala em aeronave não tripulada, a UA, e em sistema de aeronave não tripulada, o UAS. E por que 'sistema'? Porque o UAS é a aeronave mais a estação de pilotagem remota e o enlace de comando entre elas, que é a ligação por rádio. Se o rádio falha, o sistema falha, mesmo com a aeronave perfeita. Olha na tela o que acontece quando o enlace cai. A literatura técnica também usa RPA, a aeronave remotamente pilotada. E um lembrete: drone sobre obra, para uma construtora, é uso profissional, e segue as regras que você vai ver na Aula 3."
 
 ### 3. As três famílias: multirrotor, asa fixa e VTOL (2:10 – 4:00)
 
 **[TELA]** Slide 5 — as três famílias lado a lado.
 
-> "Existem três grandes famílias. A primeira é o multirrotor — quadricóptero, hexacóptero, octocóptero, conforme o número de hélices. Ele decola na vertical, paira parado no ar e manobra com precisão. Isso faz dele o ideal para inspeção de fachadas e estruturas, e para áreas pequenas, como o canteiro urbano. A limitação é a autonomia: tipicamente de 20 a 45 minutos. Ficar parado no ar é caro: os rotores sustentam todo o peso o tempo todo."
+> "Existem três grandes famílias. A primeira é o multirrotor: quadricóptero, hexacóptero, octocóptero, conforme o número de hélices. Ele decola na vertical, paira parado no ar e manobra com precisão, quase como um beija-flor. Isso faz dele o ideal para inspeção de fachadas e estruturas, e para áreas pequenas, como o canteiro urbano. A limitação é a autonomia: tipicamente de 20 a 45 minutos. E faz sentido, porque ficar parado no ar é caro: os rotores sustentam todo o peso o tempo todo."
 
-> "A segunda é a asa fixa. Voa como um avião: a asa gera a sustentação, e o motor só empurra para frente. Isso é muito mais eficiente, e ela cobre centenas de hectares por voo. É a preferida em rodovias, ferrovias e grandes terraplenagens. Mas precisa de área para pousar — às vezes de barriga, no capim — e não paira em frente a uma trinca."
+> "A segunda é a asa fixa. Voa como um avião: a asa gera a sustentação, e o motor só empurra para a frente. Isso é muito mais eficiente, e ela cobre centenas de hectares por voo. É a preferida em rodovias, ferrovias e grandes terraplenagens. Mas tem o outro lado: precisa de área para pousar, às vezes de barriga, no capim, e não paira em frente a uma trinca."
 
 **[TELA]** Slide 6 — foto do VTOL tail-sitter pousado na vertical.
 
-> "E a terceira é o VTOL, da sigla em inglês para decolagem e pouso vertical. É um híbrido: decola e pousa na vertical, como o multirrotor, e voa em cruzeiro como asa fixa. A foto na tela é um VTOL do tipo tail-sitter, que fica 'sentado' na cauda antes de decolar. Ele junta o melhor dos dois mundos para mapear grandes áreas sem pista. Então, primeira resposta à nossa cena: o loteamento de 120 hectares pede asa fixa ou VTOL; a fachada pede multirrotor."
+> "E a terceira é o VTOL, da sigla em inglês para decolagem e pouso vertical. É um híbrido: decola e pousa na vertical, como o multirrotor, e voa em cruzeiro como asa fixa. A foto na tela é um VTOL do tipo tail-sitter, que fica 'sentado' na cauda antes de decolar. Ele junta o melhor dos dois mundos para mapear grandes áreas sem pista. Então já temos a primeira resposta à nossa cena: o loteamento de 120 hectares pede asa fixa ou VTOL; a fachada pede multirrotor. E o que tem dentro de um drone desses?"
 
-### 4. Componentes de um drone (4:00 – 6:10)
+### 4. Componentes de um drone (4:00 – 6:20)
 
 **[TELA]** Slide 7 — drone em 3D, montado, com as hélices girando. Clique em Vista explodida quando a fala pedir; as peças se separam em cerca de 1 segundo.
 
@@ -220,17 +220,17 @@ Na tela (passo a passo do que clicar, na ordem):
 3. Ao longo das três falas seguintes, arrastar a cena devagar para pôr de frente a peça citada: primeiro "Estrutura (frame) + controladora de voo" e "Motor sem escovas + ESC"; depois "Antena GNSS / RTK"; por fim "IMU (acelerômetros + giroscópios)", "Bateria LiPo", "Gimbal + câmera (carga útil)" e "Rádio de telemetria / vídeo".
 4. Ao terminar, clicar de novo em "Vista explodida" para remontar o drone antes de passar para o slide 8.
 
-> "Agora vamos abrir o drone. Clico em vista explodida, e as peças se separam. Começando pela estrutura, o frame: fibra de carbono ou compósitos, leve e rígida. Motores e ESC: os motores são elétricos do tipo brushless, sem escovas, e cada um é acionado por um controlador eletrônico de velocidade, o ESC. É ele que varia a rotação de cada hélice centenas de vezes por segundo para manter o drone estável."
+> "Vamos abrir. Clico em vista explodida, e as peças se separam. Começo pela estrutura, o frame: fibra de carbono ou compósitos, leve e rígida. Depois, motores e ESC. Os motores são elétricos do tipo brushless, sem escovas, e cada um é acionado por um controlador eletrônico de velocidade, o ESC. É ele que varia a rotação de cada hélice centenas de vezes por segundo para manter o drone estável. Pensa num equilibrista que corrige o corpo o tempo todo, sem você perceber."
 
-> "No centro, a controladora de voo: o cérebro. Ela estabiliza a aeronave e executa as missões automáticas — aquele voo em linhas paralelas que você vai planejar na Aula 4. Para saber onde está, ela usa o receptor GNSS, de navegação por satélite. E aqui tem um detalhe que importa muito para a engenharia: com RTK — a correção cinemática em tempo real —, a posição de cada foto chega ao nível de centímetros, o que reduz a necessidade de pontos de controle em campo. Reduz — não elimina. Na Unidade 2, você vai ver por quê."
+> "No centro fica a controladora de voo: o cérebro. Ela estabiliza a aeronave e executa as missões automáticas, aquele voo em linhas paralelas que você vai planejar na Aula 4. Para saber onde está, ela usa o receptor GNSS, de navegação por satélite. E aqui tem um detalhe que importa muito para a engenharia. Com RTK, a correção cinemática em tempo real, a posição de cada foto chega ao nível de centímetros, o que reduz a necessidade de pontos de controle em campo. Reduz, não elimina. Na Unidade 2, você vai ver por quê."
 
-> "Para saber como está inclinado e para onde aponta, a controladora usa a IMU, a unidade inercial, com acelerômetros e giroscópios, e a bússola. A energia vem da bateria LiPo, de polímero de lítio: alta densidade de energia, mas sensível a frio, calor e armazenamento — tema da Aula 4. O gimbal é o suporte estabilizado que mantém o sensor firme mesmo com vento. E o rádio faz o enlace de comando e de vídeo com a estação de pilotagem — e precisa de homologação da Anatel, como você vai ver na próxima aula."
+> "Para saber como está inclinado e para onde aponta, a controladora usa a IMU, a unidade inercial, com acelerômetros e giroscópios, e a bússola. A energia vem da bateria LiPo, de polímero de lítio: alta densidade de energia, mas sensível a frio, calor e armazenamento, tema da Aula 4. O gimbal é o suporte estabilizado que mantém o sensor firme mesmo com vento. E o rádio faz o enlace de comando e de vídeo com a estação de pilotagem. Esse rádio precisa de homologação da Anatel, como você vai ver na próxima aula."
 
 **[TELA]** Slide 8 — os componentes de verdade: motor brushless, bateria e plataforma profissional com gimbal de câmeras de zoom e térmica.
 
-> "E aqui estão esses componentes de verdade: o motor sem escovas, a bateria e uma plataforma profissional, com braços de fibra de carbono e, embaixo, um gimbal com câmera de zoom e câmera térmica. Repara que o drone é uma plataforma: o que define o trabalho que ele faz é o sensor que ele carrega."
+> "E aqui estão esses componentes de verdade: o motor sem escovas, a bateria e uma plataforma profissional, com braços de fibra de carbono e, embaixo, um gimbal com câmera de zoom e câmera térmica. Repara numa coisa: o drone é uma plataforma, como um caminhão. O que define o trabalho que ele faz é a carga que ele leva, ou seja, o sensor."
 
-### 5. Câmera RGB: a carga útil da fotogrametria (6:10 – 7:50)
+### 5. Câmera RGB: a carga útil da fotogrametria (6:20 – 7:50)
 
 **[TELA]** Slide 9 — a câmera RGB: tamanho do sensor, distância focal e obturador (alterne global × rolling shutter na simulação).
 
@@ -239,27 +239,27 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "Agora eu troco para o rolling shutter": clicar em "Rolling shutter (eletrônico)". Uma linha vermelha desce pela foto ("Foto: linhas lidas em sequência") e os postes saem inclinados; a legenda passa a "Rolling shutter: enquanto as linhas são lidas, o drone anda. Postes saem inclinados." (embaixo, "Efeito exagerado para ficar visível.").
 3. Na fala "o obturador mecânico é o preferido": clicar de novo em "Mecânico ou global".
 
-> "A carga útil — o payload — é o que o drone leva para trabalhar. A mais usada, de longe, é a câmera RGB — de red, green e blue, a câmera comum. Com ela se faz a fotogrametria, que gera o ortomosaico, o modelo 3D e o cálculo de volumes — exatamente o volume de terraplenagem que alimentou o valor agregado da Aula 1."
+> "A carga útil, o payload, é o que o drone leva para trabalhar. A mais usada, de longe, é a câmera RGB, de red, green e blue: a câmera comum. Com ela se faz a fotogrametria, a técnica de medir a partir de fotos, que gera o ortomosaico, o modelo 3D e o cálculo de volumes. É exatamente o volume de terraplenagem que alimentou o valor agregado da Aula 1."
 
-> "E aqui vai um aviso de quem já viu muita compra errada: megapixel não é tudo. Três características pesam mais. O tamanho do sensor: sensores maiores captam mais luz e têm pixels maiores, com menos ruído. A distância focal: junto com a altura de voo, ela define o tamanho de cada pixel no terreno — o GSD, que a gente calcula na Aula 4. E o obturador. Olha a simulação: com obturador mecânico — ou eletrônico global —, o quadro inteiro é exposto ao mesmo tempo. Agora eu troco para o rolling shutter, que também é eletrônico: as linhas são lidas em sequência, e, com o drone em movimento, a imagem sai levemente torta. Para fotogrametria de precisão, o obturador mecânico é o preferido; com rolling shutter, voa-se mais devagar ou o software corrige."
+> "E aqui vai um aviso de quem já viu muita compra errada: megapixel não é tudo. Três características pesam mais. O tamanho do sensor: sensores maiores captam mais luz e têm pixels maiores, com menos ruído. A distância focal: junto com a altura de voo, ela define o tamanho de cada pixel no terreno, o GSD, que a gente calcula na Aula 4. E o obturador. Olha a simulação: com obturador mecânico, ou eletrônico global, o quadro inteiro é exposto ao mesmo tempo, e os postes saem retos. Agora eu troco para o rolling shutter, que também é eletrônico: as linhas são lidas em sequência, e, com o drone em movimento, a imagem sai levemente torta. Para fotogrametria de precisão, o obturador mecânico é o preferido; com rolling shutter, voa-se mais devagar ou o software corrige."
 
-### 6. Multiespectral e térmica (7:50 – 10:50)
+### 6. Multiespectral e térmica (7:50 – 10:30)
 
 **[TELA]** Slide 10 — mapa NDVI de imagens multiespectrais.
 
-> "A segunda carga útil é a câmera multiespectral. Ela registra bandas estreitas da luz, inclusive o infravermelho próximo, que o nosso olho não vê. A vegetação saudável reflete muito infravermelho próximo e absorve o vermelho. Combinando as duas bandas, calcula-se um índice como o NDVI, o índice de vegetação por diferença normalizada. O mapa na tela vai do roxo, vegetação fraca, ao verde, vegetação vigorosa. Na obra, isso serve para verificar se a hidrossemeadura de um talude pegou, ou para acompanhar a recuperação de uma área degradada exigida no licenciamento ambiental."
+> "A segunda carga útil é a câmera multiespectral. Ela registra bandas estreitas da luz, inclusive o infravermelho próximo, que o nosso olho não vê. E por que isso interessa? Porque a vegetação saudável reflete muito infravermelho próximo e absorve o vermelho. Combinando as duas bandas, calcula-se um índice como o NDVI, o índice de vegetação por diferença normalizada. O mapa na tela vai do roxo, vegetação fraca, ao verde, vegetação vigorosa. Na obra, isso serve para verificar se a hidrossemeadura de um talude pegou, ou para acompanhar a recuperação de uma área degradada exigida no licenciamento ambiental."
 
 **[TELA]** Slide 11 — termograma da torre com as varandas: pontes térmicas em amarelo e laranja.
 
-> "A terceira é a câmera térmica. Todo corpo acima do zero absoluto emite radiação infravermelha — no infravermelho térmico, bem diferente do próximo. A câmera térmica, em geral com um sensor chamado microbolômetro, na faixa de 8 a 14 micrômetros, mede essa radiação e a converte em temperatura aparente, mostrada em cores falsas no termograma. Olha esta torre fotografada num dia frio: as bordas das lajes das varandas aparecem em amarelo e laranja. É calor escapando pelas pontes térmicas."
+> "A terceira é a câmera térmica. Todo corpo acima do zero absoluto emite radiação infravermelha, no infravermelho térmico, bem diferente do próximo. A câmera térmica, em geral com um sensor chamado microbolômetro, na faixa de 8 a 14 micrômetros, mede essa radiação e a converte em temperatura aparente, mostrada em cores falsas numa imagem chamada termograma. Olha esta torre fotografada num dia frio: as bordas das lajes das varandas aparecem em amarelo e laranja. É calor escapando pelas pontes térmicas, os pontos por onde o calor atravessa a construção com mais facilidade."
 
-> "Agora, a palavra-chave é 'aparente'. A conversão depende da emissividade do material — quanto ele emite em relação a um emissor ideal — e da temperatura refletida do entorno. Concreto, reboco e cerâmica fosca têm emissividade alta e se comportam bem. Vidro e metal polido têm emissividade baixa e refletem o calor de outras coisas — do céu, do prédio da frente, do próprio piloto. O termograma pode 'mentir'."
+> "Agora, a palavra-chave é 'aparente'. A conversão depende da emissividade do material, que é quanto ele emite em relação a um emissor ideal, e da temperatura refletida do entorno. Concreto, reboco e cerâmica fosca têm emissividade alta e se comportam bem. Já vidro e metal polido têm emissividade baixa e funcionam como espelho: refletem o calor de outras coisas, do céu, do prédio da frente, do próprio piloto. Ou seja, o termograma pode 'mentir'."
 
 **[TELA]** Slide 12 — as três aplicações em fachada: descolamento, umidade e pontes térmicas.
 
-> "Por isso, em obra, o que interessa é a diferença de temperatura entre regiões, não o valor absoluto. Três aplicações clássicas. Descolamento de revestimento: a placa solta tem uma camada de ar atrás, que isola; sob sol, ela aquece mais rápido que a placa aderida e aparece mais quente. Umidade e infiltração: a água evaporando resfria a superfície, e aparecem manchas frias. E pontes térmicas e instalações: perdas de calor em vigas e lajes, painéis elétricos e conexões aquecidos. Segunda resposta à nossa cena: a fachada do condomínio pede um multirrotor com câmera térmica. E o termograma diz onde olhar; a confirmação vem do ensaio de percussão no local."
+> "Por isso, em obra, o que interessa é a diferença de temperatura entre regiões, não o valor absoluto. São três aplicações clássicas. Descolamento de revestimento: a placa solta tem uma camada de ar atrás, que isola; sob sol, ela aquece mais rápido que a placa aderida e aparece mais quente. Umidade e infiltração: a água evaporando resfria a superfície, e aparecem manchas frias. E pontes térmicas e instalações: perdas de calor em vigas e lajes, painéis elétricos e conexões aquecidos. Segunda resposta à nossa cena: a fachada do condomínio pede um multirrotor com câmera térmica. Mas atenção: o termograma diz onde olhar; a confirmação vem do ensaio de percussão no local, batendo na placa e ouvindo o som."
 
-### 7. LiDAR embarcado (10:50 – 12:40)
+### 7. LiDAR embarcado (10:30 – 12:20)
 
 **[TELA]** Slide 13 — drone com LiDAR e a animação dos múltiplos retornos (clique em Disparar pulso).
 
@@ -270,19 +270,19 @@ Na tela (passo a passo do que clicar, na ordem):
 4. Na fala "Clico em disparar pulso": clicar em "▶ Disparar pulso". Em cerca de 2,4 s o gráfico mostra três picos: "1º retorno: copa" ("413 ns → 62 m"), "galho" ("467 ns → 70 m") e "último: chão" ("533 ns → 80 m"); embaixo, "3 retornos: o 1º descreve a copa; o último, o chão".
 5. Na fala "Classificando o último retorno": apontar o pico "último: chão". Se precisar repetir, clicar de novo em "▶ Disparar pulso".
 
-> "A quarta carga útil é o LiDAR — de light detection and ranging, detecção e medição de distância por luz. Ele emite pulsos de laser, centenas de milhares por segundo, e mede o tempo de ida e volta de cada um. A distância é a velocidade da luz vezes esse tempo, dividido por 2, porque o pulso vai e volta. Combinando a distância com a posição do drone, dada pelo GNSS, e com a atitude, dada pela IMU, cada pulso vira um ponto 3D."
+> "A quarta carga útil é o LiDAR, de light detection and ranging, detecção e medição de distância por luz. Ele emite pulsos de laser, centenas de milhares por segundo, e mede o tempo de ida e volta de cada um. É como gritar num vale e contar o tempo do eco, só que com luz. A distância é a velocidade da luz vezes esse tempo, dividido por 2, porque o pulso vai e volta. Combinando a distância com a posição do drone, dada pelo GNSS, e com a atitude, dada pela IMU, cada pulso vira um ponto 3D."
 
-> "E aqui está a mágica. Clico em disparar pulso. O feixe tem alguns centímetros de diâmetro quando chega à árvore. Parte da energia volta da copa, parte de um galho e parte do chão, passando pelas frestas. São os múltiplos retornos. Classificando o último retorno, eu obtenho o terreno mesmo sob a vegetação — onde a fotogrametria só vê as copas. Cuidado com a frase popular de que 'o laser atravessa as folhas': ele não atravessa, ele passa pelos vãos. Mata muito fechada ainda deixa poucos pontos no solo."
+> "E aqui está a mágica. Clico em disparar pulso. O feixe tem alguns centímetros de diâmetro quando chega à árvore. Parte da energia volta da copa, parte de um galho e parte do chão, passando pelas frestas. São os múltiplos retornos. Classificando o último retorno, eu obtenho o terreno mesmo sob a vegetação, onde a fotogrametria só vê as copas. Só cuidado com a frase popular de que 'o laser atravessa as folhas': ele não atravessa, ele passa pelos vãos. Mata muito fechada ainda deixa poucos pontos no solo."
 
-> "O LiDAR também mede superfícies sem textura, como uma laje lisa, onde a fotogrametria falha, e funciona sem luz. O preço é alto: o sistema exige GNSS e IMU de excelente qualidade, porque um pequeno erro de atitude desloca o ponto lá embaixo. Os produtos do LiDAR — nuvens de pontos, modelos do terreno — você vai aprofundar na Aula 7."
+> "O LiDAR também mede superfícies sem textura, como uma laje lisa, onde a fotogrametria falha, e funciona sem luz. Em compensação, o preço é alto: o sistema exige GNSS e IMU de excelente qualidade, porque um pequeno erro de atitude desloca o ponto lá embaixo. Os produtos do LiDAR, como as nuvens de pontos e os modelos do terreno, você vai aprofundar na Aula 7. Com tanta opção, como escolher?"
 
-### 8. Como escolher + exemplo numérico (12:40 – 16:30)
+### 8. Como escolher + exemplo numérico (12:20 – 15:40)
 
 **[TELA]** Slide 14 — tabela: pergunta da obra × aeronave × sensor.
 
 > "Vamos organizar a escolha. A tabela está na tela; eu destaco a lógica. Volume e avanço de um canteiro urbano: multirrotor com RGB e RTK ou pontos de controle. Terraplenagem ou rodovia de centenas de hectares: asa fixa ou VTOL com RGB. Terreno natural sob mata: LiDAR. Descolamento e infiltração em fachada: multirrotor com térmica e, de preferência, uma câmera de zoom junto. Recuperação vegetal de taludes: multiespectral. A regra cabe numa frase: a pergunta define o sensor; a geometria da obra define a aeronave."
 
-> "E uma dica de gestão: nem sempre vale a pena comprar. Uma construtora que mede volume toda semana em vários canteiros urbanos justifica ter o seu multirrotor com RGB. Já o LiDAR, a térmica de alta resolução ou o VTOL para uma rodovia costumam ser contratados de empresas especializadas, por campanha. A decisão de comprar ou contratar segue a frequência de uso — e, como você vai ver na próxima aula, a capacidade de cumprir as exigências regulatórias."
+> "E uma dica de gestão: nem sempre vale a pena comprar. Uma construtora que mede volume toda semana em vários canteiros urbanos justifica ter o seu multirrotor com RGB. Já o LiDAR, a térmica de alta resolução ou o VTOL para uma rodovia costumam ser contratados de empresas especializadas, por campanha. É como a betoneira e o guindaste: uma você compra, o outro você aluga. A decisão de comprar ou contratar segue a frequência de uso e, como você vai ver na próxima aula, a capacidade de cumprir as exigências regulatórias."
 
 **[TELA]** Slide 15 — calculadora do tempo de voo do pulso LiDAR (alvo inicial em 80 m).
 
@@ -291,7 +291,7 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "dividido por 2: 15 centímetros": apontar "Erro de distância c · δt / 2: 15,0 cm".
 3. Na fala "Se forem 2 nanossegundos": arrastar "Erro na medição do tempo δt" até 2,0 ns (passo de 0,1): o erro vai a "30,0 cm". Voltar a 1,0 ns.
 
-> "Agora, duas contas que mostram que esses sensores são instrumentos de medição, com limites. Primeira, o LiDAR. Um alvo no solo a 80 metros. O tempo de ida e volta é 2 vezes 80, dividido por 3 vezes 10 elevado a 8 metros por segundo. Dá cerca de 5,3 vezes 10 elevado a menos 7 segundos: 533 nanossegundos. Meio microssegundo. E se a eletrônica errar 1 nanossegundo na medição do tempo? A distância erra a velocidade da luz vezes 1 nanossegundo, dividido por 2: 15 centímetros. Se forem 2 nanossegundos, olha a tela: 30 centímetros de erro. Por isso o LiDAR exige eletrônica de altíssima precisão — e custa o que custa."
+> "Agora, duas contas que mostram que esses sensores são instrumentos de medição, com limites. Primeira, o LiDAR. Um alvo no solo a 80 metros. O tempo de ida e volta é 2 vezes 80, dividido por 3 vezes 10 elevado a 8 metros por segundo. Dá cerca de 5,3 vezes 10 elevado a menos 7 segundos: 533 nanossegundos. Meio microssegundo. E se a eletrônica errar 1 nanossegundo na medição do tempo? A distância erra a velocidade da luz vezes 1 nanossegundo, dividido por 2: 15 centímetros. Se forem 2 nanossegundos, olha a tela: 30 centímetros de erro. Por isso o LiDAR exige eletrônica de altíssima precisão, e custa o que custa."
 
 **[TELA]** Slide 16 — calculadora do pixel térmico na fachada (distância inicial de 10 m; leve a 30 m quando a fala pedir).
 
@@ -299,15 +299,15 @@ Na tela (passo a passo do que clicar, na ordem):
 1. Os controles abrem em "Distância à fachada": 10 m, "Pixel do sensor térmico": 12 µm e "Distância focal": 13 mm (não mexer nos dois últimos). Na fala do IFOV e dos 10 metros: apontar "IFOV = p / f: 0,92 mrad", "Cada pixel cobre D · IFOV: 9,2 mm", o número em destaque "Menor defeito confiável (3 × 3 pixels): 2,8 cm" e "Largura do quadro (640 px): 5,9 m".
 2. Na fala "Agora eu levo o drone a 30 metros da fachada": arrastar "Distância à fachada" até 30 m (passo de 1 m). "Cada pixel cobre D · IFOV" vai a 27,7 mm, o destaque vai a 8,3 cm e a "Largura do quadro (640 px)" a 17,7 m; as barras "Pixel na fachada" e "Menor defeito" crescem para 27,7 mm e 83 mm.
 
-> "Segunda conta, a térmica. Uma câmera de 640 por 512 pixels, com pixel de 12 micrômetros e focal de 13 milímetros. O campo de visão instantâneo de um pixel, o IFOV, é o pixel dividido pela focal: 12 micrômetros sobre 13 milímetros, cerca de 0,92 miliradiano. A 10 metros da fachada, cada pixel cobre 10 vezes 0,92: uns 9,2 milímetros. Para medir um defeito com confiança, a regra prática é que ele ocupe pelo menos 3 por 3 pixels. Então o menor defeito confiável a 10 metros tem cerca de 2,8 centímetros."
+> "Segunda conta, a térmica. Uma câmera de 640 por 512 pixels, com pixel de 12 micrômetros e focal de 13 milímetros. O campo de visão instantâneo de um pixel, o IFOV, é o pixel dividido pela focal: 12 micrômetros sobre 13 milímetros, cerca de 0,92 miliradiano. A 10 metros da fachada, cada pixel cobre 10 vezes 0,92: uns 9,2 milímetros. E para medir um defeito com confiança, a regra prática é que ele ocupe pelo menos 3 por 3 pixels. Então o menor defeito confiável a 10 metros tem cerca de 2,8 centímetros."
 
-> "Agora eu levo o drone a 30 metros da fachada. Cada pixel passa a cobrir 2,8 centímetros, e o menor defeito confiável passa a uns 8,3 centímetros. E por que eu voaria a 30 metros? Guarde esse número: na próxima aula você vai descobrir que 30 metros é a distância mínima de pessoas não envolvidas na categoria aberta. Ou seja: a distância de voo é, ao mesmo tempo, uma decisão de resolução e de segurança."
+> "Agora eu levo o drone a 30 metros da fachada. Cada pixel passa a cobrir 2,8 centímetros, e o menor defeito confiável passa a uns 8,3 centímetros. Quanto mais longe, mais grosso o olhar. E por que eu voaria a 30 metros? Guarde esse número: na próxima aula você vai descobrir que 30 metros é a distância mínima de pessoas não envolvidas na categoria aberta. Ou seja, a distância de voo é, ao mesmo tempo, uma decisão de resolução e de segurança."
 
-### 9. Atividade prática + encerramento (16:30 – 18:10)
+### 9. Atividade prática + encerramento (15:40 – 17:10)
 
 **[TELA]** Slide 17 — Atividade prática.
 
-> "Sua missão: escolha duas obras bem diferentes — por exemplo, a reforma de fachada de um prédio e a duplicação de uma rodovia. Para cada uma, escreva a pergunta que o levantamento deve responder, escolha a aeronave e o sensor e justifique pela geometria e pelo objetivo. Depois, pegue a ficha técnica de um drone comercial e identifique a autonomia, o tipo de obturador, o tamanho do sensor, se tem RTK e qual o grau de proteção contra água e poeira."
+> "Sua missão: escolha duas obras bem diferentes, por exemplo, a reforma de fachada de um prédio e a duplicação de uma rodovia. Para cada uma, escreva a pergunta que o levantamento deve responder, escolha a aeronave e o sensor e justifique pela geometria e pelo objetivo. Depois, pegue a ficha técnica de um drone comercial e identifique a autonomia, o tipo de obturador, o tamanho do sensor, se tem RTK e qual o grau de proteção contra água e poeira."
 
 **[TELA]** Slide 18 — Pontos-chave; Slide 19 — encerramento e gancho para a Aula 3.
 
@@ -319,37 +319,37 @@ Na tela (passo a passo do que clicar, na ordem):
 
 ## Roteiro da Videoaula 3 — "Pode voar aqui? O que ANAC, DECEA e Anatel exigem antes da decolagem"
 
-**Duração-alvo:** cerca de 18:30 (17 a 19 minutos).
+**Duração-alvo:** cerca de 17:10 (17 a 20 minutos).
 
-### 1. Abertura (0:00 – 1:10)
+### 1. Abertura (0:00 – 1:20)
 
 **[TELA]** Slide 1 — capa; Slide 2 — sumário.
 
-> "Olá! Bem-vindo, bem-vinda à terceira aula. Começo com uma cena muito comum. A construtora comprou um drone. Chegou a caixa no escritório da obra, e o gerente fala: 'Amanhã cedo, quero o canteiro voado'. Tira da caixa, carrega a bateria e decola, certo?"
+> "Bem-vinda e bem-vindo! Vamos continuar a nossa disciplina, agora com a aula de regulamentação brasileira de aeronaves não tripuladas. Olhando o sumário: a gente sai de um problema, conhece os órgãos e as regras, faz uma conta no canteiro e termina com um checklist e a atividade. E o problema é uma cena muito comum. A construtora comprou um drone. Chegou a caixa no escritório da obra, e o gerente fala: 'Amanhã cedo, quero o canteiro voado'. É só tirar da caixa, carregar a bateria e decolar, certo?"
 
 **[TELA]** Slide 3 — foto do piloto remoto com o controle na mão: "Antes de tudo: pode voar?"
 
-> "Errado. Antes de decolar, tem uma lista de perguntas. A aeronave está cadastrada? O piloto está habilitado? Tem seguro? O voo foi solicitado ao controle do espaço aéreo? O rádio do equipamento é homologado? E, se o voo for para gerar ortomosaico, precisa de autorização do Ministério da Defesa? Nesta aula, você vai conhecer quem regula o quê no Brasil — um arcabouço que acabou de mudar, e isso é importante — e vai sair com um checklist regulatório na mão."
+> "Errado. Antes de decolar, tem uma lista de perguntas. A aeronave está cadastrada? O piloto está habilitado? Tem seguro? O voo foi solicitado ao controle do espaço aéreo? O rádio do equipamento é homologado? E, se o voo for para gerar ortomosaico, precisa de autorização do Ministério da Defesa? Calma, que a gente responde uma por uma. Nesta aula, você vai conhecer quem regula o quê no Brasil, num arcabouço que acabou de mudar, e isso é importante. E vai sair com um checklist regulatório na mão."
 
-### 2. Três órgãos, três perguntas (1:10 – 2:20)
+### 2. Três órgãos, três perguntas (1:20 – 2:20)
 
 **[TELA]** Slide 4 — os três órgãos: ANAC, DECEA e Anatel, cada um com a sua pergunta.
 
-> "A operação de um drone no Brasil responde a três perguntas, e cada uma tem um 'dono'. Primeira: a aeronave, o operador e o piloto podem voar? Quem responde é a ANAC, a Agência Nacional de Aviação Civil: cadastro, categorias de operação, habilitação, seguro. Segunda: o espaço aéreo pode ser usado ali, naquela hora? Quem responde é o DECEA, o Departamento de Controle do Espaço Aéreo, do Comando da Aeronáutica. Terceira: o rádio do equipamento pode transmitir? Quem responde é a Anatel. E somam-se a elas o Ministério da Defesa, quando o voo é aerolevantamento, e a LGPD, porque imagem de pessoa é dado pessoal. Uma confusão comum é achar que 'tirar a autorização da ANAC' resolve tudo. Não resolve: são portas diferentes, e todas precisam estar abertas."
+> "A operação de um drone no Brasil responde a três perguntas, e cada uma tem um 'dono'. Primeira: a aeronave, o operador e o piloto podem voar? Quem responde é a ANAC, a Agência Nacional de Aviação Civil: cadastro, categorias de operação, habilitação, seguro. Segunda: o espaço aéreo pode ser usado ali, naquela hora? Quem responde é o DECEA, o Departamento de Controle do Espaço Aéreo, do Comando da Aeronáutica. Terceira: o rádio do equipamento pode transmitir? Quem responde é a Anatel, a agência de telecomunicações. Somam-se a elas o Ministério da Defesa, quando o voo é aerolevantamento, e a LGPD, porque imagem de pessoa é dado pessoal. Uma confusão comum é achar que 'tirar a autorização da ANAC' resolve tudo. Não resolve: são portas diferentes, e todas precisam estar abertas. Vamos passar por cada porta?"
 
-### 3. ANAC: do RBAC-E nº 94 ao RBAC nº 100 (2:20 – 6:30)
+### 3. ANAC: do RBAC-E nº 94 ao RBAC nº 100 (2:20 – 7:20)
 
 **[TELA]** Slide 5 — do RBAC-E nº 94 (classes por peso) ao RBAC nº 100 (categorias por risco).
 
-> "Comecemos pela ANAC. Por quase uma década, a referência foi o RBAC-E número 94, de 2017 — que, aliás, está na bibliografia da nossa disciplina. Ele classificava as aeronaves pelo peso máximo de decolagem, em três classes: Classe 1, acima de 150 quilos; Classe 2, de 25 a 150; e Classe 3, até 25 quilos. Você ainda vai encontrar essas classes em contratos e editais."
+> "Comecemos pela ANAC. Por quase uma década, a referência foi o RBAC-E número 94, de 2017, que, aliás, está na bibliografia da nossa disciplina. RBAC é a sigla de Regulamento Brasileiro da Aviação Civil. Ele classificava as aeronaves pelo peso máximo de decolagem, em três classes: Classe 1, acima de 150 quilos; Classe 2, de 25 a 150; e Classe 3, até 25 quilos. Guarde isso, porque você ainda vai encontrar essas classes em contratos e editais."
 
-> "Em junho de 2026, a ANAC aprovou o RBAC número 100, pela Resolução número 805, de 15 de junho de 2026. Ele substituiu o RBAC-E 94. E a mudança de filosofia é grande: em vez de classificar a aeronave pelo peso, passa a classificar a operação pelo risco. Faz sentido: um drone de 5 quilos sobre uma multidão é mais perigoso que um de 20 quilos sobre um descampado. Os atos emitidos sob o RBAC-E 94 continuam válidos até serem revistos, e quem já tinha autorização que não cabe na categoria aberta tem 2 anos para obter uma nova."
+> "Em junho de 2026, a ANAC aprovou o RBAC número 100, pela Resolução número 805, de 15 de junho de 2026. Ele substituiu o RBAC-E 94. E a mudança de filosofia é grande: em vez de classificar a aeronave pelo peso, passa a classificar a operação pelo risco. Faz sentido, concorda? Um drone de 5 quilos sobre uma multidão é mais perigoso que um de 20 quilos sobre um descampado. E quem já operava? Os atos emitidos sob o RBAC-E 94 continuam válidos até serem revistos, e quem já tinha autorização que não cabe na categoria aberta tem 2 anos para obter uma nova."
 
 **[TELA]** Slide 6 — as três categorias de operação: aberta, específica e certificada.
 
-> "São três categorias. A categoria aberta: peso em voo até 25 quilos, em linha de visada visual — o VLOS, com o piloto vendo o drone — ou estendida, o EVLOS, com a ajuda de um observador; até 120 metros — 400 pés — acima do solo, em áreas distantes de terceiros. E aqui vem o número que você precisa decorar: em nenhuma hipótese a menos de 30 metros horizontais de pessoas não envolvidas e não anuentes, a não ser que exista uma barreira mecânica capaz de protegê-las. E ela exige uma avaliação de risco operacional atualizada, que só fica facultativa se a operação estiver a mais de 150 metros dessas pessoas ou protegida por barreira."
+> "São três categorias. A categoria aberta vale para peso em voo até 25 quilos, em linha de visada visual, o VLOS, com o piloto vendo o drone, ou estendida, o EVLOS, com a ajuda de um observador. Vale até 120 metros, ou 400 pés, acima do solo, em áreas distantes de terceiros. E aqui vem o número que você precisa decorar: em nenhuma hipótese a menos de 30 metros horizontais de pessoas não envolvidas e não anuentes, a não ser que exista uma barreira mecânica capaz de protegê-las. Além disso, ela exige uma avaliação de risco operacional atualizada, que só fica facultativa se a operação estiver a mais de 150 metros dessas pessoas ou protegida por barreira."
 
-> "A categoria específica entra quando algum critério da aberta não é atendido: voo além da linha de visada — o BVLOS —, acima de 120 metros, aeronave acima de 25 quilos. Aí o operador demonstra a segurança por uma avaliação de risco, num método aceito pela ANAC, como o SORA — criado pelo grupo internacional de autoridades JARUS —, ou por um cenário padrão; conforme a complexidade, ele ainda obtém o COE, o Cadastro de Operador na categoria específica. E a categoria certificada é para operações de alto risco, como transporte de artigos perigosos, com certificação da aeronave, do operador e do piloto. Para obra, você vai viver entre a aberta e a específica."
+> "A categoria específica entra quando algum critério da aberta não é atendido: voo além da linha de visada, o BVLOS, acima de 120 metros, ou aeronave acima de 25 quilos. Aí o operador precisa demonstrar a segurança por uma avaliação de risco, num método aceito pela ANAC, como o SORA, criado pelo grupo internacional de autoridades JARUS, ou por um cenário padrão. Conforme a complexidade, ele ainda obtém o COE, o Cadastro de Operador na categoria específica. E a categoria certificada é para operações de alto risco, como transporte de artigos perigosos, com certificação da aeronave, do operador e do piloto. Para obra, você vai viver entre a aberta e a específica. Quer ver esses números em tamanho real?"
 
 **[TELA]** Slide 7 — escala real em 3D: o prédio de 40 pavimentos (120 m), o círculo de 30 m e o de 150 m.
 
@@ -360,21 +360,21 @@ Na tela (passo a passo do que clicar, na ordem):
 4. Na fala "Com a barreira ligada, a regra muda": clicar em "Barreira de proteção". Aparece o muro azul entre o drone e as "Pessoas não envolvidas e não anuentes", o quadro ganha "· barreira" e volta a "Dentro da categoria aberta (altura e distância)". Clicar de novo para desligar.
 5. Se o prédio sair de quadro, arrastar a cena para girar ("Arraste para girar · role para aproximar").
 
-> "Olha a cena em escala real: um prédio de 40 pavimentos de 3 metros é o teto da categoria aberta. Eu levo o drone até o limite, 120 metros: um passo acima, e a operação já é de categoria específica. Agora aproximo das pessoas até o círculo vermelho de 30 metros e passo para dentro: categoria específica de novo. Com a barreira ligada, a regra muda. No canteiro urbano, pessoas não envolvidas e não anuentes são o pedestre, o vizinho, o motorista; os seus operários, informados e de acordo, são outra situação. Lembra da câmera térmica da aula passada, que a 30 metros enxergava defeitos de 8 centímetros? Agora você sabe de onde veio esse número."
+> "Olha a cena em escala real: um prédio de 40 pavimentos de 3 metros é o teto da categoria aberta. Eu levo o drone até o limite, 120 metros: um passo acima, e a operação já é de categoria específica. Agora aproximo das pessoas até o círculo vermelho de 30 metros e passo para dentro: categoria específica de novo. Com a barreira ligada, a regra muda. E quem são essas pessoas? No canteiro urbano, pessoas não envolvidas e não anuentes são o pedestre, o vizinho, o motorista; os seus operários, informados e de acordo, são outra situação. Lembra da câmera térmica da aula passada, que a 30 metros enxergava defeitos de 8 centímetros? Agora você sabe de onde veio esse número."
 
 **[TELA]** Slide 8 — os números do RBAC nº 100 e os cartões SISANT, Piloto e Seguro.
 
-> "Além das categorias, o RBAC 100 traz outros requisitos. As aeronaves das categorias aberta e específica são cadastradas no SISANT, o sistema de aeronaves não tripuladas da ANAC, com cadastro válido por 24 meses e identificação na própria aeronave. O piloto remoto precisa ser aprovado em exame de conhecimento teórico da ANAC — e aqui tem uma transição: o exame passa a ser exigível a partir de 1º de janeiro de 2027. E as operações devem ter seguro com cobertura de danos a terceiros — o seguro que o setor chama de RETA —, com poucas exceções."
+> "Além das categorias, o RBAC 100 traz outros requisitos. As aeronaves das categorias aberta e específica são cadastradas no SISANT, o sistema de aeronaves não tripuladas da ANAC, com cadastro válido por 24 meses e identificação na própria aeronave. É a placa do carro, só que do drone. O piloto remoto precisa ser aprovado em exame de conhecimento teórico da ANAC, e aqui tem uma transição: o exame passa a ser exigível a partir de 1º de janeiro de 2027. E as operações devem ter seguro com cobertura de danos a terceiros, o seguro que o setor chama de RETA, com poucas exceções."
 
-> "E os drones pequenininhos? Os de até 250 gramas ficam fora do RBAC 100, com regras simplificadas da Resolução 806 — desde que voem até 120 metros e em linha de visada. Mas atenção a dois detalhes: é 250 gramas, não 25 quilos; e eles continuam sujeitos às regras do DECEA."
+> "E os drones pequenininhos? Os de até 250 gramas ficam fora do RBAC 100, com regras simplificadas da Resolução 806, desde que voem até 120 metros e em linha de visada. Mas atenção a dois detalhes. É 250 gramas, não 25 quilos. E eles continuam sujeitos às regras do DECEA."
 
-### 4. DECEA: o espaço aéreo tem dono (6:30 – 8:40)
+### 4. DECEA: o espaço aéreo tem dono (7:20 – 9:50)
 
 **[TELA]** Slide 9 — foto da placa de zona proibida para drones: "O espaço aéreo tem dono".
 
-> "Isso nos leva à segunda porta. A ANAC cuida da aeronave e do operador. Mas o espaço aéreo — inclusive o que está sobre o seu canteiro — é do DECEA. A ICA 100-40, a instrução do Comando da Aeronáutica para aeronaves não tripuladas, na edição de 2026, determina que o acesso ao espaço aéreo seja solicitado pelo SARPAS, o sistema de solicitação de acesso. Não importa se o drone é pequeno e o voo é baixo: passa pelo SARPAS — inclusive o drone de 250 gramas."
+> "Isso nos leva à segunda porta. A ANAC cuida da aeronave e do operador. Mas o espaço aéreo, inclusive o que está sobre o seu canteiro, é do DECEA. A ICA 100-40, a instrução do Comando da Aeronáutica para aeronaves não tripuladas, na edição de 2026, determina que o acesso ao espaço aéreo seja solicitado pelo SARPAS, o sistema de solicitação de acesso. Não importa se o drone é pequeno e o voo é baixo: passa pelo SARPAS, inclusive o drone de 250 gramas. O terreno é seu; o ar em cima dele, não."
 
-> "A antecedência do pedido cresce com o risco. Um voo além da linha de visada, por exemplo, pede a solicitação com 8 dias de antecedência. E a localização importa muito: muitas obras urbanas ficam perto de aeroportos, helipontos de hospitais e prédios, ou de áreas restritas. Nesses casos, a análise é específica, e o pedido pode ser negado ou exigir condições. Antes de prometer um voo ao cliente, abra o mapa e veja o que existe em volta."
+> "A antecedência do pedido cresce com o risco. Um voo além da linha de visada, por exemplo, pede a solicitação com 8 dias de antecedência. E a localização importa muito: muitas obras urbanas ficam perto de aeroportos, de helipontos de hospitais e de prédios, ou de áreas restritas. Nesses casos, a análise é específica, e o pedido pode ser negado ou exigir condições. Então, antes de prometer um voo ao cliente, abra o mapa e veja o que existe em volta."
 
 **[TELA]** Slide 10 — calendário do SARPAS: a sexta-feira do voo e a segunda-feira do pedido.
 
@@ -383,9 +383,9 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "Para voar na sexta-feira, dia 20": apontar a seta e a legenda.
 3. Na fala "E se fosse um voo além da linha de visada": clicar em "BVLOS: 8 dias". O "PEDIDO" recua para o dia 12: "pedido no SARPAS até quinta-feira, dia 12" e "8 dias corridos de antecedência (voo além da linha de visada)". Clicar em "Aerolevantamento: 4 dias" para voltar.
 
-> "E agora um ponto que pega muita obra de surpresa: o aerolevantamento. Se você voa em faixas sobrepostas para gerar ortomosaico, modelo do terreno ou planta planialtimétrica — exatamente o levantamento que mediu os 39 mil metros cúbicos da Aula 1 —, isso é aerolevantamento, pelo artigo 8º da Portaria 3.703 do Ministério da Defesa. Só pode ser executado por entidade inscrita no ministério. Pelo artigo 38, áreas pequenas — dentro de um círculo de até 2,2 quilômetros de raio, ou menos de 15 quilômetros quadrados — ficam pré-autorizadas, desde que atendidas condições cumulativas, como não tocar áreas sujeitas a restrição. Mas a pré-autorização não dispensa a inscrição, nem o pedido no SARPAS, que sai com 4 dias corridos de antecedência. Para voar na sexta-feira, dia 20, o pedido sai até a segunda-feira, dia 16. E se fosse um voo além da linha de visada, com 8 dias? Clico em BVLOS: o pedido recua para a quinta-feira, dia 12. Já a foto de inspeção ou o vídeo de avanço, sem faixas sobrepostas, não é aerolevantamento."
+> "E agora um ponto que pega muita obra de surpresa: o aerolevantamento. Se você voa em faixas sobrepostas para gerar ortomosaico, modelo do terreno ou planta planialtimétrica, exatamente o levantamento que mediu os 39 mil metros cúbicos da Aula 1, isso é aerolevantamento, pelo artigo 8º da Portaria 3.703 do Ministério da Defesa. Só pode ser executado por entidade inscrita no ministério. Pelo artigo 38, áreas pequenas, dentro de um círculo de até 2,2 quilômetros de raio, ou com menos de 15 quilômetros quadrados, ficam pré-autorizadas, desde que atendidas condições cumulativas, como não tocar áreas sujeitas a restrição. Mas a pré-autorização não dispensa a inscrição, nem o pedido no SARPAS, que sai com 4 dias corridos de antecedência. Olha o calendário. Para voar na sexta-feira, dia 20, o pedido sai até a segunda-feira, dia 16. E se fosse um voo além da linha de visada, com 8 dias? Clico em BVLOS: o pedido recua para a quinta-feira, dia 12. Já a foto de inspeção ou o vídeo de avanço, sem faixas sobrepostas, não é aerolevantamento."
 
-### 5. Anatel e LGPD (8:40 – 10:20)
+### 5. Anatel e LGPD (9:50 – 11:20)
 
 **[TELA]** Slide 11 — o selo de homologação Anatel e as faixas de 2,4 GHz e 5,8 GHz.
 
@@ -394,13 +394,13 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "confira o selo e o código de homologação": apontar a "ETIQUETA DO PRODUTO", com "Homologação Anatel" e o número "01234-26-05678" ("exemplo: número fictício").
 3. Na fala "E guarde isso para a Unidade 3": clicar em "Sensores IoT (Unidade 3)". Acende também a faixa "LoRaWAN 915 MHz", e a nota embaixo passa a "Unidade 3: os rádios dos sensores IoT também precisam de homologação.".
 
-> "Terceira porta: a Anatel. O drone transmite: o enlace de comando, o vídeo e, às vezes, correções RTK pela rede celular. Todo transmissor comercializado e usado no Brasil precisa ser homologado pela Anatel, que verifica se o equipamento opera nas faixas e potências permitidas — os drones costumam usar as faixas de 2,4 e de 5,8 gigahertz. Na prática: confira o selo e o código de homologação no equipamento ou na embalagem, e desconfie do importado 'sem selo', comprado barato no exterior. E guarde isso para a Unidade 3: a mesma exigência vale para os rádios dos sensores IoT — LoRaWAN, Wi-Fi, celular."
+> "Terceira porta: a Anatel. O drone transmite o tempo todo: o enlace de comando, o vídeo e, às vezes, correções RTK pela rede celular. Todo transmissor comercializado e usado no Brasil precisa ser homologado pela Anatel, que verifica se o equipamento opera nas faixas e potências permitidas; os drones costumam usar as faixas de 2,4 e de 5,8 gigahertz. Na prática: confira o selo e o código de homologação no equipamento ou na embalagem, e desconfie do importado 'sem selo', comprado barato no exterior. E guarde isso para a Unidade 3: a mesma exigência vale para os rádios dos sensores IoT, sejam LoRaWAN, Wi-Fi ou celular."
 
 **[TELA]** Slide 12 — LGPD: imagem de pessoa é dado pessoal.
 
-> "E uma porta que não é aeronáutica, mas é lei: a LGPD, a Lei Geral de Proteção de Dados, a Lei 13.709 de 2018. Imagens que identificam trabalhadores, vizinhos e placas de veículos são dados pessoais. Defina a finalidade do voo, capture só o necessário, controle quem acessa e por quanto tempo guarda. A gente aprofunda isso na Aula 16, que fecha a disciplina. E, por fim, a responsabilidade: o cumprimento das regras é do operador e do piloto remoto. Voo irregular gera sanções e pode invalidar a cobertura do seguro — justamente quando você mais precisaria dele."
+> "E tem uma porta que não é aeronáutica, mas é lei: a LGPD, a Lei Geral de Proteção de Dados, a Lei 13.709 de 2018. Imagens que identificam trabalhadores, vizinhos e placas de veículos são dados pessoais. O que fazer? Defina a finalidade do voo, capture só o necessário, controle quem acessa e por quanto tempo guarda. A gente aprofunda isso na Aula 16, que fecha a disciplina. E, por fim, a responsabilidade: o cumprimento das regras é do operador e do piloto remoto. Voo irregular gera sanções e pode invalidar a cobertura do seguro, justamente quando você mais precisaria dele."
 
-### 6. Exemplo numérico: quanto do canteiro dá para voar? (10:20 – 12:50)
+### 6. Exemplo numérico: quanto do canteiro dá para voar? (11:20 – 13:00)
 
 **[TELA]** Slide 13 — planta do canteiro de 80 × 50 m com a calçada e a faixa de 30 m (arraste a linha de pedestres).
 
@@ -409,23 +409,23 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "Primeira: interditar a calçada": arrastar a linha amarela dos pedestres (ou o controle, passo de 1 m) até 10 m: "não sobrevoar: 20 m", "área voável: 80 × 30 = 2.400 m²" e "60% do canteiro pode ser sobrevoado". Voltar a 0 m.
 3. Na fala "Segunda: uma barreira capaz de proteger as pessoas": clicar em "Barreira de proteção". A faixa vermelha some, aparece "barreira capaz de proteger os pedestres", "área voável: 80 × 50 = 4.000 m²" e "100% do canteiro pode ser sobrevoado". Clicar de novo para desligar na fala "um tapume comum não foi pensado".
 
-> "Vamos aplicar, com valores ilustrativos. Um canteiro urbano retangular de 80 por 50 metros, 4 mil metros quadrados. Ao longo do lado de 80 metros, uma calçada movimentada; nos outros lados, muros de lotes vazios. A construtora quer voar em categoria aberta, sem barreira mecânica, a 60 metros de altura."
+> "Vamos aplicar tudo isso num canteiro, com valores ilustrativos. Um terreno urbano retangular de 80 por 50 metros, 4 mil metros quadrados. Ao longo do lado de 80 metros, uma calçada movimentada; nos outros lados, muros de lotes vazios. A construtora quer voar em categoria aberta, sem barreira mecânica, a 60 metros de altura. Quanto desse canteiro dá para sobrevoar?"
 
-> "Para manter 30 metros horizontais dos pedestres, eu só posso sobrevoar a faixa do terreno que está a mais de 30 metros da calçada. A largura dessa faixa é 50 menos 30: 20 metros. A área voável é 80 vezes 20: 1.600 metros quadrados. Dividindo por 4 mil, 40%. Só 40% do canteiro pode ser sobrevoado diretamente."
+> "Para manter 30 metros horizontais dos pedestres, eu só posso sobrevoar a faixa do terreno que está a mais de 30 metros da calçada. A largura dessa faixa é 50 menos 30: 20 metros. A área voável é 80 vezes 20: 1.600 metros quadrados. Dividindo por 4 mil, 40%. Só 40% do canteiro pode ser sobrevoado diretamente. Menos da metade!"
 
-> "E agora? Repara que a conta não acaba na reprovação; ela abre alternativas de engenharia. Primeira: interditar a calçada durante o voo, com autorização da prefeitura, num horário de pouco movimento. Olha: com os pedestres a 10 metros da divisa, a área voável já sobe para 60%. Segunda: uma barreira capaz de proteger as pessoas — e atenção, um tapume comum não foi pensado para segurar um drone caindo. Terceira: enquadrar a operação na categoria específica, com avaliação de risco. E, como é um mapeamento em faixas sobrepostas, entra o aerolevantamento: empresa inscrita e pedido no SARPAS com 4 dias corridos. O planejamento regulatório faz parte do cronograma do levantamento."
+> "E agora, desiste? Não. Repara que a conta não acaba na reprovação; ela abre alternativas de engenharia. Primeira: interditar a calçada durante o voo, com autorização da prefeitura, num horário de pouco movimento. Olha: com os pedestres a 10 metros da divisa, a área voável já sobe para 60%. Segunda: uma barreira capaz de proteger as pessoas. E atenção, porque um tapume comum não foi pensado para segurar um drone caindo. Terceira: enquadrar a operação na categoria específica, com avaliação de risco. E, como é um mapeamento em faixas sobrepostas, entra o aerolevantamento: empresa inscrita e pedido no SARPAS com 4 dias corridos. Moral da história: o planejamento regulatório faz parte do cronograma do levantamento."
 
-### 7. Pausa para reflexão: o voo que 'ninguém vai notar' (12:50 – 14:50)
+### 7. Pausa para reflexão: o voo que 'ninguém vai notar' (13:00 – 14:40)
 
 **[TELA]** Slide 14 — Pausa para reflexão: "Quinta-feira, 17h".
 
 > "Agora, a pausa para reflexão. Quinta-feira, cinco da tarde. O gerente do contrato liga: 'Preciso do ortomosaico do canteiro amanhã às nove para a reunião com o cliente. É um voo de 15 minutos, ninguém vai notar'. Você sabe que o pedido no SARPAS para aerolevantamento exige 4 dias, que às oito da manhã a calçada estará cheia de pedestres e que o piloto ainda não fez o exame teórico. O que você faz?"
 
-> "Pausa o vídeo e pense um pouco antes de continuar. Pese os dois lados. O custo de chegar à reunião sem o produto é real: o cliente vai cobrar. Mas compare com o custo de um drone caindo sobre um pedestre, de um seguro que não cobre um voo irregular e de uma autuação para a empresa — e para você."
+> "Pausa o vídeo e pense um pouco antes de continuar. Pese os dois lados. O custo de chegar à reunião sem o produto é real: o cliente vai cobrar. Mas coloca no outro prato da balança o custo de um drone caindo sobre um pedestre, de um seguro que não cobre um voo irregular e de uma autuação para a empresa, e para você."
 
-> "E aí vem a parte que separa o engenheiro do executor: existe uma alternativa legal que atenda parcialmente ao cliente? Talvez fotos de inspeção, sem faixas sobrepostas, voadas dentro da área voável, mostrando o avanço visual. Talvez o último ortomosaico regular, combinado com a medição de campo da semana. E, principalmente, como você comunica isso ao gerente — com a mesma clareza com que respondeu ao cliente na Aula 1, com números e alternativas. Segurança em primeiro lugar não é slogan pendurado no contêiner: é uma decisão que o engenheiro toma, e assina."
+> "E aí vem a parte que separa o engenheiro do executor: existe uma alternativa legal que atenda parcialmente ao cliente? Talvez fotos de inspeção, sem faixas sobrepostas, voadas dentro da área voável, mostrando o avanço visual. Talvez o último ortomosaico regular, combinado com a medição de campo da semana. E, principalmente, como você comunica isso ao gerente? Com a mesma clareza com que respondeu ao cliente na Aula 1: com números e alternativas. Segurança em primeiro lugar não é slogan pendurado no contêiner. É uma decisão que o engenheiro toma, e assina."
 
-### 8. O checklist regulatório (14:50 – 16:30)
+### 8. O checklist regulatório (14:40 – 15:40)
 
 **[TELA]** Slide 15 — checklist interativo com nove itens; marque-os enquanto fala, sem ler cada um.
 
@@ -435,15 +435,15 @@ Na tela (passo a passo do que clicar, na ordem):
 3. No nono clique ("E LGPD"): o status muda para "Pronto para voar: todos os itens conferidos.".
 4. Na fala "Três deles pegam mais gente": apontar os três itens com a borda magenta.
 
-> "Tudo isso cabe num checklist de nove itens, que está na tela. Eu vou marcando. Categoria no RBAC 100, com a verificação dos 30 metros. Cadastro no SISANT. Piloto habilitado. Seguro contra terceiros. Avaliação de risco. Pedido no SARPAS, com a antecedência certa. Aerolevantamento: sim ou não, e por quê. Homologação Anatel. E LGPD. Três deles pegam mais gente: o SARPAS, o aerolevantamento quando é mapeamento e a LGPD. Imprime a lista e cola na tampa da maleta do drone."
+> "Tudo isso cabe num checklist de nove itens, que está na tela. Eu vou marcando. Categoria no RBAC 100, com a verificação dos 30 metros. Cadastro no SISANT. Piloto habilitado. Seguro contra terceiros. Avaliação de risco. Pedido no SARPAS, com a antecedência certa. Aerolevantamento: sim ou não, e por quê. Homologação Anatel. E LGPD. Pronto para voar. Três deles pegam mais gente: o SARPAS, o aerolevantamento quando é mapeamento e a LGPD. Minha sugestão: imprime a lista e cola na tampa da maleta do drone."
 
-> "E um último caso, para treinar: um multirrotor de 9 quilos, em linha de visada, a 80 metros, sobre um canteiro urbano, com a área sob o voo isolada e os 30 metros respeitados, fazendo mapeamento. Cabe na categoria aberta? Cabe. Mas 'categoria aberta' não quer dizer 'liberado': continuam valendo SISANT, piloto, seguro, SARPAS, Anatel — e, por ser mapeamento, o aerolevantamento."
+> "E um último caso, para treinar. Um multirrotor de 9 quilos, em linha de visada, a 80 metros, sobre um canteiro urbano, com a área sob o voo isolada e os 30 metros respeitados, fazendo mapeamento. Cabe na categoria aberta? Cabe. Mas 'categoria aberta' não quer dizer 'liberado': continuam valendo SISANT, piloto, seguro, SARPAS e Anatel. E, por ser mapeamento, o aerolevantamento."
 
-### 9. Atividade prática + encerramento (16:30 – 18:30)
+### 9. Atividade prática + encerramento (15:40 – 17:10)
 
 **[TELA]** Slide 16 — Atividade prática.
 
-> "Sua missão: escolha uma obra da sua cidade e monte o checklist regulatório para voar sobre ela. Enquadramento no RBAC 100, verificando os 30 metros com uma planta ou uma imagem de satélite. SISANT, piloto, seguro, avaliação de risco, SARPAS com a antecedência, aerolevantamento — sim ou não, e por quê —, Anatel e LGPD. E abra um mapa para ver se há aeródromo ou heliponto por perto. Você vai se surpreender com quantas obras estão perto de um heliponto."
+> "Sua missão: escolha uma obra da sua cidade e monte o checklist regulatório para voar sobre ela. Enquadramento no RBAC 100, verificando os 30 metros com uma planta ou uma imagem de satélite. SISANT, piloto, seguro, avaliação de risco, SARPAS com a antecedência, aerolevantamento, sim ou não, e por quê, Anatel e LGPD. E abra um mapa para ver se há aeródromo ou heliponto por perto. Você vai se surpreender com quantas obras estão perto de um heliponto."
 
 **[TELA]** Slide 17 — Pontos-chave; Slide 18 — encerramento e gancho para a Aula 4.
 
@@ -455,19 +455,19 @@ Na tela (passo a passo do que clicar, na ordem):
 
 ## Roteiro da Videoaula 4 — "Vento fraco no chão, rajada a 70 metros: o voo seguro começa antes da decolagem"
 
-**Duração-alvo:** cerca de 18:40 (17 a 19 minutos).
+**Duração-alvo:** cerca de 17:40 (17 a 20 minutos).
 
-### 1. Abertura (0:00 – 1:20)
+### 1. Abertura (0:00 – 1:30)
 
 **[TELA]** Slide 1 — capa; Slide 2 — sumário.
 
-> "Olá! Bem-vindo, bem-vinda à quarta aula — a que fecha a Unidade 1. Até aqui, você viu por que medir a obra, qual drone e qual sensor usar e o que a lei exige. Hoje a gente coloca o drone no ar — mas do jeito profissional, que começa no chão. E começo com uma história que acontece mais do que se imagina."
+> "Bem-vinda e bem-vindo! Vamos continuar a nossa disciplina, agora com a aula de planejamento de missão, condições meteorológicas e procedimentos de segurança, a que fecha a Unidade 1. Até aqui, você viu por que medir a obra, qual drone e qual sensor usar e o que a lei exige. Hoje a gente coloca o drone no ar, mas do jeito profissional, que começa no chão. Olhando o sumário: a gente sai do problema, passa pelo plano de voo, pelo tempo e pela segurança, e termina com as contas e a atividade. E o problema é uma história que acontece mais do que se imagina."
 
 **[TELA]** Slide 3 — o voo que voltou com 8% de bateria e as fotos tremidas.
 
-> "O levantamento do canteiro de 12 hectares está autorizado; o pedido no SARPAS foi aceito. Às sete da manhã, o piloto decola com vento fraco no chão. A 70 metros, o drone luta contra rajadas, gasta bateria na volta contra o vento e pousa com 8% de carga, a 200 metros do ponto previsto. No escritório, metade das fotos saiu tremida, e o modelo tem buracos. Ninguém quebrou regra nenhuma da aula passada. O que faltou foi planejamento. Nesta aula, você vai aprender a planejar a missão, a ler o tempo antes de decolar e a seguir os procedimentos de segurança que separam um voo profissional de uma aposta."
+> "O levantamento do canteiro de 12 hectares está autorizado; o pedido no SARPAS foi aceito. Às sete da manhã, o piloto decola com vento fraco no chão. A 70 metros, o drone luta contra rajadas, gasta bateria na volta contra o vento e pousa com 8% de carga, a 200 metros do ponto previsto. No escritório, mais notícia ruim: metade das fotos saiu tremida, e o modelo tem buracos. E olha que ninguém quebrou regra nenhuma da aula passada. O que faltou foi planejamento. Nesta aula, você vai aprender a planejar a missão, a ler o tempo antes de decolar e a seguir os procedimentos de segurança que separam um voo profissional de uma aposta."
 
-### 2. Tipos de missão (1:20 – 2:50)
+### 2. Tipos de missão (1:30 – 2:20)
 
 **[TELA]** Slide 4 — os tipos de missão: grade, grade dupla/oblíqua, corredor, órbita e manual (animação de cada trajetória).
 
@@ -478,9 +478,9 @@ Na tela (passo a passo do que clicar, na ordem):
 4. Na fala "Órbita e pontos de passagem": clicar em "Órbita / waypoints" (círculo em volta do prédio, com os pontos de passagem em azul).
 5. Na fala "E o voo manual": clicar em "Manual" (trajetória livre junto à "fachada", dentro do arco "piloto: linha de visada").
 
-> "Primeiro, o tipo de missão, que segue o objetivo. Mapeamento em área, em grade: faixas paralelas, como um cortador de grama, com a câmera apontada para baixo. É o voo do ortomosaico, do modelo de terreno e do volume. Grade dupla e oblíqua: faixas cruzadas e câmera inclinada, para modelos 3D de edificações, com as fachadas. Corredor, ou linear: faixas ao longo de um eixo — rodovia, ferrovia, adutora, linha de transmissão. Órbita e pontos de passagem, os waypoints: o voo ao redor de uma estrutura ou por pontos definidos — ótimo para registrar o avanço sempre do mesmo ângulo, mês após mês. E o voo manual, para inspecionar detalhes, sempre com o piloto em linha de visada."
+> "Primeiro, o tipo de missão, que segue o objetivo. Mapeamento em área, em grade: faixas paralelas, como um cortador de grama, com a câmera apontada para baixo. É o voo do ortomosaico, do modelo de terreno e do volume. Grade dupla e oblíqua: faixas cruzadas e câmera inclinada, para modelos 3D de edificações, com as fachadas. Corredor, ou linear: faixas ao longo de um eixo, seja rodovia, ferrovia, adutora ou linha de transmissão. Órbita e pontos de passagem, os waypoints: o voo ao redor de uma estrutura ou por pontos definidos, ótimo para registrar o avanço sempre do mesmo ângulo, mês após mês. E o voo manual, para inspecionar detalhes, sempre com o piloto em linha de visada. Escolhido o tipo, quais números eu preciso definir?"
 
-### 3. Os parâmetros do plano: GSD, altura e sobreposição (2:50 – 5:20)
+### 3. Os parâmetros do plano: GSD, altura e sobreposição (2:20 – 4:50)
 
 **[TELA]** Slide 5 — GSD: o tamanho do pixel no terreno (arraste a altura e veja o pixel crescer).
 
@@ -488,7 +488,7 @@ Na tela (passo a passo do que clicar, na ordem):
 1. O controle "Altura sobre o terreno H" abre em 50 m: "GSD = 50 × 0,00241 / 8,8", "GSD: 1,37 cm" e "Faixa W = 5.472 × GSD ≈ 75 m"; à direita, o "Alvo xadrez de 60 cm visto pela câmera", com "43,8 pixels de lado".
 2. Na fala "eu arrasto a altura de 50 para 100 metros": arrastar até 100 m (passo de 1 m). O GSD vai a "2,74 cm", a faixa a "≈ 150 m", o cone da câmera se abre e o alvo fica mais grosso, com "21,9 pixels de lado".
 
-> "Agora os parâmetros. O primeiro é o GSD — ground sample distance, a distância de amostragem no solo. É o tamanho, no terreno, de um pixel da imagem. Por semelhança de triângulos entre o sensor e o terreno, GSD é a altura acima do terreno vezes o tamanho do pixel no sensor, dividido pela distância focal. GSD de 2 centímetros quer dizer que cada pixel 'enxerga' um quadrado de 2 por 2 centímetros no chão. Olha a simulação: eu arrasto a altura de 50 para 100 metros, e o pixel dobra. Dobrar a altura dobra o GSD. Por isso o 'quanto mais alto, mais rápido' do nosso piloto cobra um preço em resolução."
+> "O primeiro parâmetro é o GSD, de ground sample distance, a distância de amostragem no solo. É o tamanho, no terreno, de um pixel da imagem. De onde ele sai? Por semelhança de triângulos entre o sensor e o terreno, GSD é a altura acima do terreno vezes o tamanho do pixel no sensor, dividido pela distância focal. GSD de 2 centímetros quer dizer que cada pixel 'enxerga' um quadrado de 2 por 2 centímetros no chão. Olha a simulação: eu arrasto a altura de 50 para 100 metros, e o pixel dobra. Dobrar a altura dobra o GSD. É como se afastar de um quadro: você vê mais parede e menos detalhe. Por isso o 'quanto mais alto, mais rápido' do nosso piloto cobra um preço em resolução."
 
 **[TELA]** Slide 6 — a faixa imageada e a sobreposição lateral entre faixas vizinhas.
 
@@ -499,17 +499,17 @@ Na tela (passo a passo do que clicar, na ordem):
 
 > "A largura da faixa que cada foto cobre no terreno é o número de pixels no sentido transversal ao voo vezes o GSD. E as faixas vizinhas precisam se sobrepor: o espaçamento entre faixas é a largura da faixa vezes 1 menos a sobreposição lateral. Para fotogrametria de obra, usam-se em geral 75 a 80% de sobreposição frontal, entre fotos da mesma faixa, e 65 a 75% lateral, entre faixas. Por que tanto? Porque a fotogrametria precisa ver cada ponto do terreno em várias fotos, de posições diferentes. Olha o mapa: com 80 e 70%, cada ponto aparece, em média, em 16 fotos; se eu baixo para 40 e 30%, cai para 3, e aparecem pontos vistos por uma foto só, que o processamento não consegue reconstruir. A teoria fica para a Aula 5; aqui, você só precisa saber escolher os números."
 
-> "E com o espaçamento entre faixas você calcula quanto um voo cobre: a velocidade, vezes o tempo útil, vezes o espaçamento. Como o cortador de grama: velocidade vezes tempo vezes a largura que avança a cada passada. Por fim, a velocidade tem limite: durante a exposição da foto, o drone anda, e esse arrasto deve ficar abaixo de meio pixel, senão a foto sai tremida — lembra das fotos do nosso piloto?"
+> "E com o espaçamento entre faixas você calcula quanto um voo cobre: a velocidade, vezes o tempo útil, vezes o espaçamento. Lembra do cortador de grama? Velocidade vezes tempo vezes a largura que avança a cada passada. Por fim, a velocidade tem limite: durante a exposição da foto, o drone anda, e esse arrasto deve ficar abaixo de meio pixel, senão a foto sai tremida. Lembra das fotos do nosso piloto?"
 
-### 4. Aplicativos de missão: DJI Pilot e Pix4Dcapture (5:20 – 7:20)
+### 4. Aplicativos de missão: DJI Pilot e Pix4Dcapture (4:50 – 6:30)
 
 **[TELA]** Slide 7 — tela de um aplicativo de planejamento: o polígono, as faixas e os parâmetros calculados.
 
-> "Ninguém calcula essas faixas na mão no campo. Os aplicativos de planejamento transformam os parâmetros numa rota automática. No DJI Pilot, o aplicativo das aeronaves corporativas da DJI, você escolhe o tipo de missão — mapeamento de área, oblíqua, linear ou waypoints —, desenha o polígono sobre o mapa e define o GSD ou a altura, as sobreposições, a velocidade e o que o drone faz ao terminar. O Pix4Dcapture, hoje chamado PIX4Dcapture Pro, faz o mesmo para drones de vários fabricantes, com grades simples, duplas e órbitas, e ainda envia as fotos direto para o processamento. E existem opções abertas, como o Mission Planner, que está na tela, e o QGroundControl."
+> "Ninguém calcula essas faixas na mão no campo. Os aplicativos de planejamento transformam os parâmetros numa rota automática. No DJI Pilot, o aplicativo das aeronaves corporativas da DJI, você escolhe o tipo de missão, que pode ser mapeamento de área, oblíqua, linear ou waypoints, desenha o polígono sobre o mapa e define o GSD ou a altura, as sobreposições, a velocidade e o que o drone faz ao terminar. O Pix4Dcapture, hoje chamado PIX4Dcapture Pro, faz o mesmo para drones de vários fabricantes, com grades simples, duplas e órbitas, e ainda envia as fotos direto para o processamento. E existem opções abertas, como o Mission Planner, que está na tela, e o QGroundControl."
 
-> "Mas preste atenção nesta frase: o aplicativo calcula; quem responde pelo plano é o engenheiro. Quatro conferências que o aplicativo não faz por você. Primeira: a altura é sobre o terreno, não sobre a decolagem; se o canteiro tem um morro de 20 metros, ali o drone voa mais baixo, o GSD melhora, a faixa encolhe e a sobreposição cai — e aparecem os buracos no modelo. Use o voo acompanhando o relevo, ou planeje pelo ponto mais alto. Segunda: os obstáculos — grua, torre, fios. Terceira: o polígono tem que caber no que foi autorizado no SARPAS. E quarta: a altura de retorno automático, que a gente vê daqui a pouco."
+> "Mas preste atenção nesta frase: o aplicativo calcula; quem responde pelo plano é o engenheiro. São quatro conferências que o aplicativo não faz por você. Primeira: a altura é sobre o terreno, não sobre a decolagem. Se o canteiro tem um morro de 20 metros, ali o drone voa mais baixo, o GSD melhora, a faixa encolhe e a sobreposição cai, e aparecem os buracos no modelo. A saída é usar o voo acompanhando o relevo, ou planejar pelo ponto mais alto. Segunda: os obstáculos, como grua, torre e fios. Terceira: o polígono tem que caber no que foi autorizado no SARPAS. E quarta: a altura de retorno automático, que a gente vê daqui a pouco."
 
-### 5. Condições meteorológicas (7:20 – 10:00)
+### 5. Condições meteorológicas (6:30 – 8:30)
 
 **[TELA]** Slide 8 — o vento cresce com a altura: perfil de vento animado de 10 m a 120 m.
 
@@ -517,17 +517,17 @@ Na tela (passo a passo do que clicar, na ordem):
 1. Os controles abrem em "Vento medido a 10 m": 6,0 m/s e "Expoente α": 0,20; no alto, "Referência (10 m): 6,0 m/s · velocidade do vento (m/s) em cada altura". Não mexer: a conta volta no slide 17.
 2. Na fala "Olha o perfil na tela": apontar as setas, de 6,0 m/s a 10 m até 9,9 m/s a 120 m; de 50 m para cima elas ficam laranja, além da linha "limite prático: 8 m/s", e o drone mostra "a 70 m: 8,9 m/s".
 
-> "Agora, o tempo. O vento é o principal limitador do voo, e eu quero que você guarde três coisas. Primeira: o vento aumenta com a altura. O que você sente no chão, junto ao tapume, subestima o que o drone enfrenta a 70 metros. Olha o perfil na tela: a seta cresce à medida que sobe. Segunda: as rajadas mandam mais do que a média. Um vento médio aceitável com rajadas fortes derruba a qualidade das fotos e a margem de segurança. Terceira: o voo contra o vento consome mais bateria — e a volta para casa, se for contra o vento, pode ser a parte mais cara da missão. Foi exatamente o que aconteceu com o nosso piloto."
+> "Agora, o tempo. O vento é o principal limitador do voo, e eu quero que você guarde três coisas. Primeira: o vento aumenta com a altura. O que você sente no chão, junto ao tapume, subestima o que o drone enfrenta a 70 metros. Olha o perfil na tela: a seta cresce à medida que sobe. Segunda: as rajadas mandam mais do que a média. Um vento médio aceitável com rajadas fortes derruba a qualidade das fotos e a margem de segurança. Terceira: o voo contra o vento consome mais bateria, e a volta para casa, se for contra o vento, pode ser a parte mais cara da missão. É como pedalar: ir com o vento nas costas é fácil, voltar contra ele é que cansa. Foi exatamente o que aconteceu com o nosso piloto."
 
 **[TELA]** Slide 9 — a biruta e o anemômetro portátil.
 
-> "Como decidir? Respeite o limite de resistência ao vento do fabricante, com folga: uma regra prática é não passar de uns dois terços dele. Meça no local, com um anemômetro portátil como este da tela, e observe uma biruta ou qualquer referência de vento. Essa biruta está quase toda inflada: vento considerável. E consulte as fontes oficiais: a REDEMET, do DECEA, traz o METAR e o TAF — o boletim e a previsão dos aeródromos próximos —, e o INMET traz a previsão do tempo."
+> "E como decidir? Respeite o limite de resistência ao vento do fabricante, com folga: uma regra prática é não passar de uns dois terços dele. Meça no local, com um anemômetro portátil como este da tela, e observe uma biruta ou qualquer referência de vento. Essa biruta está quase toda inflada: vento considerável. E consulte as fontes oficiais. A REDEMET, do DECEA, traz o METAR e o TAF, que são o boletim e a previsão dos aeródromos próximos, e o INMET traz a previsão do tempo."
 
 **[TELA]** Slide 10 — chuva, visibilidade e luz: as condições para uma boa fotogrametria.
 
-> "Chuva e umidade danificam motores e eletrônica. Mesmo aeronaves com grau de proteção IP toleram chuva leve, não temporal. Visibilidade e teto de nuvens condicionam a linha de visada. E a luz conta para a qualidade: para fotogrametria, prefira sol alto, com sombras curtas, ou céu uniformemente nublado. Manhã cedo e fim de tarde dão sombras longas, que confundem o processamento e escondem detalhes."
+> "E não é só o vento. Chuva e umidade danificam motores e eletrônica. Mesmo aeronaves com grau de proteção IP toleram chuva leve, não temporal. Visibilidade e teto de nuvens condicionam a linha de visada. E a luz conta para a qualidade: para fotogrametria, prefira sol alto, com sombras curtas, ou céu uniformemente nublado. Manhã cedo e fim de tarde dão sombras longas, que confundem o processamento e escondem detalhes."
 
-### 6. Temperatura, bateria e clima espacial (10:00 – 11:40)
+### 6. Temperatura, bateria e clima espacial (8:30 – 10:00)
 
 **[TELA]** Slide 11 — a bateria LiPo e a curva de tensão no frio e no calor.
 
@@ -536,7 +536,7 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "No frio, a resistência interna aumenta": clicar em "Frio (0 °C)": "frio (0 °C): alarme com 63% da carga usada" e, embaixo, "No frio, a mesma bateria entrega bem menos energia útil antes do alarme.".
 3. Na fala "No calor, ela se degrada": clicar em "Calor (40 °C)": "calor (40 °C): alarme com 88% da carga usada" e "No calor a curva é parecida, mas a bateria envelhece mais rápido e os motores esquentam.".
 
-> "A bateria LiPo merece atenção especial. No frio, a resistência interna aumenta, a tensão cai sob carga e a bateria entrega menos energia útil — o alarme de bateria baixa pode tocar bem antes do esperado. Olha a curva: a 25 graus, o alarme toca com 87% da carga usada; no frio, com 63%. No calor, ela se degrada: em dias acima de 35 graus, comuns no verão brasileiro, motores, eletrônica e bateria aquecem, e o ar menos denso exige mais potência dos motores. Consulte a faixa de operação do fabricante, aqueça as baterias antes de voar em dias frios e reduza o tempo útil planejado nas condições extremas."
+> "A bateria LiPo merece atenção especial. No frio, a resistência interna aumenta, a tensão cai sob carga e a bateria entrega menos energia útil; o alarme de bateria baixa pode tocar bem antes do esperado. É o celular que desliga na serra com carga ainda sobrando. Olha a curva: a 25 graus, o alarme toca com 87% da carga usada; no frio, com 63%. No calor, ela se degrada: em dias acima de 35 graus, comuns no verão brasileiro, motores, eletrônica e bateria aquecem, e o ar menos denso exige mais potência dos motores. O que fazer? Consulte a faixa de operação do fabricante, aqueça as baterias antes de voar em dias frios e reduza o tempo útil planejado nas condições extremas."
 
 **[TELA]** Slide 12 — o índice Kp e a cintilação ionosférica sobre o Brasil.
 
@@ -545,15 +545,15 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "a partir de 5 temos tempestade geomagnética": clicar em "Tempestade geomagnética". Nos dias 1 e 2 as barras sobem até Kp 7 e ficam vermelhas acima da linha de Kp 5; embaixo, fora da faixa "cintilação", a linha passa a "…h · RTK: instável (Kp alto)".
 3. Na fala "como o Brasil está perto do equador magnético": clicar em "Período calmo" e esperar o cursor passar de "18h · pôr do sol" e entrar na faixa "cintilação": das 19h à 1h a linha muda para "RTK: FLOAT (sem fixar)", com o Kp baixo.
 
-> "E tem um 'tempo' que pouca gente olha: o clima espacial. O índice Kp, de 0 a 9, mede a atividade geomagnética; a partir de 5 temos tempestade geomagnética, que pode degradar o GNSS. E aqui tem uma particularidade brasileira: como o Brasil está perto do equador magnético, a cintilação ionosférica — uma perturbação nos sinais dos satélites —, comum depois do pôr do sol em períodos de alta atividade solar, pode prejudicar o RTK mesmo com Kp baixo. Se o seu RTK não fixa no fim da tarde, essa pode ser a explicação."
+> "E tem um 'tempo' que pouca gente olha: o clima espacial. O índice Kp, de 0 a 9, mede a atividade geomagnética; a partir de 5 temos tempestade geomagnética, que pode degradar o GNSS. E aqui tem uma particularidade brasileira: como o Brasil está perto do equador magnético, a cintilação ionosférica, uma perturbação nos sinais dos satélites, comum depois do pôr do sol em períodos de alta atividade solar, pode prejudicar o RTK mesmo com Kp baixo. Então, se o seu RTK não fixa no fim da tarde, essa pode ser a explicação."
 
-### 7. Procedimentos de segurança (11:40 – 14:20)
+### 7. Procedimentos de segurança (10:00 – 13:00)
 
 **[TELA]** Slide 13 — checklist antes, durante e depois do voo.
 
-> "Agora os procedimentos de segurança, em três momentos. Antes do voo: documentos — SISANT, habilitação, seguro, autorização no SARPAS, avaliação de risco; meteorologia e Kp; inspeção da aeronave — hélices, braços, baterias carregadas e equilibradas, firmware; calibração de bússola e IMU quando o aplicativo pedir; a altura de retorno automático; e a área de segurança: decolagem e pouso isolados, sem circulação de pessoas, e um briefing rápido com o observador."
+> "Agora os procedimentos de segurança, em três momentos. Antes do voo, a lista é longa, e é para ser. Documentos: SISANT, habilitação, seguro, autorização no SARPAS, avaliação de risco. Meteorologia e Kp. Inspeção da aeronave: hélices, braços, baterias carregadas e equilibradas, firmware. Calibração de bússola e IMU quando o aplicativo pedir. A altura de retorno automático. E a área de segurança: decolagem e pouso isolados, sem circulação de pessoas, e um briefing rápido com o observador."
 
-> "Durante o voo: manter a linha de visada; monitorar bateria, sinal e GNSS; guardar reserva de bateria para o retorno com vento contrário; e interromper se uma pessoa não anuente entrar na área. Depois do voo: registrar data, local, duração e ocorrências; inspecionar a aeronave; conferir as fotos ainda em campo — descobrir o buraco no modelo no escritório custa um novo voo — e armazenar as baterias com carga de armazenamento, nunca totalmente cheias por semanas."
+> "Durante o voo: manter a linha de visada; monitorar bateria, sinal e GNSS; guardar reserva de bateria para o retorno com vento contrário; e interromper se uma pessoa não anuente entrar na área. Depois do voo: registrar data, local, duração e ocorrências; inspecionar a aeronave; e conferir as fotos ainda em campo, porque descobrir o buraco no modelo no escritório custa um novo voo. Por último, armazenar as baterias com carga de armazenamento, nunca totalmente cheias por semanas."
 
 **[TELA]** Slide 14 — simulação de emergências: clique em Perda de enlace com a grua no caminho.
 
@@ -566,11 +566,11 @@ Na tela (passo a passo do que clicar, na ordem):
 6. Na fala "E aeronave tripulada à vista": clicar em "Aeronave tripulada": passa o "helicóptero" e aparece "Aeronave tripulada: descer e se afastar.".
 7. Clicar em "↺ Reiniciar" antes de passar para o slide 15.
 
-> "E as emergências. Perda de enlace: o drone entra em retorno automático, o RTH, sobe até a altura configurada e volta em linha reta para casa. Olha a simulação: o RTH está configurado em 30 metros, e há uma grua de 55 metros no caminho. Clico em perda de enlace: o drone sobe a 30 metros e... vai direto na grua. Por isso a altura de RTH tem que ficar acima do maior obstáculo, com margem: coloco 70 metros, repito a perda de enlace, e agora ele passa por cima da grua e volta para casa. Perda de GNSS: o drone passa a modo de atitude e deriva com o vento — o piloto assume no manual. Bateria crítica: pousar no local seguro mais próximo. E aeronave tripulada à vista — um helicóptero, por exemplo: descer e se afastar. Ela tem prioridade, sempre."
+> "E as emergências. Perda de enlace: o drone entra em retorno automático, o RTH, sobe até a altura configurada e volta em linha reta para casa. Olha a simulação: o RTH está configurado em 30 metros, e há uma grua de 55 metros no caminho. Clico em perda de enlace: o drone sobe a 30 metros e... vai direto na grua. Por isso a altura de RTH tem que ficar acima do maior obstáculo, com margem: coloco 70 metros, repito a perda de enlace, e agora ele passa por cima da grua e volta para casa. Perda de GNSS: o drone passa a modo de atitude e deriva com o vento, e o piloto assume no manual. Bateria crítica: pousar no local seguro mais próximo. E aeronave tripulada à vista, um helicóptero, por exemplo: descer e se afastar. Ela tem prioridade, sempre."
 
-> "Repare que nenhuma dessas respostas pode ser inventada na hora. Num voo, as emergências se resolvem em segundos, e quem decide bem é quem já decidiu antes: a altura de retorno foi configurada no planejamento, o local alternativo de pouso foi escolhido na vistoria, o observador sabe o que gritar e para quem. Por isso as grandes operadoras treinam as emergências no simulador e repetem o briefing antes de cada voo, mesmo quando a equipe é a mesma da semana passada. E, se algo der errado, registre: o relatório de ocorrência, com o log de voo do aplicativo, é a matéria-prima para melhorar o procedimento da próxima vez — de novo, a malha fechada da Aula 1, agora aplicada à própria segurança da operação."
+> "Repare que nenhuma dessas respostas pode ser inventada na hora. Num voo, as emergências se resolvem em segundos, e quem decide bem é quem já decidiu antes: a altura de retorno foi configurada no planejamento, o local alternativo de pouso foi escolhido na vistoria, o observador sabe o que gritar e para quem. É por isso que as grandes operadoras treinam as emergências no simulador e repetem o briefing antes de cada voo, mesmo quando a equipe é a mesma da semana passada. E, se algo der errado, registre: o relatório de ocorrência, com o log de voo do aplicativo, é a matéria-prima para melhorar o procedimento da próxima vez. De novo, a malha fechada da Aula 1, agora aplicada à própria segurança da operação."
 
-### 8. Exemplo numérico: altura, cobertura e vento (14:20 – 17:10)
+### 8. Exemplo numérico: altura, cobertura e vento (13:00 – 16:10)
 
 **[TELA]** Slide 15 — calculadora: altura máxima para o GSD, faixa e espaçamento.
 
@@ -579,7 +579,7 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "dá cerca de 73 metros": apontar o número em destaque "Altura máxima = GSD · f / p: 73 m" e as barras "Altura máxima" (73 m) e "Altura adotada" (70 m).
 3. Na fala "O GSD fica em 1,92 centímetro": apontar "GSD real na altura adotada: 1,92 cm", "Faixa W = 5.472 × GSD: 105 m", "Espaçamento d = W · (1 − sl): 31,5 m" e "Contrato: atende".
 
-> "Vamos às contas, com valores ilustrativos. Uma câmera de 20 megapixels, com 5.472 por 3.648 pixels, pixel de 2,41 micrômetros e focal de 8,8 milímetros. O contrato pede GSD de no máximo 2 centímetros. A altura máxima é o GSD vezes a focal, dividido pelo pixel: 0,02 vezes 8,8, dividido por 0,00241 — dá cerca de 73 metros. Adoto 70 metros, com folga para o relevo. O GSD fica em 1,92 centímetro. A faixa: 5.472 pixels vezes 1,92 centímetro, uns 105 metros. Com 70% de sobreposição lateral, o espaçamento entre faixas é 105 vezes 0,3: 31,5 metros."
+> "Vamos às contas, com valores ilustrativos. Uma câmera de 20 megapixels, com 5.472 por 3.648 pixels, pixel de 2,41 micrômetros e focal de 8,8 milímetros. O contrato pede GSD de no máximo 2 centímetros. Qual é a altura máxima? É o GSD vezes a focal, dividido pelo pixel: 0,02 vezes 8,8, dividido por 0,00241, e dá cerca de 73 metros. Adoto 70 metros, com folga para o relevo. O GSD fica em 1,92 centímetro. A faixa: 5.472 pixels vezes 1,92 centímetro, uns 105 metros. Com 70% de sobreposição lateral, o espaçamento entre faixas é 105 vezes 0,3: 31,5 metros."
 
 **[TELA]** Slide 16 — o canteiro de 12 ha voado em faixas; a área por voo do multirrotor e do VTOL.
 
@@ -589,7 +589,7 @@ Na tela (passo a passo do que clicar, na ordem):
 3. Na fala "uns 23,8 hectares": apontar o número em destaque "Multirrotor: A = v · t · d: 23,8 ha", a linha "Voos para o canteiro de 12 ha: 1" e as barras "Multirrotor" (23,8 ha) e "Canteiro" (12 ha).
 4. Na fala do VTOL: apontar "VTOL (16 m/s, 41 min úteis): 124 ha" e a barra "VTOL".
 
-> "Quanto um voo cobre? Multirrotor com 30 minutos de autonomia, dos quais 70% são úteis — tirando reserva, decolagem, pouso e curvas —: 21 minutos, 1.260 segundos, a 6 metros por segundo. A área: 6 vezes 1.260 vezes 31,5, cerca de 238 mil metros quadrados — uns 23,8 hectares. O canteiro de 12 hectares do início desta aula cabe num voo, com folga. Um VTOL a 16 metros por segundo, com 41 minutos úteis, cobriria uns 124 hectares — é a escolha da Aula 2 para rodovias."
+> "E quanto um voo cobre? Um multirrotor com 30 minutos de autonomia, dos quais 70% são úteis, tirando reserva, decolagem, pouso e curvas: 21 minutos, 1.260 segundos, a 6 metros por segundo. A área: 6 vezes 1.260 vezes 31,5, cerca de 238 mil metros quadrados, uns 23,8 hectares. O canteiro de 12 hectares do início desta aula cabe num voo, com folga. Já um VTOL a 16 metros por segundo, com 41 minutos úteis, cobriria uns 124 hectares. É a escolha da Aula 2 para rodovias."
 
 **[TELA]** Slide 17 — calculadora do vento na altura de voo (vento no solo inicial de 6 m/s).
 
@@ -598,19 +598,19 @@ Na tela (passo a passo do que clicar, na ordem):
 2. Na fala "o limite prático de dois terços é 8": apontar "Limite prático (⅔ da resistência): 8,0 m/s", "Decisão: ADIAR ou voar mais baixo" e as barras "Vento a 10 m" (6,0), "Vento na altura" (8,9) e "Limite" (8,0).
 3. Na fala "digamos a 50 metros": arrastar "Altura de voo" até 50 m (passo de 5 m): fator 1,38, vento 8,3 m/s, e a decisão continua "ADIAR ou voar mais baixo". Na fala "só a 40 metros": levar a 40 m: fator 1,32, vento 7,9 m/s e "Decisão: voar".
 
-> "E agora a conta que teria salvado o nosso piloto. O vento de referência é de 6 metros por segundo a 10 metros de altura — do METAR do aeródromo próximo ou de um anemômetro num mastro; o de mão, perto do chão, lê menos. Pela lei de potência do perfil de vento, com expoente ilustrativo de 0,2, típico de terreno com obstáculos, o vento a 70 metros é 6 vezes 7 elevado a 0,2. Sete elevado a 0,2 dá cerca de 1,48. O vento a 70 metros: perto de 8,9 metros por segundo. Se o fabricante indica resistência de 12 metros por segundo, o limite prático de dois terços é 8. O vento na altura de voo passa do limite: o voo deve ser adiado — ou feito mais baixo, com mais faixas. O vento 'fraco' do chão era forte lá em cima. A decisão estava numa conta de um minuto."
+> "E agora a conta que teria salvado o nosso piloto. O vento de referência é de 6 metros por segundo a 10 metros de altura, tirado do METAR do aeródromo próximo ou de um anemômetro num mastro; o de mão, perto do chão, lê menos. Pela lei de potência do perfil de vento, com expoente ilustrativo de 0,2, típico de terreno com obstáculos, o vento a 70 metros é 6 vezes 7 elevado a 0,2. Sete elevado a 0,2 dá cerca de 1,48. O vento a 70 metros: perto de 8,9 metros por segundo. Se o fabricante indica resistência de 12 metros por segundo, o limite prático de dois terços é 8. O vento na altura de voo passa do limite: o voo deve ser adiado, ou feito mais baixo, com mais faixas. O vento 'fraco' do chão era forte lá em cima. A decisão estava numa conta de um minuto."
 
-> "E repare como as três contas conversam. Se eu decido voar mais baixo para fugir do vento, digamos a 50 metros, olha a calculadora: o vento ainda fica em 8,3 metros por segundo, acima do limite; só a 40 metros ele cai para 7,9, e a decisão vira voar. E descer tem preço: a 50 metros, o GSD melhora para uns 1,4 centímetro, mas a faixa encolhe para uns 75 metros, o espaçamento cai para uns 22 metros e a área por voo cai junto — talvez eu precise de uma segunda bateria. Planejar é isso: cada escolha mexe nas outras, e o engenheiro fecha o conjunto antes de decolar."
+> "E repare como as três contas conversam. Se eu decido voar mais baixo para fugir do vento, digamos a 50 metros, olha a calculadora: o vento ainda fica em 8,3 metros por segundo, acima do limite; só a 40 metros ele cai para 7,9, e a decisão vira voar. Só que descer tem preço: a 50 metros, o GSD melhora para uns 1,4 centímetro, mas a faixa encolhe para uns 75 metros, o espaçamento cai para uns 22 metros e a área por voo cai junto. Talvez eu precise de uma segunda bateria. Planejar é isso: é um cobertor curto, cada escolha mexe nas outras, e o engenheiro fecha o conjunto antes de decolar."
 
-### 9. Atividade prática, síntese da unidade e prévia da Unidade 2 (17:10 – 18:40)
+### 9. Atividade prática, síntese da unidade e prévia da Unidade 2 (16:10 – 17:40)
 
 **[TELA]** Slide 18 — Atividade prática e pontos-chave.
 
-> "Sua missão: instale um aplicativo de planejamento — DJI Pilot, Pix4Dcapture ou o Mission Planner, que é gratuito — ou use as fórmulas da aula, se não tiver drone. Para uma obra de sua escolha, desenhe o polígono, defina GSD, altura, sobreposições e velocidade, e anote o número de faixas, de fotos e o tempo de voo. Depois, consulte a REDEMET ou o INMET e o índice Kp do dia, e escreva a decisão: voa ou não voa, com justificativa. E feche com o seu checklist pré-voo, em uma página."
+> "Sua missão: instale um aplicativo de planejamento, o DJI Pilot, o Pix4Dcapture ou o Mission Planner, que é gratuito, ou use as fórmulas da aula, se não tiver drone. Para uma obra de sua escolha, desenhe o polígono, defina GSD, altura, sobreposições e velocidade, e anote o número de faixas, de fotos e o tempo de voo. Depois, consulte a REDEMET ou o INMET e o índice Kp do dia, e escreva a decisão: voa ou não voa, com justificativa. E feche com o seu checklist pré-voo, em uma página."
 
 **[TELA]** Slide 19 — prévia da Unidade 2: fotogrametria, GNSS, ortomosaico, nuvem de pontos e volumes.
 
-> "E com isso fechamos a Unidade 1. Você sabe por que e como medir o avanço da obra, com curva S e valor agregado; qual drone e qual sensor usar para cada pergunta; o que ANAC, DECEA e Anatel exigem; e como planejar um voo seguro. Na Unidade 2, as fotos desse voo viram produto de engenharia: a fotogrametria e os pontos de controle, o GNSS e a precisão, o ortomosaico, os modelos de superfície e as nuvens de pontos — e o cálculo de volumes, que volta direto para a curva S e para o valor agregado."
+> "E com isso a gente fecha a Unidade 1. Você sabe por que e como medir o avanço da obra, com curva S e valor agregado; qual drone e qual sensor usar para cada pergunta; o que ANAC, DECEA e Anatel exigem; e como planejar um voo seguro. E o que vem agora? Na Unidade 2, as fotos desse voo viram produto de engenharia: a fotogrametria e os pontos de controle, o GNSS e a precisão, o ortomosaico, os modelos de superfície e as nuvens de pontos, e o cálculo de volumes, que volta direto para a curva S e para o valor agregado."
 
 **[TELA]** Slide 20 — encerramento: "Unidade 1 concluída".
 
