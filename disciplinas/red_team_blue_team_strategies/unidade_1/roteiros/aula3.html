@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Aula 3 · Red Team &amp; Blue Team Strategies</title>
+<style>
+:root { --azul:#002057; --azul-medio:#1F44A8; --amarelo:#F0CE29; --texto:#1A1A1A; --mute:#5A6175; --fundo:#F2F4F8; --fs:1.12rem; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.65; }
+.barra { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.6rem max(4vw,1rem); background:var(--azul); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.barra .onde { margin-right:auto; font-weight:700; font-size:.95rem; }
+.barra a, .barra button { font:inherit; font-size:.85rem; font-weight:700; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:.4rem .75rem; text-decoration:none; cursor:pointer; }
+.barra a:hover, .barra button:hover, .barra a:focus-visible, .barra button:focus-visible { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); outline:none; }
+.barra a.slides { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); }
+.barra .off { opacity:.35; pointer-events:none; }
+main { max-width:920px; margin:0 auto; padding:2rem max(4vw,1rem) 4rem; font-size:var(--fs); }
+.sobre { color:var(--mute); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+h1 { color:var(--azul); font-size:1.9em; line-height:1.2; margin:.3rem 0 .4rem; }
+.unid { color:var(--mute); margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:3px solid var(--amarelo); font-size:.95em; }
+h3 { color:var(--azul); font-size:1.2em; margin:2.2rem 0 .8rem; padding-top:1rem; border-top:1px solid #D5DAE6; }
+h4 { color:var(--azul-medio); margin:1.4rem 0 .5rem; }
+p { margin:.9rem 0; }
+.ln { display:block; margin:.35rem 0; }
+p > .ln:first-child > strong:first-child { color:var(--azul); }
+.cena { color:var(--mute); font-size:.92em; }
+.rotulo { color:#3A4256; }
+.fala, blockquote { background:#fff; border-left:5px solid var(--amarelo); border-radius:0 10px 10px 0; padding:.8rem 1.1rem; box-shadow:0 1px 3px rgba(0,32,87,.08); }
+.fala { margin:.6rem 0; }
+blockquote { margin:1rem 0; }
+blockquote p { margin:.2rem 0; }
+blockquote .ln { margin:0; }
+ol { margin:.4rem 0 .8rem; padding-left:1.6rem; color:#3A4256; font-size:.95em; }
+li { margin:.25rem 0; }
+code { font-family:Consolas,'Cascadia Mono',monospace; font-size:.92em; background:#E6EAF3; padding:.08em .35em; border-radius:4px; }
+hr { border:0; border-top:1px solid #D5DAE6; margin:2rem 0; }
+.rodape { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:3px solid var(--amarelo); }
+.rodape a { color:var(--azul-medio); font-weight:700; text-decoration:none; }
+.rodape a:hover { text-decoration:underline; }
+@media print { .barra, .rodape { display:none; } body { background:#fff; } main { max-width:none; padding:0; font-size:11pt; } .fala, blockquote { box-shadow:none; border:1px solid #ccc; border-left:4px solid #999; } }
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Navegação do roteiro">
+  <span class="onde">Roteiro · Aula 3</span>
+  <a href="../../index.html">☰ Aulas</a>
+  <a class="slides" href="../slides/aula3.html">Slides</a>
+  <a id="ant" href="../../unidade_1/roteiros/aula2.html">← Anterior</a>
+  <a id="prox" href="../../unidade_1/roteiros/aula4.html">Próximo →</a>
+  <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+  <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+</nav>
+<main>
+  <p class="sobre">Red Team &amp; Blue Team Strategies · Roteiro da Videoaula 3</p>
+  <h1>Como 'o atacante entrou e se moveu' vira sete linhas de um plano?</h1>
+  <p class="unid">Unidade 1 — Planejamento de Operações e Emulação de Adversário</p>
+<p><span class="ln">Duração-alvo: 15 a 20 minutos. Deck: unidade_1/slides/aula3.html (22 slides).</span></p>
+<p><span class="ln"><strong>Slides 1 e 2 — Capa e sumário (0:00–0:35)</strong></span>
+<span class="ln fala">Fala: "Olá! Nas duas primeiras aulas, montamos os papéis de um exercício e as regras que precisam estar assinadas antes de começar. Hoje vamos aprender a descrever o adversário com precisão: a Cyber Kill Chain, o MITRE ATT&amp;CK e o plano de emulação, que transforma o comportamento de um grupo em passos que o Red Team executa e o Blue Team mede. São seis laboratórios, todos na Rede Tatame."</span>
+<span class="ln cena">[Tela: deck aberto no slide 1; avançar até o sumário]</span></p>
+<p><span class="ln"><strong>Slide 3 — O problema de hoje na Rede Tatame (0:35–1:45)</strong></span>
+<span class="ln fala">Fala: "O relatório do último teste da Rede Tatame tem uma frase só: 'o atacante entrou, se moveu e chegou aos dados'. Parece suficiente, mas não serve para nada. Bruno Sato, do Red Team, não sabe o que repetir no próximo exercício. Rafael Tavares, engenheiro de detecção, não sabe que regra escrever. E agora chegou o boletim de inteligência BI-2026-041: o Grupo Cobalto Austral, um grupo fictício de <em>ransomware</em>, entra com senha vazada na VPN, anda pelos servidores da sede e cifra tudo. Em jogo estão as exportações de fichas de alunos no SRV-ARQ-01. A pergunta da aula está em amarelo: como descrever o ataque com precisão suficiente para o Red Team emular e o Blue Team medir? Guarde os nomes de baixo: Bruno, Rafael e Marina Prado, que vai aprovar o plano pelo White Team."</span>
+<span class="ln fala">Fala (apontando o mapa): "No mapa, o caminho vermelho é o trajeto do grupo: da internet para a VPN, da VPN para o Active Directory e dali para o servidor de arquivos, em vermelho."</span>
+<span class="ln cena">[Take de apoio: equipe lendo um relatório curto em uma sala de reunião, com expressão de dúvida — Envato]</span></p>
+<p><span class="ln"><strong>Slide 4 — A Cyber Kill Chain e onde ela não alcança (1:45–2:40)</strong></span>
+<span class="ln fala">Fala: "O primeiro modelo para organizar um ataque veio em 2011, de pesquisadores da Lockheed Martin: a Cyber Kill Chain, com sete fases. Reconhecimento, armamento, entrega, exploração, instalação, comando e controle e, por fim, ações sobre os objetivos. A grande ideia está no quadro azul: o defensor não precisa vencer em todas as fases; basta interromper uma. Mas o modelo é linear e foi pensado para <em>malware</em> entregue de fora para dentro. O Cobalto Austral entra com uma senha vazada na VPN: não há armamento nem instalação. A Kill Chain diz em que fase estamos, mas não diz que comportamento procurar."</span></p>
+<p><span class="ln"><strong>Slide 5 — Visualização 3D: a cadeia e o ponto de corte (2:40–3:35)</strong></span>
+<span class="ln rotulo">Objetivo: ver que basta cortar uma fase para o ataque falhar, e o que o modelo não diz.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Deixar a cena rodar alguns segundos em "Sem defesa": a esfera branca percorre as sete fases.</li><li>Clicar em "3", no canto da cena, e ler a legenda.</li><li>Clicar em "6" e ler a legenda.</li><li>Clicar em "Sem defesa".</li></ol>
+<p><span class="ln fala">Fala: "Cada cubo vermelho é uma fase, e a esfera branca é o ataque andando pela cadeia. Quando ponho a defesa na fase 3, a entrega, aparece o escudo azul, as fases seguintes se apagam e a legenda mostra o controle: filtro de <em>e-mail</em> com <em>sandbox</em> de anexos. Na fase 6, comando e controle, o corte também funciona, com DNS e <em>proxy</em> revelando contato com um domínio recém-registrado. Mas repare: aí o atacante já está dentro da rede."</span>
+<span class="ln rotulo">Atenção: a cena depende de conexão com a internet para carregar a biblioteca 3D. Arrastar gira a cena; a roda do <em>mouse</em> aproxima.</span>
+<span class="ln rotulo">Conclusão: "A fase diz onde cortar, mas não diz qual comportamento procurar. Para isso, precisamos de um vocabulário mais fino."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 5]</span></p>
+<p><span class="ln"><strong>Slide 6 — MITRE ATT&amp;CK: o vocabulário do comportamento adversário (3:35–4:35)</strong></span>
+<span class="ln fala">Fala: "Esse vocabulário é o MITRE ATT&amp;CK, uma base pública mantida pela MITRE, organização sem fins lucrativos, construída a partir de ataques reais. Ele tem três níveis. As táticas, com IDs que começam com TA, são o porquê: o objetivo do atacante naquele momento. A matriz Enterprise tem 15 táticas. A décima quinta é recente: na versão 19, de abril de 2026, a antiga Evasão de defesas foi dividida em Furtividade, que manteve o ID TA0005, e Enfraquecimento de defesas, a TA0112. As técnicas e subtécnicas, com IDs que começam com T, são o como: T1566 é <em>Phishing</em>; T1566.002, o <em>phishing</em> com <em>link</em>. E os procedimentos são a implementação concreta de um grupo. Cada técnica traz ainda as mitigações, com IDs M, os grupos que a usaram e como detectá-la."</span></p>
+<p><span class="ln"><strong>Slide 7 — O ataque do Cobalto Austral em técnicas (4:35–5:25)</strong></span>
+<span class="ln fala">Fala: "Veja como a frase vaga do relatório ganha precisão. 'Entrou' vira Acesso inicial, T1078, contas válidas, e o rastro que a defesa procura é um <em>login</em> sem MFA na VPN. 'Se moveu' se desdobra em três técnicas: Descoberta, T1087.002, uma consulta em massa ao Active Directory; Movimentação lateral, T1021.001, um <em>logon</em> RDP de uma estação para um servidor; e Acesso a credenciais, T1003, a leitura da memória do processo LSASS. E 'chegou aos dados' termina em Impacto, T1486, muitos arquivos renomeados em minutos. Cada linha diz ao Red Team o que fazer e ao Blue Team onde olhar."</span></p>
+<p><span class="ln"><strong>Slide 8 — Laboratório: a técnica T1078 na base ATT&amp;CK (5:25–7:05)</strong></span>
+<span class="ln rotulo">Objetivo: ler a técnica de entrada do Cobalto Austral pelos olhos do Red e do Blue Team.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Ler a aba "Descrição", que já está aberta.</li><li>Clicar em "Subtécnicas".</li><li>Clicar em "Mitigações".</li><li>Clicar em "Detecção".</li><li>Clicar em "Red x Blue".</li></ol>
+<p><span class="ln fala">Fala (descrição): "Esta é uma reprodução simplificada da página T1078, <em>Valid Accounts</em>, contas válidas. Repare no cabeçalho: a mesma técnica serve a quatro táticas, de Acesso inicial a Furtividade. Faz sentido: uma conta legítima ajuda a entrar, a ficar, a ganhar privilégio e a passar despercebido."</span>
+<span class="ln fala">Fala (subtécnicas e mitigações): "São quatro subtécnicas: contas padrão, de domínio, locais e de nuvem. Nas mitigações, a principal para o nosso caso é a M1032, autenticação multifator: com MFA em todas as contas da VPN, a senha vazada sozinha não basta. Ao lado, políticas de senha, gestão de contas privilegiadas e treinamento."</span>
+<span class="ln fala">Fala (detecção): "Na aba Detecção está a fonte que mostra o rastro: a auditoria de identidade da Rede Tatame, onde a regra R11 alerta <em>login</em> sem MFA. Os <em>logs</em> da VPN e do AD completam a visão."</span>
+<span class="ln fala">Fala (Red x Blue): "E a aba que resume a aula. Do lado vermelho, o procedimento seguro do Red Team: <em>login</em> com a conta de teste svc-purple, criada para o exercício e aprovada pelo White Team, com IP e hora registrados para a <em>deconfliction</em>. Do lado azul, a pergunta do Blue Team: a R11 está ligada e chega ao SOC? E a medida: o tempo do <em>login</em> até o alerta."</span>
+<span class="ln rotulo">Atenção: a página é uma reprodução didática; no <em>site</em> oficial, a seção <em>Procedure Examples</em> lista os grupos reais que usaram a técnica.</span>
+<span class="ln rotulo">Conclusão: "A mesma página diz ao Red Team o que emular e ao Blue Team o que procurar."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 8]</span></p>
+<p><span class="ln"><strong>Slide 9 — Emular é diferente de simular (7:05–8:00)</strong></span>
+<span class="ln fala">Fala: "Agora a diferença entre dois verbos. Emular é reproduzir o comportamento de um grupo específico, conhecido por inteligência de ameaças, na ordem e do jeito que ele age. A pergunta é: e se aquele grupo nos atacasse? Simular é executar técnicas genéricas, sem fidelidade a um ator. Há apoio para isso: a <em>Adversary Emulation Library</em>, do MITRE Center for Threat-Informed Defense, publica planos de grupos documentados, e ferramentas como Caldera e Atomic Red Team automatizam testes mapeados no ATT&amp;CK. O documento que organiza tudo é o plano de emulação: o White Team aprova, e Red e Blue usam como roteiro comum."</span></p>
+<p><span class="ln"><strong>Slide 10 — Laboratório: o plano de emulação, passo a passo (8:00–9:55)</strong></span>
+<span class="ln rotulo">Objetivo: montar o plano de emulação do Cobalto Austral nos sete passos.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>O passo "Sete passos até o plano" já está na tela ao abrir o slide.</li><li>Clicar em "▶ Avançar" para cada passo, de "1 · Perfil do adversário" a "7 · Aprovação pelo White Team".</li><li>Avançar para "O plano vira uma camada" (contador 9 / 9).</li></ol>
+<p><span class="ln fala">Fala: "Cada caixa é um passo, e o White Team só assina quando os sete estão completos. Primeiro, o perfil do adversário: Cobalto Austral, extorsão com <em>ransomware</em> e dados de alunos, segundo o boletim BI-2026-041. Segundo, o objetivo da emulação, uma pergunta que dá para responder: o SOC percebe a cadeia antes da cópia das fichas? Terceiro, a sequência de técnicas: as cinco da tabela, mais duas que o boletim cita, T1567.002, a cópia de dados para um serviço de nuvem, e T1490, a destruição das cópias de sombra, que impede a recuperação. Quarto, e muito importante, o procedimento seguro: conta de teste, arquivos fictícios, <em>bucket</em> de teste e máquina virtual descartável. O impacto é só simulado; nenhum dado real é cifrado ou copiado. Quinto, a telemetria e a regra esperadas para cada técnica; por exemplo, para a T1087.002, os <em>logs</em> do AD e a regra R13. Sexto, os critérios: sucesso é cada técnica executada e registrada, com ou sem alerta; a parada segue a RoE da aula passada. Sétimo, Marina Prado confere o plano contra a RoE e assina o chamado APR-3107. Por fim, o plano vira uma camada do ATT&amp;CK Navigator."</span>
+<span class="ln rotulo">Atenção: o botão "⏯ Auto" avança sozinho; para gravar, prefira "▶ Avançar". A seta "◀" volta um passo.</span>
+<span class="ln rotulo">Conclusão: "Um plano de emulação liga cada técnica a um procedimento seguro, à telemetria e à regra esperadas."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 10]</span></p>
+<p><span class="ln"><strong>Slide 11 — O plano em camadas (9:55–10:35)</strong></span>
+<span class="ln fala">Fala: "O ATT&amp;CK Navigator é a ferramenta <em>web</em> gratuita da MITRE para anotar a matriz. Cada anotação é uma camada, um arquivo JSON que lista técnicas com pontuação, o <em>score</em>, uma cor e um comentário. No planejamento, usamos três: a camada do plano, com as técnicas do adversário; a camada de cobertura, com o que a defesa detecta hoje; e a sobreposição das duas, que mostra onde o exercício vai encontrar lacunas. Depois da execução, uma quarta registra o resultado. Vamos abrir as três."</span></p>
+<p><span class="ln"><strong>Slide 12 — Laboratório: três camadas no ATT&amp;CK Navigator (10:35–12:25)</strong></span>
+<span class="ln rotulo">Objetivo: ver onde o plano encontra lacunas.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>A aba "Plano Cobalto Austral" abre selecionada.</li><li>Clicar em "Ocultar não anotadas"; clicar de novo para mostrar tudo.</li><li>Clicar na aba "Cobertura atual".</li><li>Clicar na aba "Plano × cobertura" e, depois, na célula T1567.002.</li><li>Clicar em "{ } Ver JSON da camada"; clicar de novo para fechar.</li></ol>
+<p><span class="ln fala">Fala (plano): "Esta é uma matriz reduzida, com as 15 táticas da versão 19 na ordem certa, de Reconhecimento a Impacto, e três ou quatro técnicas em cada uma. Em lilás, as sete técnicas do plano, espalhadas por seis táticas. Com 'Ocultar não anotadas', o resto da matriz se apaga e a cadeia salta aos olhos."</span>
+<span class="ln fala">Fala (cobertura): "A camada de cobertura é outra coisa: o que a Rede Tatame detecta hoje, com ou sem o Cobalto Austral. Verde é regra ativa, <em>score</em> 100. Amarelo é telemetria sem regra, <em>score</em> 50. Vermelho é nem telemetria, <em>score</em> 0. Repare que há verdes fora do plano, como o <em>phishing</em> e o <em>credential stuffing</em>: a defesa também cobre outros adversários."</span>
+<span class="ln fala">Fala (sobreposição): "Agora a camada que interessa: só as técnicas do plano, pintadas com a cobertura. Três verdes, T1078, T1003 e T1490. Três amarelas, a descoberta no AD, o RDP e a criptografia. E uma vermelha, a T1567.002. Clicando nela, o rodapé mostra o comentário: a fonte de saída de rede está desligada. Os indicadores no topo resumem: 3 detectadas de 7, e visibilidade de 6 de 7."</span>
+<span class="ln fala">Fala (JSON): "E este é o arquivo por trás da camada: nome, domínio enterprise-attack, versão do formato e a lista de técnicas, cada uma com tática, <em>score</em>, cor e comentário. É esse JSON que se troca entre as equipes."</span>
+<span class="ln rotulo">Atenção: é uma reprodução didática do Navigator, com a matriz reduzida. Clique fora das células para não deixar uma técnica selecionada ao trocar de camada.</span>
+<span class="ln rotulo">Conclusão: "A sobreposição diz, antes da execução, onde o exercício vai encontrar lacunas."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 12]</span></p>
+<p><span class="ln"><strong>Slide 13 — Antes do código: onde achar e como instalar (12:25–13:05)</strong></span>
+<span class="ln fala">Fala: "Antes de abrir o editor, o que o laboratório usa. O Visual Studio Code vem de code.visualstudio.com, e a extensão Python da Microsoft se instala pela aba Extensões. O Python 3.12 vem de python.org; os módulos json e sys já vêm com ele. O único pacote de terceiros é o PyYAML, que lê os arquivos do plano. E o ATT&amp;CK Navigator não precisa de instalação: roda no navegador. No quadro azul, dois cuidados. No PyPI, confira o nome letra por letra: o pacote é PyYAML, e o módulo importado se chama yaml. Pacotes de nome parecido são uma forma conhecida de trazer código malicioso, o <em>typosquatting</em>. E camadas com dados da empresa só vão para o Navigator oficial, no GitHub da MITRE."</span></p>
+<p><span class="ln"><strong>Slide 14 — Laboratório: o plano cruzado com a defesa, em Python (13:05–15:00)</strong></span>
+<span class="ln rotulo">Objetivo: gerar a camada "plano × cobertura" a partir de arquivos, sem pintar à mão.</span>
+<span class="ln">Tela cheia: o VS Code ocupa o slide inteiro, sem cabeçalho nem painel lateral. O roteiro do laboratório (Objetivo, Faça, Observe e Conclusão) abre e fecha com a tecla G ou com o botão "☰ Roteiro", na barra de status do VS Code. Deixe-o fechado durante a gravação.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Ao abrir o slide, o arquivo plano/cobalto-austral.yaml é digitado sozinho; esperar terminar.</li><li>Clicar em "⬇ Preparar o ambiente" e esperar "✓ Ambiente pronto".</li><li>Mostrar no plano as linhas destacadas (6 a 10), da técnica T1078.</li><li>Abrir defesa_atual.yaml no explorador de arquivos.</li><li>Abrir gerar_layer.py e mostrar as linhas destacadas (16 a 19).</li><li>Clicar em "Executar gerar_layer.py".</li><li>Clicar em "Com R13 e R5 ligadas".</li></ol>
+<p><span class="ln fala">Fala (preparação): "O terminal confere o Python 3.12, cria o ambiente virtual, ativa e instala o que está no requirements.txt: só o PyYAML, na versão 6.0.3. O pip list confirma: pip e PyYAML, nada mais."</span>
+<span class="ln fala">Fala (arquivos): "O plano é o mesmo do laboratório anterior, agora em YAML: o adversário, o objetivo e as sete técnicas. Em cada uma, nas linhas destacadas, o ID, a tática, o procedimento seguro, a fonte de dados e a regra esperada. O defesa_atual.yaml descreve a Rede Tatame hoje: quais fontes estão ligadas, e a fonte de nuvem não está, e quais regras estão ativas. R13 e R5 estão desligadas."</span>
+<span class="ln fala">Fala (código): "O coração do código está nas linhas destacadas, a função estado. Se a fonte da técnica está desligada, a técnica é cega. Se a fonte está ligada e a regra está ativa, é detectada. Se só a fonte está ligada, é parcial. Depois o código monta a camada com <em>score</em>, cor e comentário e grava o JSON na pasta layers."</span>
+<span class="ln fala">Fala (execução): "Resultado: três detectadas em verde, três parciais em amarelo e a T1567.002 cega, em vermelho. Cobertura esperada: 3 de 7, 42,9%. Visibilidade: 6 de 7, 85,7%. A camada foi gravada em layers/plano-x-cobertura.json."</span>
+<span class="ln fala">Fala (com R13 e R5): "Agora a mesma conta com as regras R13 e R5 ligadas, que usam <em>logs</em> do AD que já existem. A descoberta e o RDP passam a detectadas: 5 de 7, 71,4%, sem nenhuma fonte nova. A T1567.002 continua cega: essa exige ligar a fonte de saída de rede. A última linha, em roxo, mostra como abrir o arquivo no Navigator: <em>Open Existing Layer</em>, <em>Upload from local</em>."</span>
+<span class="ln rotulo">Atenção: a saída do Python usa ponto decimal (42.9%); na fala, diga "42,9%". A preparação do ambiente é simulada e leva cerca de 10 segundos; os outros botões ficam travados até aparecer "Ambiente pronto". Para mostrar o código sendo escrito, use "⌨ Digitar ao vivo".</span>
+<span class="ln rotulo">Conclusão: "Ligar regras onde a telemetria já existe é o caminho mais barato."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 14]</span></p>
+<p><span class="ln"><strong>Slide 15 — Laboratório: o plano do Cobalto Austral na plataforma (15:00–16:35)</strong></span>
+<span class="ln rotulo">Objetivo: conferir, passo a passo, o que a camada previu.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>A plataforma abre na aba "Cenários". Trocar a velocidade para "1 s = 1 min".</li><li>No cartão "Emulação do Grupo Cobalto Austral", clicar em "Iniciar cenário" e não conter nada.</li><li>Se aparecer um alerta de comportamento conhecido, marcar "Falso positivo".</li><li>Ao final, abrir a aba "Cobertura ATT&amp;CK".</li><li>Abrir "Regras do CEP", ligar R13 e R5, voltar a "Cenários" e clicar em "Repetir com as fontes e regras atuais".</li><li>Abrir de novo "Cobertura ATT&amp;CK".</li></ol>
+<p><span class="ln fala">Fala (execução): "Esta é a plataforma da disciplina. O cenário reproduz a cadeia do grupo. A R11 dispara logo no início, no <em>login</em> sem MFA. Depois vêm a consulta ao AD e o RDP para o SRV-ARQ-01: repare que esses passos aparecem em amarelo, vistos nos <em>logs</em>, sem alerta. A leitura do LSASS dispara a R6. A cópia de 4,2 GB para a nuvem aparece em vermelho, não detectada. A destruição das cópias de sombra dispara a R7, e a criptografia fecha a cadeia sem regra."</span>
+<span class="ln fala">Fala (cobertura): "Na aba Cobertura, cada técnica tem um estado: comprovada, quando a regra existe e já foi testada com sucesso; detectável; parcial; ou cega. É o mesmo retrato da camada que o <em>script</em> gerou."</span>
+<span class="ln fala">Fala (reteste): "Agora o reteste. Ligo R13 e R5 nas regras do CEP e repito o cenário com as fontes e regras atuais. A descoberta e o RDP passam a gerar alerta, e na Cobertura saem de parcial. A cópia de dados continua cega."</span>
+<span class="ln rotulo">Atenção: em "1 s = 1 min", o cenário completo leva menos de 20 segundos reais. Se quiser mostrar a contenção, clique em "Investigar" e depois em "Conter" no primeiro alerta, no SOC; os passos seguintes aparecem como "interrompido pela contenção". "Reiniciar" restaura as fontes e regras padrão.</span>
+<span class="ln rotulo">Conclusão: "A plataforma confirma a camada: a cópia de dados é a lacuna que exige uma fonte nova."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 15]</span></p>
+<p><span class="ln"><strong>Slide 16 — Pausa para reflexão: a cooperativa que quer "testar tudo do ATT&amp;CK" (16:35–17:15)</strong></span>
+<span class="ln fala">Fala: "Hora de parar e pensar. Uma cooperativa de crédito quer 'testar tudo do ATT&amp;CK'. O SOC tem 3 analistas, e a operação dura 3 semanas. A inteligência indica que o grupo que ataca o setor entra por credenciais válidas de VPN, consulta o Active Directory e exfiltra dados antes de cifrar os servidores. Três perguntas: por que 'testar tudo' é um mau objetivo? Que cinco técnicas você colocaria no plano, e em que ordem? E que procedimento seguro você proporia para a técnica de impacto? O desafio prático é montar esse plano em uma página. Pause o vídeo e tente antes de seguir."</span>
+<span class="ln cena">[Tela: manter o slide 16 por 5 segundos]</span></p>
+<p><span class="ln"><strong>Slide 17 — Uma resolução possível (17:15–17:55)</strong></span>
+<span class="ln fala">Fala: "Uma resposta possível. Primeiro: são centenas de técnicas e três analistas; o exercício viraria uma simulação genérica e não responderia à pergunta 'e se aquele grupo nos atacasse?'. Segundo, na ordem da cadeia: T1078, contas válidas na VPN; T1087.002, contas de domínio; T1021.001, RDP; T1567.002, exfiltração para a nuvem; e T1486, criptografia. Terceiro, para o impacto: renomear arquivos fictícios em uma pasta de teste ou em máquina virtual descartável, nunca cifrar dados reais. Outras escolhas valem quando justificadas pela inteligência, como incluir a T1490 antes do impacto."</span></p>
+<p><span class="ln"><strong>Slide 18 — Exemplo numérico: a cobertura do plano (17:55–18:30)</strong></span>
+<span class="ln fala">Fala: "Vamos fixar a conta. O plano tem 7 técnicas. Três têm regra ativa: T1078, T1003 e T1490. Três têm só telemetria: T1087.002, T1021.001 e T1486. Uma não tem telemetria: T1567.002. A cobertura esperada é 3 dividido por 7, cerca de 42,9%. A visibilidade, quem tem pelo menos telemetria, é 6 dividido por 7, cerca de 85,7%. Criando as regras da descoberta e do RDP, que já têm telemetria, a cobertura sobe para 5 de 7, cerca de 71,4%, sem o custo de uma fonte nova."</span></p>
+<p><span class="ln"><strong>Slide 19 — De volta ao problema (18:30–19:05)</strong></span>
+<span class="ln fala">Fala: "Voltemos à frase 'o atacante entrou, se moveu e chegou aos dados'. Com o ATT&amp;CK, ela virou sete técnicas, de T1078 a T1486, com tática e ID. No plano aprovado por Marina, cada técnica tem procedimento seguro, telemetria e regra esperadas. A camada mostra 3 de 7 detectadas, 3 parciais e a cópia de dados cega. E a ordem do trabalho está clara: ligar R13 e R5 leva a 71,4%, e a cópia de dados exige a fonte de saída de rede. A resposta à pergunta da aula está em amarelo: descrever o ataque como um plano de emulação em técnicas ATT&amp;CK e registrar plano, cobertura e resultado em camadas do Navigator."</span></p>
+<p><span class="ln"><strong>Slides 20 e 21 — Pontos-chave e referências (19:05–19:30)</strong></span>
+<span class="ln fala">Fala: "Para levar desta aula: a Kill Chain mostra que interromper uma fase basta, e o ATT&amp;CK dá o detalhe para planejar e medir. Táticas são o porquê; técnicas, o como; procedimentos, a implementação de um grupo. O plano de emulação liga cada técnica a um procedimento seguro, à telemetria e à regra esperadas. E o Navigator registra tudo em camadas comparáveis. As referências estão no slide e no texto da aula."</span>
+<span class="ln cena">[Tela: avançar do slide 20 para o 21 e manter 3 segundos]</span></p>
+<p><span class="ln"><strong>Slide 22 — Encerramento (19:30–19:45)</strong></span>
+<span class="ln fala">Fala: "Você já descreve um adversário em táticas e técnicas, monta um plano de emulação e lê a cobertura em camadas. Mas por que o Cobalto Austral, e não outro grupo? Na próxima aula, a Aula 4, vamos usar a inteligência de ameaças para escolher o adversário e decidir por onde começar. Até lá!"</span>
+<span class="ln cena">[Tela: slide de encerramento por 3 segundos]</span></p>
+  <div class="rodape"><a href="../../unidade_1/roteiros/aula2.html">← Aula 2</a><a href="../../unidade_1/roteiros/aula4.html">Aula 4 →</a></div>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, chave = 'roteiro-fs';
+  var fs = parseFloat(localStorage.getItem(chave)) || 1.12;
+  function aplica() { raiz.style.setProperty('--fs', fs + 'rem'); localStorage.setItem(chave, fs); }
+  aplica();
+  document.getElementById('menor').onclick = function () { fs = Math.max(0.8, fs - 0.1); aplica(); };
+  document.getElementById('maior').onclick = function () { fs = Math.min(2.6, fs + 0.1); aplica(); };
+  document.addEventListener('keydown', function (e) {
+    var alvo = e.key === 'ArrowLeft' ? 'ant' : e.key === 'ArrowRight' ? 'prox' : null;
+    var a = alvo && document.getElementById(alvo);
+    if (a && a.getAttribute('href')) location.href = a.href;
+  });
+})();
+</script>
+</body>
+</html>

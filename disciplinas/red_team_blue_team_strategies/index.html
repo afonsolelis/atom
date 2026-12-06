@@ -24,11 +24,15 @@
     h2 { margin: 0 0 .9rem; font-size: 1.35rem; display: flex; align-items: center; gap: .6rem; }
     h2 .dot { width: .8rem; height: .8rem; border-radius: 50%; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1rem; }
-    a.card { position: relative; display: flex; flex-direction: column; gap: .45rem; min-height: 150px; padding: 1.15rem 1.2rem 1rem; border-radius: 14px; color: #0B1424; background: #fff; text-decoration: none; border-top: 5px solid var(--c, var(--blue)); transition: transform .15s; }
-    a.card:hover, a.card:focus-visible { outline: 4px solid var(--amarelo); outline-offset: 2px; transform: translateY(-2px); }
-    a.card strong { color: var(--azul); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
-    a.card span.t { font-weight: 700; line-height: 1.3; }
-    a.card small { color: #4A5468; line-height: 1.4; }
+    .card { position: relative; display: flex; flex-direction: column; gap: .45rem; min-height: 150px; padding: 1.15rem 1.2rem 1rem; border-radius: 14px; color: #0B1424; background: #fff; text-decoration: none; border-top: 5px solid var(--c, var(--blue)); transition: transform .15s; }
+    a.card:hover, a.card:focus-visible, div.card:focus-within { outline: 4px solid var(--amarelo); outline-offset: 2px; transform: translateY(-2px); }
+    .card strong { color: var(--azul); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+    .card span.t { font-weight: 700; line-height: 1.3; }
+    .card small { color: #4A5468; line-height: 1.4; }
+    .acoes { display: flex; gap: .5rem; margin-top: .55rem; }
+    .btn { flex: 1; text-align: center; padding: .5rem .6rem; border-radius: 8px; font-size: .85rem; font-weight: 700; text-decoration: none; color: #fff; background: var(--azul); border: 2px solid var(--azul); }
+    .btn.rot { color: var(--azul); background: #fff; }
+    .btn:hover, .btn:focus-visible { background: var(--amarelo); border-color: var(--amarelo); color: var(--azul); outline: none; }
     .labs { margin-top: auto; display: flex; flex-wrap: wrap; gap: .3rem; }
     .labs i { font-style: normal; font-size: .7rem; font-weight: 700; padding: .2rem .45rem; border-radius: 4px; background: #EEF1F7; color: #002156; }
     .u1 { --c: var(--amarelo); } .u2 { --c: var(--red); } .u3 { --c: var(--blue); } .u4 { --c: var(--purple); }
@@ -41,7 +45,7 @@
   <header>
     <div class="eyebrow">Átomo 3.0 TECH · UniFECAF</div>
     <h1><span class="r">Red Team</span> &amp; <span class="b">Blue Team</span> Strategies</h1>
-    <p>Apresentação da disciplina e 16 aulas em HTML. Cada aula intercala o conteúdo com laboratórios dentro dos próprios slides: editor VS Code com o código da aula, terminal, console de SIEM, navegador, simulações de programas específicos, diagramas animados de arquitetura e cenas em 3D.</p>
+    <p>Apresentação da disciplina e 16 aulas em HTML. Em cada card, <strong>Slides</strong> abre o deck e <strong>Roteiro</strong> abre o roteiro completo da videoaula. Cada aula intercala o conteúdo com laboratórios dentro dos próprios slides: editor VS Code com o código da aula, terminal, console de SIEM, navegador, simulações de programas específicos, diagramas animados de arquitetura e cenas em 3D.</p>
     <p>Navegue com as setas do teclado, Page Up/Page Down ou os botões na tela. A tecla F liga a tela cheia.</p>
     <div class="tags"><span class="tag">17 decks</span><span class="tag">4 unidades</span><span class="tag">laboratórios embutidos</span><span class="tag">Prof. Afonso Cesar Lelis Brandão</span></div>
   </header>
@@ -59,43 +63,43 @@
     <section aria-labelledby="intro">
       <h2 id="intro"><span class="dot" style="background:#fff"></span>Introdução</h2>
       <div class="grid">
-        <a class="card u1" href="unidade_1/slides/aula0.html"><strong>Apresentação</strong><span class="t">A disciplina, o mercado e o percurso</span><small>Papéis de Red, Blue, White e Purple Team, mapa das 16 aulas da ementa oficial, regras dos laboratórios e avaliação.</small><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div></a>
+        <div class="card u1"><strong>Apresentação</strong><span class="t">A disciplina, o mercado e o percurso</span><small>Papéis de Red, Blue, White e Purple Team, mapa das 16 aulas da ementa oficial, regras dos laboratórios e avaliação.</small><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_1/slides/aula0.html">Slides</a><a class="btn rot" href="unidade_1/roteiros/aula0.html">Roteiro</a></div></div>
       </div>
     </section>
     <section aria-labelledby="u1">
       <h2 id="u1"><span class="dot" style="background:var(--amarelo)"></span>Unidade 1 — Planejamento de Operações e Emulação de Adversário</h2>
       <div class="grid">
-        <a class="card u1" href="unidade_1/slides/aula1.html"><strong>Aula 1</strong><span class="t">Red, Blue, White e Purple Team: papéis e objetivos</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>simulação</i></div></a>
-        <a class="card u1" href="unidade_1/slides/aula2.html"><strong>Aula 2</strong><span class="t">Regras de engajamento, escopo, autorização e aspectos legais</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i></div></a>
-        <a class="card u1" href="unidade_1/slides/aula3.html"><strong>Aula 3</strong><span class="t">MITRE ATT&amp;CK: táticas, técnicas e planos de emulação</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>navegador</i><i>simulação</i></div></a>
-        <a class="card u1" href="unidade_1/slides/aula4.html"><strong>Aula 4</strong><span class="t">Inteligência de ameaças aplicada ao planejamento da operação</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>navegador</i></div></a>
+        <div class="card u1"><strong>Aula 1</strong><span class="t">Red, Blue, White e Purple Team: papéis e objetivos</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_1/slides/aula1.html">Slides</a><a class="btn rot" href="unidade_1/roteiros/aula1.html">Roteiro</a></div></div>
+        <div class="card u1"><strong>Aula 2</strong><span class="t">Regras de engajamento, escopo, autorização e aspectos legais</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i></div><div class="acoes"><a class="btn" href="unidade_1/slides/aula2.html">Slides</a><a class="btn rot" href="unidade_1/roteiros/aula2.html">Roteiro</a></div></div>
+        <div class="card u1"><strong>Aula 3</strong><span class="t">MITRE ATT&amp;CK: táticas, técnicas e planos de emulação</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>navegador</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_1/slides/aula3.html">Slides</a><a class="btn rot" href="unidade_1/roteiros/aula3.html">Roteiro</a></div></div>
+        <div class="card u1"><strong>Aula 4</strong><span class="t">Inteligência de ameaças aplicada ao planejamento da operação</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>navegador</i></div><div class="acoes"><a class="btn" href="unidade_1/slides/aula4.html">Slides</a><a class="btn rot" href="unidade_1/roteiros/aula4.html">Roteiro</a></div></div>
       </div>
     </section>
     <section aria-labelledby="u2">
       <h2 id="u2"><span class="dot" style="background:var(--red)"></span>Unidade 2 — Técnicas Ofensivas em Ambiente Controlado</h2>
       <div class="grid">
-        <a class="card u2" href="unidade_2/slides/aula5.html"><strong>Aula 5</strong><span class="t">Reconhecimento e enumeração de serviços e usuários</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>navegador</i><i>simulação</i></div></a>
-        <a class="card u2" href="unidade_2/slides/aula6.html"><strong>Aula 6</strong><span class="t">Exploração de vulnerabilidades e obtenção de acesso inicial</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>navegador</i></div></a>
-        <a class="card u2" href="unidade_2/slides/aula7.html"><strong>Aula 7</strong><span class="t">Escalada de privilégios, movimentação lateral e persistência</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>terminal</i></div></a>
-        <a class="card u2" href="unidade_2/slides/aula8.html"><strong>Aula 8</strong><span class="t">Evasão básica de defesas e limpeza de rastros em laboratório</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>SIEM</i><i>VS Code</i></div></a>
+        <div class="card u2"><strong>Aula 5</strong><span class="t">Reconhecimento e enumeração de serviços e usuários</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>navegador</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_2/slides/aula5.html">Slides</a><a class="btn rot" href="unidade_2/roteiros/aula5.html">Roteiro</a></div></div>
+        <div class="card u2"><strong>Aula 6</strong><span class="t">Exploração de vulnerabilidades e obtenção de acesso inicial</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>navegador</i></div><div class="acoes"><a class="btn" href="unidade_2/slides/aula6.html">Slides</a><a class="btn rot" href="unidade_2/roteiros/aula6.html">Roteiro</a></div></div>
+        <div class="card u2"><strong>Aula 7</strong><span class="t">Escalada de privilégios, movimentação lateral e persistência</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>terminal</i></div><div class="acoes"><a class="btn" href="unidade_2/slides/aula7.html">Slides</a><a class="btn rot" href="unidade_2/roteiros/aula7.html">Roteiro</a></div></div>
+        <div class="card u2"><strong>Aula 8</strong><span class="t">Evasão básica de defesas e limpeza de rastros em laboratório</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>SIEM</i><i>VS Code</i></div><div class="acoes"><a class="btn" href="unidade_2/slides/aula8.html">Slides</a><a class="btn rot" href="unidade_2/roteiros/aula8.html">Roteiro</a></div></div>
       </div>
     </section>
     <section aria-labelledby="u3">
       <h2 id="u3"><span class="dot" style="background:var(--blue)"></span>Unidade 3 — Defesa, Monitoramento e Detecção</h2>
       <div class="grid">
-        <a class="card u3" href="unidade_3/slides/aula9.html"><strong>Aula 9</strong><span class="t">Arquitetura de monitoramento: logs, SIEM e telemetria de endpoints</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>terminal</i><i>simulação</i></div></a>
-        <a class="card u3" href="unidade_3/slides/aula10.html"><strong>Aula 10</strong><span class="t">Detecção baseada em assinaturas, comportamento e regras</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div></a>
-        <a class="card u3" href="unidade_3/slides/aula11.html"><strong>Aula 11</strong><span class="t">Caça a ameaças: hipóteses, consultas e análise de anomalias</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>simulação</i></div></a>
-        <a class="card u3" href="unidade_3/slides/aula12.html"><strong>Aula 12</strong><span class="t"><em>Hardening</em> de sistemas e redução da superfície de ataque</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div></a>
+        <div class="card u3"><strong>Aula 9</strong><span class="t">Arquitetura de monitoramento: logs, SIEM e telemetria de endpoints</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>terminal</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_3/slides/aula9.html">Slides</a><a class="btn rot" href="unidade_3/roteiros/aula9.html">Roteiro</a></div></div>
+        <div class="card u3"><strong>Aula 10</strong><span class="t">Detecção baseada em assinaturas, comportamento e regras</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_3/slides/aula10.html">Slides</a><a class="btn rot" href="unidade_3/roteiros/aula10.html">Roteiro</a></div></div>
+        <div class="card u3"><strong>Aula 11</strong><span class="t">Caça a ameaças: hipóteses, consultas e análise de anomalias</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_3/slides/aula11.html">Slides</a><a class="btn rot" href="unidade_3/roteiros/aula11.html">Roteiro</a></div></div>
+        <div class="card u3"><strong>Aula 12</strong><span class="t"><em>Hardening</em> de sistemas e redução da superfície de ataque</span><div class="labs"><i>Rede Tatame</i><i>3D</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_3/slides/aula12.html">Slides</a><a class="btn rot" href="unidade_3/roteiros/aula12.html">Roteiro</a></div></div>
       </div>
     </section>
     <section aria-labelledby="u4">
       <h2 id="u4"><span class="dot" style="background:var(--purple)"></span>Unidade 4 — Resposta a Incidentes e Purple Team</h2>
       <div class="grid">
-        <a class="card u4" href="unidade_4/slides/aula13.html"><strong>Aula 13</strong><span class="t">Ciclo de resposta a incidentes: preparação, detecção, contenção, erradicação e recuperação</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>terminal</i><i>simulação</i></div></a>
-        <a class="card u4" href="unidade_4/slides/aula14.html"><strong>Aula 14</strong><span class="t">Coleta de evidências e linha do tempo do incidente</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div></a>
-        <a class="card u4" href="unidade_4/slides/aula15.html"><strong>Aula 15</strong><span class="t">Exercícios <em>purple team</em>: validação de detecções contra técnicas emuladas</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div></a>
-        <a class="card u4" href="unidade_4/slides/aula16.html"><strong>Aula 16</strong><span class="t">Relatório final: achados, riscos, recomendações e métricas de melhoria</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>navegador</i><i>simulação</i></div></a>
+        <div class="card u4"><strong>Aula 13</strong><span class="t">Ciclo de resposta a incidentes: preparação, detecção, contenção, erradicação e recuperação</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>SIEM</i><i>VS Code</i><i>terminal</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_4/slides/aula13.html">Slides</a><a class="btn rot" href="unidade_4/roteiros/aula13.html">Roteiro</a></div></div>
+        <div class="card u4"><strong>Aula 14</strong><span class="t">Coleta de evidências e linha do tempo do incidente</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_4/slides/aula14.html">Slides</a><a class="btn rot" href="unidade_4/roteiros/aula14.html">Roteiro</a></div></div>
+        <div class="card u4"><strong>Aula 15</strong><span class="t">Exercícios <em>purple team</em>: validação de detecções contra técnicas emuladas</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>terminal</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_4/slides/aula15.html">Slides</a><a class="btn rot" href="unidade_4/roteiros/aula15.html">Roteiro</a></div></div>
+        <div class="card u4"><strong>Aula 16</strong><span class="t">Relatório final: achados, riscos, recomendações e métricas de melhoria</span><div class="labs"><i>Rede Tatame</i><i>fluxo</i><i>VS Code</i><i>navegador</i><i>simulação</i></div><div class="acoes"><a class="btn" href="unidade_4/slides/aula16.html">Slides</a><a class="btn rot" href="unidade_4/roteiros/aula16.html">Roteiro</a></div></div>
       </div>
     </section>
   </main>

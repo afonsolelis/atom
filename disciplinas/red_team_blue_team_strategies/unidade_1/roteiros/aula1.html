@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Aula 1 · Red Team &amp; Blue Team Strategies</title>
+<style>
+:root { --azul:#002057; --azul-medio:#1F44A8; --amarelo:#F0CE29; --texto:#1A1A1A; --mute:#5A6175; --fundo:#F2F4F8; --fs:1.12rem; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.65; }
+.barra { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.6rem max(4vw,1rem); background:var(--azul); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.barra .onde { margin-right:auto; font-weight:700; font-size:.95rem; }
+.barra a, .barra button { font:inherit; font-size:.85rem; font-weight:700; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:.4rem .75rem; text-decoration:none; cursor:pointer; }
+.barra a:hover, .barra button:hover, .barra a:focus-visible, .barra button:focus-visible { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); outline:none; }
+.barra a.slides { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); }
+.barra .off { opacity:.35; pointer-events:none; }
+main { max-width:920px; margin:0 auto; padding:2rem max(4vw,1rem) 4rem; font-size:var(--fs); }
+.sobre { color:var(--mute); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+h1 { color:var(--azul); font-size:1.9em; line-height:1.2; margin:.3rem 0 .4rem; }
+.unid { color:var(--mute); margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:3px solid var(--amarelo); font-size:.95em; }
+h3 { color:var(--azul); font-size:1.2em; margin:2.2rem 0 .8rem; padding-top:1rem; border-top:1px solid #D5DAE6; }
+h4 { color:var(--azul-medio); margin:1.4rem 0 .5rem; }
+p { margin:.9rem 0; }
+.ln { display:block; margin:.35rem 0; }
+p > .ln:first-child > strong:first-child { color:var(--azul); }
+.cena { color:var(--mute); font-size:.92em; }
+.rotulo { color:#3A4256; }
+.fala, blockquote { background:#fff; border-left:5px solid var(--amarelo); border-radius:0 10px 10px 0; padding:.8rem 1.1rem; box-shadow:0 1px 3px rgba(0,32,87,.08); }
+.fala { margin:.6rem 0; }
+blockquote { margin:1rem 0; }
+blockquote p { margin:.2rem 0; }
+blockquote .ln { margin:0; }
+ol { margin:.4rem 0 .8rem; padding-left:1.6rem; color:#3A4256; font-size:.95em; }
+li { margin:.25rem 0; }
+code { font-family:Consolas,'Cascadia Mono',monospace; font-size:.92em; background:#E6EAF3; padding:.08em .35em; border-radius:4px; }
+hr { border:0; border-top:1px solid #D5DAE6; margin:2rem 0; }
+.rodape { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:3px solid var(--amarelo); }
+.rodape a { color:var(--azul-medio); font-weight:700; text-decoration:none; }
+.rodape a:hover { text-decoration:underline; }
+@media print { .barra, .rodape { display:none; } body { background:#fff; } main { max-width:none; padding:0; font-size:11pt; } .fala, blockquote { box-shadow:none; border:1px solid #ccc; border-left:4px solid #999; } }
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Navegação do roteiro">
+  <span class="onde">Roteiro · Aula 1</span>
+  <a href="../../index.html">☰ Aulas</a>
+  <a class="slides" href="../slides/aula1.html">Slides</a>
+  <a id="ant" href="../../unidade_1/roteiros/aula0.html">← Anterior</a>
+  <a id="prox" href="../../unidade_1/roteiros/aula2.html">Próximo →</a>
+  <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+  <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+</nav>
+<main>
+  <p class="sobre">Red Team &amp; Blue Team Strategies · Roteiro da Videoaula 1</p>
+  <h1>Quem apita o jogo quando a empresa contrata o próprio invasor?</h1>
+  <p class="unid">Unidade 1 — Planejamento de Operações e Emulação de Adversário</p>
+<p><span class="ln">Duração-alvo: 15 a 20 minutos. Deck: unidade_1/slides/aula1.html (18 slides).</span></p>
+<p><span class="ln"><strong>Slides 1 e 2 — Capa e sumário (0:00–0:35)</strong></span>
+<span class="ln fala">Fala: "Olá! Nesta primeira aula da Unidade 1, vamos conhecer os quatro papéis de um exercício de segurança ofensiva e defensiva: Red Team, Blue Team, White Team e Purple Team. Você vai ver o que cada um faz, o que cada um entrega e como é o ciclo de uma operação de Red Team, do planejamento ao reteste. A aula tem sete laboratórios, e todos usam a Rede Tatame, a empresa fictícia que vamos atacar e defender durante o semestre."</span>
+<span class="ln cena">[Tela: deck aberto no slide 1; avançar até o sumário]</span></p>
+<p><span class="ln"><strong>Slide 3 — O problema de hoje na Rede Tatame (0:35–2:00)</strong></span>
+<span class="ln fala">Fala: "Imagine a cena. A Rede Tatame tem 240 academias de jiu-jitsu e já comprou <em>firewall</em>, antivírus e autenticação em dois fatores. Na reunião de diretoria, alguém pergunta à CISO, a diretora de segurança da informação, Marina Prado: 'estamos seguros?'. E ela percebe que não tem como provar. As ferramentas estão instaladas, mas ninguém sabe se detectariam um ataque, nem em quanto tempo a equipe reagiria. E o que está em jogo pesa: 36 mil alunos, cerca de 30% menores de idade, biometria facial nas catracas e atestados de saúde. A pergunta desta aula está em amarelo no slide: como a Rede Tatame pode testar a própria defesa sem esperar um ataque real, e quem faz o quê nesse teste? Guarde os quatro nomes aqui embaixo: Bruno Sato, do Red Team; Luiza Ferraz, do Blue Team; Marina Prado, que hoje fará o papel de White Team; e Carla Dias, do financeiro, que será o alvo do teste."</span>
+<span class="ln fala">Fala (apontando o mapa): "À direita está o mapa da plataforma. Em destaque, o <em>e-mail</em>, o notebook de Carla, em vermelho, e o SOC, o centro de operações de segurança, que deveria perceber o exercício."</span>
+<span class="ln cena">[Take de apoio: reunião de diretoria com uma pessoa apresentando gráficos — Envato]</span></p>
+<p><span class="ln"><strong>Slide 4 — Da simulação militar ao adversário autorizado (2:00–2:50)</strong></span>
+<span class="ln fala">Fala: "Os nomes vêm dos <em>wargames</em>, os jogos de guerra militares. A força vermelha fazia o papel do inimigo para testar os planos da força azul, e uma equipe neutra, de branco, controlava as regras. Na cibersegurança, a lógica continua: só sabemos se uma defesa funciona quando alguém que pensa como o adversário a põe à prova, sob regras que alguém faz cumprir. O Red Team emula um adversário real, com autorização, e persegue objetivos combinados, como acessar a base de fichas de alunos. O Blue Team protege, monitora, detecta e responde todos os dias, contra ameaças reais. E guarde duas siglas: MTTD, o tempo médio do primeiro evento até a detecção, e MTTR, o tempo da detecção até a contenção."</span></p>
+<p><span class="ln"><strong>Slide 5 — O árbitro e a ponte: White Team e Purple Team (2:50–3:55)</strong></span>
+<span class="ln fala">Fala: "Agora as duas cores que costumam ser esquecidas. O White Team, também chamado de célula branca, planeja, controla e arbitra o exercício, sem participar da disputa. São poucas pessoas, os <em>trusted agents</em>, ou agentes de confiança, que sabem que a operação está acontecendo. É o White Team que aprova o plano e as regras de engajamento, decide se uma ação está dentro do combinado, pausa ou encerra o exercício pelos critérios de parada e julga o que foi detectado. Uma tarefa dele merece destaque: a <em>deconfliction</em>. Quando o SOC escala um alerta, o White Team confere no registro do Red Team se aquela atividade é do exercício. Se não for, pode ser um incidente real, e o teste para. Já o Purple Team é uma forma de colaboração: o Red executa uma técnica, o Blue confere se a detectou e os dois ajustam a regra e retestam."</span></p>
+<p><span class="ln"><strong>Slide 6 — Visualização 3D: quatro cores, um exercício (3:55–4:55)</strong></span>
+<span class="ln rotulo">Objetivo: ver o papel de cada equipe antes de montar o teste da Rede Tatame.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Deixar a cena girar alguns segundos sozinha.</li><li>Arrastar com o <em>mouse</em> até ver o ponto em que os anéis vermelho e azul se cruzam, com a esfera roxa no centro.</li><li>Girar para o lado até ver o anel branco, maior, que envolve tudo, e os quatro marcadores brancos que correm sobre ele.</li><li>Rolar a roda do <em>mouse</em> para aproximar das partículas.</li></ol>
+<p><span class="ln fala">Fala: "O anel vermelho, à esquerda, é o Red Team, com o rótulo 'emular'. O azul, à direita, é o Blue Team, com o rótulo 'detectar'. No cruzamento fica a esfera roxa, o Purple, que significa colaborar. As partículas saem vermelhas do lado do ataque, ficam roxas no meio e chegam azuis do lado da defesa: cada uma representa uma técnica testada que virou detecção. E repare no anel branco, por fora de tudo, com o rótulo 'White Team · arbitrar'. Ele não cruza com nenhum dos outros, porque o árbitro não joga. Os quatro marcadores sobre ele lembram as tarefas do White Team: aprovar as regras, fazer a <em>deconfliction</em>, decidir a parada e julgar o resultado. A legenda, no canto, resume as quatro cores."</span>
+<span class="ln rotulo">Atenção: a cena é uma metáfora visual; as partículas não representam dados reais. Se não carregar, avise que ela depende de conexão com a internet.</span>
+<span class="ln rotulo">Conclusão: "Testar a defesa pede quem ataca, quem defende, quem junta os resultados e quem garante as regras."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 6]</span></p>
+<p><span class="ln"><strong>Slide 7 — Missão, pergunta, entregável e quem sabe do exercício (4:55–5:50)</strong></span>
+<span class="ln fala">Fala: "Esta tabela compara as quatro cores. Olhe a linha da pergunta central. O Red Team pergunta 'até onde um atacante chegaria?'. O Blue Team, 'percebemos e contivemos a tempo?'. O White Team, 'o exercício está seguro e dentro do combinado?'. E o Purple Team, 'o que aprendemos e o que mudou?'. Os entregáveis também mudam: relatório e caminho de ataque; alertas e relatórios de incidente; plano aprovado, arbitragem e linha do tempo oficial; detecções novas e métricas de cobertura. A última linha é a mais importante para o exercício: o Blue Team, em geral, não sabe que está sendo testado. Só o Red e o White sabem, e é isso que torna a medição honesta."</span></p>
+<p><span class="ln"><strong>Slide 8 — Laboratório: o ciclo de uma operação de Red Team (5:50–7:35)</strong></span>
+<span class="ln rotulo">Objetivo: ver que a operação começa muito antes do primeiro comando e que o White Team acompanha todas as etapas.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Ler o passo inicial, "Seis etapas e um árbitro", que já está na tela.</li><li>Clicar em "Avançar" para "1 · Planejamento".</li><li>Avançar por "2 · Inteligência e emulação", "3 · Preparação" e "4 · Execução".</li><li>Avançar por "5 · Relatório" e "6 · Lições e reteste". O contador, à direita, mostra 7 / 7.</li></ol>
+<p><span class="ln fala">Fala: "O diagrama mostra as seis etapas de uma operação, em sentido horário, e o White Team no centro. Na primeira, o planejamento, Marina Prado e Bruno Sato combinam o objetivo de negócio, por exemplo 'o SOC percebe um <em>phishing</em> no financeiro?', o escopo, as regras de engajamento e a carta de autorização. Repare na linha amarela saindo do White Team: é ele que aprova. Esse é o tema da Aula 2. Na segunda etapa, a inteligência de ameaças escolhe qual adversário emular, e as técnicas dele, catalogadas no MITRE ATT&amp;CK, viram o plano de emulação; isso é assunto das Aulas 3 e 4. Na preparação, o Red Team monta o domínio do exercício, as contas de teste e o registro de ações, que anota o quê, de onde e quando. Na execução, as técnicas rodam dentro da janela e do escopo, e o White Team faz a <em>deconfliction</em> sempre que o SOC escala um alerta. No relatório, a linha do tempo do Red Team é comparada com o que o Blue viu, e o White valida o julgamento. Por fim, lições e reteste: cada lacuna vira uma regra nova, testada em ciclos <em>purple</em>, e a seta tracejada leva de volta ao próximo planejamento."</span>
+<span class="ln rotulo">Atenção: o botão "Auto" avança sozinho; para gravar com calma, prefira "Avançar". A seta para a esquerda volta um passo.</span>
+<span class="ln rotulo">Conclusão: "A execução é só uma das seis etapas. Sem planejamento, inteligência e reteste, o exercício vira um teste solto, que não mede nada."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 8]</span></p>
+<p><span class="ln"><strong>Slide 9 — Laboratório: um <em>phishing</em> simulado e dois desfechos (7:35–9:45)</strong></span>
+<span class="ln rotulo">Objetivo: ver os quatro papéis agindo no mesmo exercício e o que muda quando o SOC percebe ou não percebe.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Ler o passo inicial, "09h00 · A campanha começa".</li><li>Clicar em "Avançar" para "09h04 · O filtro deixa passar" e "09h12 · Um clique".</li><li>Avançar pelos quatro passos do Desfecho A: "09h13 · A telemetria chega", "09h17 · Alerta e triagem", "09h19 · Deconfliction" e "09h22 · Contenção em 10 minutos".</li><li>Avançar para "Desfecho B · Ninguém percebe".</li><li>Avançar para "Nos dois casos · Reunião purple". O contador mostra 9 / 9.</li></ol>
+<p><span class="ln fala">Fala: "Às 9h, Bruno Sato dispara 40 <em>e-mails</em> de um domínio registrado há dois dias, como faria um criminoso. O exercício está no plano aprovado pelo White Team. O domínio é novo e ainda não aparece em listas de bloqueio, então o filtro deixa passar. Às 9h12, Carla Dias clica no <em>link</em> 'Atualize seus benefícios' no notebook NB-FIN-031, e abre uma página falsa de <em>login</em>, controlada pelo Red Team. No desfecho A, em azul, o EDR, o agente de segurança do notebook, manda o evento para o SIEM, que correlaciona com o <em>e-mail</em> recebido. Às 9h17 sai um alerta de severidade alta, e Luiza abre o caso. Agora o passo novo desta aula: às 9h19, Luiza escala o caso como faria com qualquer incidente. Marina, do White Team, confere o registro do Red Team: mesmo domínio, mesmo horário. É o exercício. E ela não avisa o SOC, porque é a resposta do SOC que está sendo medida. Às 9h22, o notebook está isolado, a senha foi trocada e as mensagens foram removidas; a tentativa na VPN já tinha parado no MFA. No desfecho B, em amarelo, falta a regra que liga domínio novo e <em>e-mail</em> recebido, e ninguém percebe. Nos dois casos, termina na reunião <em>purple</em>, com a linha do tempo validada pelo White Team."</span>
+<span class="ln rotulo">Atenção: os horários e os nomes são fictícios. Se faltar tempo, o botão "Auto" percorre os passos sozinho.</span>
+<span class="ln rotulo">Conclusão: "O Red cria a situação, o Blue responde, o White separa o exercício da realidade e o Purple transforma o resultado em melhoria."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 9]</span></p>
+<p><span class="ln"><strong>Slide 10 — Laboratório: o analista de SOC investiga o exercício (9:45–11:55)</strong></span>
+<span class="ln rotulo">Objetivo: medir se o SOC de Luiza Ferraz percebeu o <em>phishing</em> simulado.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Clicar na busca salva "1. Quem recebeu?".</li><li>Clicar em "2. Quem clicou?".</li><li>Clicar em "3. Processo estranho depois?".</li><li>Clicar em "4. A senha foi usada?".</li><li>Clicar em "5. Em quanto tempo o SOC viu?", no grupo Métricas.</li></ol>
+<p><span class="ln fala">Fala (busca 1): "Este é o console do SIEM. No alto, a consulta em KQL, a linguagem de busca da ferramenta, filtra os <em>e-mails</em> do domínio portal-rh-beneficios.example. Resultado: 40 mensagens, todas entregues, com pico às 9h no histograma."</span>
+<span class="ln fala">Fala (busca 2): "Agora os acessos ao mesmo domínio. Três pessoas abriram a página de <em>login</em>: 3 cliques em 40 envios, uma taxa de 7,5%. Esse número entra no relatório, sem expor quem clicou para fora da equipe."</span>
+<span class="ln fala">Fala (busca 3): "Esta consulta procura processos no NB-FIN-031 abertos pelo navegador ou pelo Outlook. Só aparecem dois eventos do próprio navegador, com severidade 'info'. Nenhum programa foi executado, como o escopo previa."</span>
+<span class="ln fala">Fala (busca 4): "Aqui está a auditoria de <em>login</em> de carla.dias. Às 9h13, a senha capturada foi testada na VPN: 'senha ok, MFA recusado'. O MFA segurou, mas a senha precisa ser trocada mesmo assim."</span>
+<span class="ln fala">Fala (busca 5): "Por fim, as métricas do caso INC-2026-1116-01. Primeiro evento às 9h12min07, alerta às 9h17min02, contenção às 9h22min10. O MTTD foi de 4 minutos e 55 segundos, e o MTTR, de 5 minutos e 8 segundos."</span>
+<span class="ln rotulo">Atenção: as consultas são exibidas para leitura; o console não executa KQL de verdade. Os IPs 198.51.100.x são de uma faixa reservada para documentação.</span>
+<span class="ln rotulo">Conclusão: "O exercício virou números que a CISO pode mostrar à diretoria."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 10]</span></p>
+<p><span class="ln"><strong>Slide 11 — Laboratório: o mesmo exercício na plataforma da disciplina (11:55–14:05)</strong></span>
+<span class="ln rotulo">Objetivo: ver o mesmo exercício na plataforma Rede Tatame, responder como Blue Team e notar o alerta que não pertence ao exercício.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>O simulador abre na aba Cenários. Conferir que a velocidade está em "1 s = 15 s".</li><li>No cartão "Phishing simulado no financeiro", clicar em "Iniciar cenário" e rolar até a linha do tempo dos passos.</li><li>Esperar os três passos aparecerem (cerca de 25 segundos reais).</li><li>Abrir a aba SOC. Na linha do alerta da regra R1, clicar em "Investigar" e ler o painel; depois clicar em "Conter".</li><li>Na mesma tabela, clicar em "Investigar" na linha da regra R11 (conta svc-backup).</li><li>Voltar à aba Arquitetura e localizar o notebook NB-FIN-031.</li></ol>
+<p><span class="ln fala">Fala: "Agora o mesmo <em>phishing</em> roda no simulador da disciplina. Ao clicar em 'Iniciar cenário', o relógio anda e os passos entram na linha do tempo, cada um com a técnica do ATT&amp;CK, a fonte de dados e a regra que o detectaria. Os 40 <em>e-mails</em> aparecem como 'visto nos logs, sem alerta': o <em>gateway</em> registrou, mas nenhuma regra disparou. O clique de Carla aparece como 'detectado', pela regra R1. A senha usada na VPN aparece como 'bloqueado pelo controle': é o MFA. Na aba SOC, abro o alerta da R1, leio a lógica da regra e o tempo até o alerta, e clico em 'Conter'. Agora vejam o segundo alerta, da R11: <em>login</em> sem MFA na VPN com a conta svc-backup. Pensem como White Team: essa conta não aparece no registro do Red Team. Não é do exercício. O painel mostra que é um comportamento conhecido e documentado, então aqui seria falso positivo; mas, se não fosse, o White Team trataria como possível incidente real. Na Arquitetura, o NB-FIN-031 aparece isolado."</span>
+<span class="ln rotulo">Atenção: se você conter o alerta antes do terceiro passo, ele aparece como "interrompido pela contenção"; para mostrar o MFA, espere os três passos. O alerta da R11 surge cerca de 30 segundos depois do início. Para repetir, use "Repetir com as fontes e regras atuais"; "Reiniciar" devolve fontes e regras ao padrão.</span>
+<span class="ln rotulo">Conclusão: "O Red Team criou o cenário, o Blue Team respondeu e o White Team separou o que era do exercício. A aba Cobertura ATT&amp;CK mostra o resultado do ponto de vista <em>purple</em>."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 11, com zoom na linha do tempo e na tabela do SOC]</span></p>
+<p><span class="ln"><strong>Slide 12 — Antes do código: onde achar e como instalar (14:05–14:35)</strong></span>
+<span class="ln fala">Fala: "Antes de rodar o código, veja o que ele usa e de onde vem. O Visual Studio Code e o Python 3.12, baixados dos <em>sites</em> oficiais; a extensão Python, da Microsoft; e o pacote tabulate, que imprime o veredito em forma de tabela. Os módulos csv, sys e datetime já vêm com o Python. Antes de instalar um pacote, busque o nome no PyPI, o índice oficial de pacotes Python, e confira letra por letra. Nome quase igual ao verdadeiro é um golpe conhecido, o <em>typosquatting</em>."</span></p>
+<p><span class="ln"><strong>Slide 13 — Laboratório: o caderno do árbitro (14:35–17:05)</strong></span>
+<span class="ln rotulo">Objetivo: julgar o exercício como o White Team, cruzando o registro do Red Team com os alertas do SOC.</span>
+<span class="ln">Tela cheia: o VS Code ocupa o slide inteiro, sem cabeçalho nem painel lateral. O roteiro do laboratório (Objetivo, Faça, Observe e Conclusão) abre e fecha com a tecla G ou com o botão "☰ Roteiro", na barra de status do VS Code. Deixe-o fechado durante a gravação.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Com o arquivo arbitro.py aberto, esperar a digitação automática terminar.</li><li>Clicar em "Preparar o ambiente", o botão azul acima do terminal, e esperar ele mudar para "Ambiente pronto". O editor passa a mostrar o requirements.txt.</li><li>No explorador, clicar em acoes_red.csv e depois em alertas_soc.csv.</li><li>Voltar a arbitro.py e mostrar as linhas destacadas (24 a 26).</li><li>Clicar em "Julgar o exercício" e ler a saída no terminal.</li><li>Clicar em "Julgar o reteste" (o editor abre o alertas_reteste.csv) e ler a saída.</li></ol>
+<p><span class="ln fala">Fala (ambiente): "O VS Code ocupa a tela inteira, como no meu computador. Clico em 'Preparar o ambiente'. O primeiro comando confere a versão do Python. O segundo cria o ambiente virtual, a pasta .venv, que separa os pacotes deste projeto dos do sistema, e o terceiro o ativa: repare no .venv no início da linha. O pip install -r requirements.txt baixa do PyPI o tabulate na versão fixada, 0.9.0, e o pip list mostra o que ficou instalado."</span>
+<span class="ln fala">Fala (dados): "São dois registros independentes. O acoes_red.csv é o diário do Red Team: três ações, o envio às 9h00min41, o clique de Carla às 9h12min07 e a tentativa na VPN às 9h13min40, que o MFA bloqueou. O alertas_soc.csv é o que o SOC viu: um alerta da R1 às 9h17min02 e um da R11, às 9h31min10, com a conta svc-backup."</span>
+<span class="ln fala">Fala (código): "As linhas destacadas são as que decidem. Para cada ação do Red Team, o código procura um alerta com a mesma técnica, o mesmo alvo e a mesma conta, registrado na mesma hora ou depois. Se encontra, calcula o atraso em segundos; se não encontra, verifica se o controle bloqueou; senão, a ação passou despercebida. No fim, todo alerta que não casou com nenhuma ação é marcado como <em>deconfliction</em>."</span>
+<span class="ln fala">Fala (saídas): "Resultado: a ação A1, o envio, não foi detectada; a A2, o clique, foi detectada pela R1 em 4 minutos e 55 segundos, o mesmo MTTD do SIEM; a A3 foi bloqueada pelo MFA, sem alerta. Detectadas: 1 de 3, 33%. E a última linha, em roxo: o alerta da R11 não é do exercício, então o SOC trata como alerta real. No reteste, depois da reunião <em>purple</em>, entrou uma regra nova, a EM-01, que alerta no próprio <em>gateway</em> de <em>e-mail</em>. Agora o envio é detectado em 1 minuto e 29 segundos: 2 de 3, 67%, com tempo médio de 3 minutos e 12 segundos."</span>
+<span class="ln rotulo">Atenção: o terminal é simulado e mostra a saída gravada, que é exatamente a que o código produz com esses arquivos. A preparação do ambiente leva cerca de 10 segundos e não baixa nada de verdade; os botões de execução ficam travados até aparecer "Ambiente pronto". A regra EM-01 é um exemplo da aula e não existe no simulador.</span>
+<span class="ln rotulo">Conclusão: "Sem o registro do Red Team, ninguém separa o exercício de um incidente real, nem mede o que melhorou."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 13]</span></p>
+<p><span class="ln"><strong>Slide 14 — Laboratório: por que testar compensa (17:05–18:10)</strong></span>
+<span class="ln rotulo">Objetivo: mostrar à diretoria, em reais, por que testar compensa.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Conferir os valores iniciais: impacto de R$ 6.000.000, 15% sem o programa, 6% com o programa e custo anual de R$ 250.000.</li><li>Arrastar "Probabilidade anual com o programa" até 12%.</li><li>Voltar para 6%.</li></ol>
+<p><span class="ln fala">Fala: "A expectativa de perda anual, ou ALE, multiplica o impacto de um incidente pela chance de ele acontecer no ano. Sem o programa: 6 milhões vezes 15% dá R$ 900.000. Com o programa, a chance cai para 6%, e a ALE vai a R$ 360.000. A redução é de R$ 540.000 por ano, 2,16 vezes o custo. Agora, se o programa só baixar a chance para 12%, a ALE com o programa vai a R$ 720.000, a redução cai para R$ 180.000 e o painel avisa que o programa não se paga."</span>
+<span class="ln rotulo">Atenção: os valores são ilustrativos, para mostrar o raciocínio da expectativa de perda anual; não são estatísticas da Rede Tatame nem do mercado. Mexa em um controle por vez e volte ao valor inicial antes do próximo.</span>
+<span class="ln rotulo">Conclusão: "O programa só se paga se reduzir o risco de verdade, e é por isso que cada exercício precisa ser medido."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 14]</span></p>
+<p><span class="ln"><strong>Slide 15 — De volta ao problema (18:10–19:05)</strong></span>
+<span class="ln fala">Fala: "Voltemos à pergunta de Marina: como testar a defesa sem esperar um ataque real, e quem faz o quê? Quem ataca é o Red Team de Bruno, num ciclo que começa no planejamento e termina no reteste. Quem defende é o SOC de Luiza, medido em MTTD e MTTR. Quem arbitra é o White Team, que controla as regras, faz a <em>deconfliction</em> e julga: 1 de 3 ações detectada, 2 de 3 no reteste. E quem junta é o Purple Team, que transforma o passo que ninguém viu em regra nova. A resposta está no cartão amarelo: exercícios autorizados em que cada cor tem seu papel, e cada falha vira melhoria comprovada."</span></p>
+<p><span class="ln"><strong>Slides 16 a 18 — Pontos-chave, referências e encerramento (19:05–19:45)</strong></span>
+<span class="ln fala">Fala: "Para levar desta aula: o Red Team emula adversários; o Blue Team defende de forma contínua; o White Team planeja, controla, arbitra e pode parar o exercício; e o Purple Team transforma ataques simulados em detecções validadas. As referências estão no slide seguinte. Na próxima aula, vamos ver o que precisa estar escrito e assinado antes de o Red Team tocar no primeiro sistema: regras de engajamento, escopo, autorização e os aspectos legais. Até lá!"</span>
+<span class="ln cena">[Take de apoio: equipe em frente a telas de monitoramento — Envato]</span></p>
+  <div class="rodape"><a href="../../unidade_1/roteiros/aula0.html">← Vídeo introdutório</a><a href="../../unidade_1/roteiros/aula2.html">Aula 2 →</a></div>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, chave = 'roteiro-fs';
+  var fs = parseFloat(localStorage.getItem(chave)) || 1.12;
+  function aplica() { raiz.style.setProperty('--fs', fs + 'rem'); localStorage.setItem(chave, fs); }
+  aplica();
+  document.getElementById('menor').onclick = function () { fs = Math.max(0.8, fs - 0.1); aplica(); };
+  document.getElementById('maior').onclick = function () { fs = Math.min(2.6, fs + 0.1); aplica(); };
+  document.addEventListener('keydown', function (e) {
+    var alvo = e.key === 'ArrowLeft' ? 'ant' : e.key === 'ArrowRight' ? 'prox' : null;
+    var a = alvo && document.getElementById(alvo);
+    if (a && a.getAttribute('href')) location.href = a.href;
+  });
+})();
+</script>
+</body>
+</html>

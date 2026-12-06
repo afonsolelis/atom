@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Aula 4 · Red Team &amp; Blue Team Strategies</title>
+<style>
+:root { --azul:#002057; --azul-medio:#1F44A8; --amarelo:#F0CE29; --texto:#1A1A1A; --mute:#5A6175; --fundo:#F2F4F8; --fs:1.12rem; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.65; }
+.barra { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.6rem max(4vw,1rem); background:var(--azul); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.barra .onde { margin-right:auto; font-weight:700; font-size:.95rem; }
+.barra a, .barra button { font:inherit; font-size:.85rem; font-weight:700; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:.4rem .75rem; text-decoration:none; cursor:pointer; }
+.barra a:hover, .barra button:hover, .barra a:focus-visible, .barra button:focus-visible { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); outline:none; }
+.barra a.slides { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); }
+.barra .off { opacity:.35; pointer-events:none; }
+main { max-width:920px; margin:0 auto; padding:2rem max(4vw,1rem) 4rem; font-size:var(--fs); }
+.sobre { color:var(--mute); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+h1 { color:var(--azul); font-size:1.9em; line-height:1.2; margin:.3rem 0 .4rem; }
+.unid { color:var(--mute); margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:3px solid var(--amarelo); font-size:.95em; }
+h3 { color:var(--azul); font-size:1.2em; margin:2.2rem 0 .8rem; padding-top:1rem; border-top:1px solid #D5DAE6; }
+h4 { color:var(--azul-medio); margin:1.4rem 0 .5rem; }
+p { margin:.9rem 0; }
+.ln { display:block; margin:.35rem 0; }
+p > .ln:first-child > strong:first-child { color:var(--azul); }
+.cena { color:var(--mute); font-size:.92em; }
+.rotulo { color:#3A4256; }
+.fala, blockquote { background:#fff; border-left:5px solid var(--amarelo); border-radius:0 10px 10px 0; padding:.8rem 1.1rem; box-shadow:0 1px 3px rgba(0,32,87,.08); }
+.fala { margin:.6rem 0; }
+blockquote { margin:1rem 0; }
+blockquote p { margin:.2rem 0; }
+blockquote .ln { margin:0; }
+ol { margin:.4rem 0 .8rem; padding-left:1.6rem; color:#3A4256; font-size:.95em; }
+li { margin:.25rem 0; }
+code { font-family:Consolas,'Cascadia Mono',monospace; font-size:.92em; background:#E6EAF3; padding:.08em .35em; border-radius:4px; }
+hr { border:0; border-top:1px solid #D5DAE6; margin:2rem 0; }
+.rodape { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:3px solid var(--amarelo); }
+.rodape a { color:var(--azul-medio); font-weight:700; text-decoration:none; }
+.rodape a:hover { text-decoration:underline; }
+@media print { .barra, .rodape { display:none; } body { background:#fff; } main { max-width:none; padding:0; font-size:11pt; } .fala, blockquote { box-shadow:none; border:1px solid #ccc; border-left:4px solid #999; } }
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Navegação do roteiro">
+  <span class="onde">Roteiro · Aula 4</span>
+  <a href="../../index.html">☰ Aulas</a>
+  <a class="slides" href="../slides/aula4.html">Slides</a>
+  <a id="ant" href="../../unidade_1/roteiros/aula3.html">← Anterior</a>
+  <a id="prox" href="../../unidade_2/roteiros/aula5.html">Próximo →</a>
+  <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+  <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+</nav>
+<main>
+  <p class="sobre">Red Team &amp; Blue Team Strategies · Roteiro da Videoaula 4</p>
+  <h1>300 IPs, 150 hashes e uma pergunta: por onde começar?</h1>
+  <p class="unid">Unidade 1 — Planejamento de Operações e Emulação de Adversário</p>
+<p><span class="ln">Duração-alvo: 15 a 20 minutos. Deck: unidade_1/slides/aula4.html (21 slides).</span></p>
+<p><span class="ln"><strong>Slides 1 e 2 — Capa e sumário (0:00–0:35)</strong></span>
+<span class="ln fala">Fala: "Olá! Esta é a última aula da Unidade 1. Até aqui, você montou uma operação com papéis, regras e autorização e aprendeu a descrever o adversário no ATT&amp;CK. Falta uma decisão: qual adversário emular e por quais técnicas começar. Hoje vamos usar a inteligência de ameaças para responder a isso, com seis laboratórios na Rede Tatame."</span>
+<span class="ln cena">[Tela: deck aberto no slide 1; avançar até o sumário]</span></p>
+<p><span class="ln"><strong>Slide 3 — O problema de hoje na Rede Tatame (0:35–1:50)</strong></span>
+<span class="ln fala">Fala: "A Rede Tatame participa de uma rede setorial de segurança, um grupo de empresas que trocam informações sobre ameaças. Essa rede publicou o boletim BI-2026-041: o Grupo Cobalto Austral, um grupo fictício de <em>ransomware</em>, atacou outras redes de academias. O boletim traz 300 endereços IP, 150 <em>hashes</em> de arquivos e só três parágrafos sobre o comportamento do grupo. Bruno Sato, que lidera o Red Team, tem vagas para poucas técnicas na primeira rodada da operação e precisa decidir por onde começar. O que está em jogo são as exportações de fichas de alunos no SRV-ARQ-01 e a chance de o exercício testar o que de fato ameaça a empresa. A pergunta da aula está em amarelo: como transformar um relatório de ameaça em prioridades para a operação de Red Team da Rede Tatame?"</span>
+<span class="ln fala">Fala (apontando o mapa): "No mapa, os destaques são a borda exposta: a VPN, o <em>e-mail</em> e a homologação hml-gestao. O caminho vermelho é o trajeto que o Cobalto Austral costuma fazer nas vítimas: da internet para a VPN, da VPN para o Active Directory e dali para o servidor de arquivos."</span>
+<span class="ln cena">[Take de apoio: analista lendo um relatório extenso em duas telas, com planilhas e listas de endereços — Envato]</span></p>
+<p><span class="ln"><strong>Slide 4 — Do dado à inteligência (1:50–2:40)</strong></span>
+<span class="ln fala">Fala: "A inteligência de ameaças, ou CTI, de <em>Cyber Threat Intelligence</em>, é a informação sobre adversários coletada, analisada e contextualizada para apoiar decisões. Uma lista de IPs, sozinha, é um dado. Ela vira inteligência quando responde a perguntas como: quem ameaça o nosso setor, com quais objetivos e de que forma? Essas perguntas, definidas com a liderança, se chamam requisitos de inteligência. E o trabalho segue um ciclo: direção, coleta, processamento, análise, disseminação e <em>feedback</em>. No planejamento de uma operação, o produto desse ciclo é a resposta a uma pergunta bem prática: qual adversário emular e por onde começar."</span></p>
+<p><span class="ln"><strong>Slide 5 — Laboratório: o ciclo de inteligência aplicado ao boletim (2:40–4:20)</strong></span>
+<span class="ln rotulo">Objetivo: seguir o boletim BI-2026-041 pelas seis etapas do ciclo de inteligência.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>O passo "O boletim BI-2026-041 chega" já está na tela ao abrir o slide.</li><li>Clicar em "▶ Avançar" para cada passo seguinte, até "6 · Feedback" (contador 7/7).</li></ol>
+<p><span class="ln fala">Fala: "Antes de abrir o arquivo, vem a pergunta: o que precisamos saber para planejar a operação? Primeiro passo, direção. Marina Prado, a CISO, e Bruno Sato definem os requisitos: o Cobalto Austral ameaça a Rede Tatame? Como ele entra? Que técnicas a nossa defesa ainda não vê? Segundo, coleta: o boletim da rede setorial, um alerta de um CERT parceiro, o relatório de resposta de outra rede de academias e fontes abertas sobre a própria Tatame. Terceiro, processamento: converter tudo para um formato comum, o STIX, eliminar repetições e separar os 450 indicadores das descrições de comportamento. Quarto, análise: montar o perfil do adversário, com motivação, vítimas e técnicas do ATT&amp;CK. Quinto, disseminação: cada público recebe o seu nível. A diretoria recebe o risco estratégico; o White Team, o adversário e o cenário; o Red Team e Rafael Tavares, da detecção, recebem as técnicas. Repare na linha tracejada roxa: o nível tático vira o plano de emulação. E sexto, <em>feedback</em>: o resultado do exercício volta como resposta aos requisitos e gera as perguntas do próximo ciclo."</span>
+<span class="ln rotulo">Atenção: o botão "⏯ Auto" avança sozinho; para gravar, prefira "▶ Avançar", que deixa o ritmo com o professor.</span>
+<span class="ln rotulo">Conclusão: "O boletim só vira plano depois de passar pelas seis etapas, começando pelas perguntas certas."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 5]</span></p>
+<p><span class="ln"><strong>Slide 6 — Três níveis, três usos no planejamento (4:20–5:15)</strong></span>
+<span class="ln fala">Fala: "A inteligência costuma ser dividida em três níveis, e cada um tem um uso no planejamento. A estratégica traz tendências e riscos, como a extorsão contra empresas que guardam dados de crianças. Ela vai para a diretoria e justifica o exercício e o orçamento. A operacional fala de campanhas e atores específicos, com intenções e capacidades. Ela vai para os líderes do SOC, do Red Team e do White Team e define qual adversário emular. A tática traz as TTPs, isto é, táticas, técnicas e procedimentos, e os indicadores. Ela vai para analistas e engenheiros de detecção e alimenta o plano técnica por técnica. O quadro azul lembra duas coisas: a nomenclatura varia entre autores, e no TIBER-EU, o arcabouço europeu de testes guiados por ameaças, um fornecedor de inteligência produz o relatório de ameaças antes de o Red Team montar os cenários."</span></p>
+<p><span class="ln"><strong>Slide 7 — A Pirâmide da Dor (5:15–6:05)</strong></span>
+<span class="ln fala">Fala: "Em 2013, David Bianco propôs a Pirâmide da Dor. A ideia é simples: quanto mais alto o indicador, mais difícil para o adversário trocá-lo. Na base estão os <em>hashes</em>: os 150 do boletim mudam se o grupo recompilar o arquivo, então trocá-los é trivial. Os 300 IPs, fácil: trocar de servidor leva minutos. Domínios, simples. Depois vêm os artefatos de rede e de <em>host</em>, como uma consulta LDAP em massa saindo de uma sessão de VPN: trocá-los já incomoda. Ferramentas, desafiador. E no topo, as TTPs, o comportamento em si: conta válida na VPN, descoberta no AD, RDP e cópia para a nuvem. Mudar isso obriga o grupo a mudar o jeito de trabalhar."</span></p>
+<p><span class="ln"><strong>Slide 8 — Visualização 3D: o que vale emular (6:05–7:05)</strong></span>
+<span class="ln rotulo">Objetivo: decidir que parte do boletim entra no plano de emulação.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Arrastar a cena para girar a pirâmide uma vez.</li><li>Clicar nos botões dos seis níveis, de "Hashes" até "TTPs", parando dois ou três segundos em cada um.</li></ol>
+<p><span class="ln fala">Fala: "Cada camada é um nível, do verde, barato para o adversário, ao vermelho, caro. Quando clico em <em>Hashes</em>, a camada sobe e a legenda mostra o exemplo do Cobalto Austral e o uso no plano: vai para o bloqueio, não para o plano. Endereços IP, a mesma coisa. Nos domínios, servem de pista, mas o exercício usa um domínio próprio. Em artefatos, a legenda diz: bom alvo de teste, porque mostra se a regra R13 funcionaria. Nas ferramentas, o plano usa um equivalente seguro, com arquivos fictícios. E no topo, as TTPs: é o que o plano de emulação reproduz."</span>
+<span class="ln rotulo">Atenção: se a cena 3D não carregar, aparece um texto alternativo com os seis níveis; a fala continua a mesma.</span>
+<span class="ln rotulo">Conclusão: "Repetir IPs e <em>hashes</em> não testa nada. O plano emula o topo da pirâmide."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 8]</span></p>
+<p><span class="ln"><strong>Slide 9 — Modelo Diamante, STIX, TAXII, MISP e TLP (7:05–8:00)</strong></span>
+<span class="ln fala">Fala: "Para analisar e compartilhar inteligência, quatro siglas e um modelo aparecem sempre. O Modelo Diamante, de Caltagirone, Pendergast e Betz, descreve cada evento de intrusão por quatro vértices: adversário, capacidade, infraestrutura e vítima. Conhecendo um vértice, o analista 'pivota' para os outros. O STIX descreve objetos como atores, campanhas, padrões de ataque e relatórios. O TAXII define como trocar esses objetos entre organizações. O MISP é uma plataforma aberta que guarda e distribui eventos de inteligência. E o TLP 2.0, o <em>Traffic Light Protocol</em> mantido pelo FIRST, diz com que liberdade cada informação pode circular: CLEAR, GREEN, AMBER, AMBER+STRICT e RED."</span></p>
+<p><span class="ln"><strong>Slide 10 — Laboratório: o boletim na plataforma de CTI (8:00–9:45)</strong></span>
+<span class="ln rotulo">Objetivo: separar, no boletim, o que serve ao bloqueio e o que serve ao plano.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Mostrar o cabeçalho do evento 1187 e as etiquetas, com destaque para "tlp:amber".</li><li>Na aba "Atributos", ler a frase dos 450 atributos e as primeiras linhas.</li><li>Clicar na aba "ATT&amp;CK".</li><li>Clicar na aba "Diamante" e depois na caixa vermelha "Infraestrutura".</li><li>Clicar na aba "Níveis" e em cada botão "Revelar".</li></ol>
+<p><span class="ln fala">Fala: "Este é o evento 1187 no MISP da rede setorial. A etiqueta amarela, TLP:AMBER, diz que podemos usar a informação dentro da Rede Tatame, sem publicá-la. Na aba Atributos, 450 linhas: 300 IPs e 150 <em>hashes</em>. Agora a aba ATT&amp;CK: oito técnicas, do acesso pela VPN à criptografia dos servidores. Oito linhas contra 450. Na aba Diamante, clico na infraestrutura para pivotar: o IP 198.51.100.12 aparece em <em>logins</em> na VPN de outras duas redes de academias, mas no SIEM da Rede Tatame não há nenhum <em>login</em> dele nos últimos 90 dias. Ou o grupo ainda não esteve aqui, ou já trocou de endereço. Por isso o plano emula o comportamento, e o IP vai só para o bloqueio. Por fim, a aba Níveis. 'O grupo ataca empresas que guardam dados de crianças': estratégica. 'Campanha ativa contra redes de academias desde outubro': operacional. 'Credencial válida na VPN, consulta ao AD, RDP, cópia para a nuvem': tática, e alimenta o plano. '300 IPs e 150 <em>hashes</em>': também tática, ou técnica, mas vai para o bloqueio."</span>
+<span class="ln rotulo">Atenção: os endereços 198.51.100.x e 192.0.2.x pertencem a faixas reservadas para documentação; os <em>hashes</em> aparecem abreviados de propósito.</span>
+<span class="ln rotulo">Conclusão: "As técnicas viram o plano; os indicadores vão para o bloqueio."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 10]</span></p>
+<p><span class="ln"><strong>Slide 11 — Perfil do Grupo Cobalto Austral (9:45–10:35)</strong></span>
+<span class="ln fala">Fala: "Juntando as fontes, este é o perfil do adversário. Motivação: extorsão com <em>ransomware</em> e ameaça de publicar dados de alunos. Vítimas: redes de academias com VPN e dados pessoais. No acesso inicial, <em>phishing</em> ou credencial vazada em VPN sem MFA, que são T1566, T1078 e T1133. Na descoberta, consulta em massa ao Active Directory, T1087.002. Na movimentação lateral, RDP até os servidores da sede, T1021.001. Depois, leitura de credenciais da memória, T1003, cópia de dados para a nuvem, T1567.002, e, no impacto, exclusão das cópias de sombra e criptografia dos servidores, T1490 e T1486. Falta uma pergunta: esse perfil encaixa na Rede Tatame?"</span></p>
+<p><span class="ln"><strong>Slide 12 — Laboratório: a Rede Tatame vista pelo adversário (10:35–12:15)</strong></span>
+<span class="ln rotulo">Objetivo: conferir, só com fontes abertas, quais técnicas do perfil teriam chance contra a Rede Tatame.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Clicar em "▶ Próximo comando" cinco vezes, lendo a nota de cada passo antes da saída.</li></ol>
+<p><span class="ln fala">Fala (comando 1): "Estou no notebook do Red Team, o NB-RED-002. O primeiro comando consulta o registro público do domínio, no registro .br. O contato técnico é Caio Mendes, e o <em>e-mail</em> revela o padrão nome.sobrenome@tatame.com.br. Isso serve para <em>phishing</em>, T1566."</span>
+<span class="ln fala">Fala (comando 2): "O segundo pergunta o servidor de <em>e-mail</em> a um resolvedor público. A resposta vem do provedor de DNS, não da Tatame: mx1.tatame.com.br."</span>
+<span class="ln fala">Fala (comando 3): "O terceiro consulta os logs públicos de transparência de certificados: todo certificado emitido para o domínio fica registrado. Aparecem a VPN, com nome público, que é um serviço remoto externo, T1133, e o hml-gestao, que tem certificado mas não está no inventário da TI."</span>
+<span class="ln fala">Fala (comando 4): "O quarto abre anotações feitas a partir de vagas e perfis profissionais públicos: uma vaga de infraestrutura cita VPN NetGuard, Active Directory e RDP. Atenção: isso é dado pessoal. Fica no cofre do exercício e é descartado ao final, como manda a LGPD."</span>
+<span class="ln fala">Fala (comando 5): "E a conclusão: a VPN exposta é a entrada provável, o padrão de <em>e-mail</em> é a alternativa, e o RDP citado na vaga confirma a movimentação lateral. O hml-gestao fica registrado, e o White Team decide se ele entra no escopo. Repare na última linha: nenhum serviço da Rede Tatame foi contatado nesta etapa."</span>
+<span class="ln rotulo">Atenção: todas as consultas são passivas e públicas; nenhuma varredura ou conexão ativa é feita contra a empresa. A varredura autorizada fica para a Unidade 2.</span>
+<span class="ln rotulo">Conclusão: "O perfil do grupo encaixa na superfície da Rede Tatame: T1133, T1078 e T1566 entram no plano."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 12]</span></p>
+<p><span class="ln"><strong>Slide 13 — Exemplo numérico: relevância × lacuna (12:15–13:15)</strong></span>
+<span class="ln fala">Fala: "Agora a conta que organiza a decisão. Relevância vai de 1 a 3: a técnica aparece em 1, 2 ou 3 ou mais relatórios confiáveis. Lacuna também vai de 1 a 3: 1 quando há regra ativa, 2 quando só há telemetria e 3 quando não há telemetria nenhuma. A prioridade é o produto. A exfiltração para a nuvem, T1567.002, aparece nos três relatórios e não tem telemetria, porque a fonte de saída de rede está desligada: 3 vezes 3, prioridade 9. O RDP e a consulta a contas de domínio também aparecem nos três relatórios, mas têm telemetria sem regra: 3 vezes 2, prioridade 6 cada. As contas válidas, T1078, também são muito citadas, mas a regra R11 já está ligada: 3 vezes 1, prioridade 3. Com 4 vagas na primeira rodada, o plano começa por T1567.002, T1021.001 e T1087.002. A quarta vaga vai para a próxima da lista, e T1078 fica como teste de confirmação da regra R11 na rodada seguinte."</span></p>
+<p><span class="ln"><strong>Slide 14 — Antes do código: onde achar e como instalar (13:15–13:55)</strong></span>
+<span class="ln fala">Fala: "Antes de abrir o editor, vamos ver o que o laboratório usa. O Visual Studio Code vem de code.visualstudio.com. O Python 3.12, de python.org. A extensão Python da Microsoft se instala pela aba Extensões. E os módulos json, csv e collections fazem parte da biblioteca padrão: já vêm com o Python, nada a instalar. No quadro azul, um cuidado de segurança: confira na documentação oficial se o módulo já vem com o Python. Instalar 'por garantia' um pacote de nome parecido é um jeito conhecido de trazer código malicioso para a máquina; o nome do golpe é <em>typosquatting</em>."</span></p>
+<p><span class="ln"><strong>Slide 15 — Laboratório: do boletim STIX às prioridades do plano (13:55–15:40)</strong></span>
+<span class="ln rotulo">Objetivo: calcular, a partir do boletim e da cobertura atual, as técnicas da primeira rodada.</span>
+<span class="ln">Tela cheia: o VS Code ocupa o slide inteiro, sem cabeçalho nem painel lateral. O roteiro do laboratório (Objetivo, Faça, Observe e Conclusão) abre e fecha com a tecla G ou com o botão "☰ Roteiro", na barra de status do VS Code. Deixe-o fechado durante a gravação.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Clicar em "⬇ Preparar o ambiente" e esperar "✓ Ambiente pronto".</li><li>Abrir boletim_BI-2026-041.json no explorador de arquivos.</li><li>Abrir cobertura_tatame.csv.</li><li>Voltar a priorizar.py e mostrar as linhas destacadas (21 a 23).</li><li>Clicar em "Executar priorizar.py".</li></ol>
+<p><span class="ln fala">Fala (preparação): "O terminal confere a versão do Python, cria o ambiente virtual, ativa e testa os três módulos. O pip list mostra só o próprio pip: este laboratório usa apenas a biblioteca padrão."</span>
+<span class="ln fala">Fala (arquivos): "O boletim está em STIX: um conjunto de objetos com o grupo, nove padrões de ataque e três relatórios. Cada relatório lista as técnicas que cita. A planilha de cobertura traz, para cada técnica, a regra, a fonte e a lacuna, de 1 a 3."</span>
+<span class="ln fala">Fala (código): "O código lê os dois arquivos e conta em quantos relatórios cada técnica aparece. Nas linhas destacadas está o coração da conta: relevância limitada a 3, vezes a lacuna, e a ordenação da maior prioridade para a menor. No fim, o código soma os indicadores que ficam fora do plano e imprime a tabela."</span>
+<span class="ln fala">Fala (execução): "Resultado: 3 relatórios, 9 técnicas e 450 indicadores fora do plano. No topo, T1567.002 com 9. Depois T1021.001 e T1087.002 com 6. A quarta vaga vai para T1486, a criptografia, com 4: aparece em dois relatórios e não tem regra. T1078 fica com 3, fora da primeira rodada."</span>
+<span class="ln rotulo">Atenção: a preparação do ambiente é simulada e leva cerca de 10 segundos; os outros botões ficam travados até aparecer "Ambiente pronto". Se quiser mostrar o código sendo escrito, use "⌨ Digitar ao vivo".</span>
+<span class="ln rotulo">Conclusão: "A prioridade sai de uma conta que o White Team pode conferir."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 15]</span></p>
+<p><span class="ln"><strong>Slide 16 — Laboratório: o perfil do adversário contra a plataforma (15:40–16:50)</strong></span>
+<span class="ln rotulo">Objetivo: confirmar na plataforma a exposição e as lacunas que o plano vai testar.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>A plataforma abre na aba "8 Superfície". Marcar "ordenar por risco", se não estiver marcado.</li><li>Apontar as linhas de vpn.tatame.com.br e de hml-gestao.tatame.com.br.</li><li>Clicar na aba "9 Cobertura ATT&amp;CK" e localizar T1078, T1087.002, T1021.001, T1567.002 e T1486.</li></ol>
+<p><span class="ln fala">Fala (superfície): "Esta é a plataforma da disciplina, com a Rede Tatame inteira. Na aba Superfície, ordenada por risco, a VPN NetGuard está no topo: falha crítica, presente no catálogo KEV de vulnerabilidades exploradas, risco 43,8. Logo abaixo, o hml-gestao, que não está no inventário e não passa pelo WAF. É exatamente a borda que o Cobalto Austral procura."</span>
+<span class="ln fala">Fala (cobertura): "Na aba Cobertura, cada técnica tem um estado. T1567.002 está cega: a fonte de saída de rede está desligada. T1087.002 e T1021.001 estão parciais: há logs do AD, mas as regras R13 e R5 estão desligadas. T1486 também é parcial: o EDR vê, mas não há regra. E T1078 aparece como detectável, porque a R11 está ligada. É o mesmo retrato da planilha que o script usou."</span>
+<span class="ln rotulo">Atenção: a plataforma é reiniciada ao abrir o slide; não é preciso clicar em "Iniciar" para ler as abas Superfície e Cobertura.</span>
+<span class="ln rotulo">Conclusão: "A plataforma confirma a lacuna que a conta apontou."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 16]</span></p>
+<p><span class="ln"><strong>Slide 17 — De volta ao problema (16:50–17:35)</strong></span>
+<span class="ln fala">Fala: "Voltemos a Bruno e ao boletim de 450 indicadores. O ciclo de inteligência, guiado pelos requisitos de Marina e Bruno, organizou a coleta, a análise e a entrega. A Pirâmide da Dor separou o que vai para o bloqueio, os indicadores, do que vai para o plano, as oito técnicas. O olhar do adversário, só com fontes abertas, mostrou a VPN exposta, o padrão de <em>e-mail</em> e um subdomínio fora do inventário. E a conta de relevância vezes lacuna pôs T1567.002, T1021.001, T1087.002 e T1486 na primeira rodada. A resposta à pergunta da aula está em amarelo: a Rede Tatame transforma o relatório em prioridades analisando o comportamento do adversário, conferindo a própria exposição com fontes abertas e cruzando a relevância de cada técnica com a lacuna da defesa."</span></p>
+<p><span class="ln"><strong>Slide 18 — O que você verá na próxima unidade (17:35–18:10)</strong></span>
+<span class="ln fala">Fala: "Na Unidade 2, Técnicas Ofensivas em Ambiente Controlado, o plano sai do papel, sempre em laboratório e dentro da carta de autorização. Na Aula 5, reconhecimento e enumeração de serviços e usuários, com Kali Linux e Wireshark. Na Aula 6, exploração de vulnerabilidades e acesso inicial, com os módulos de verificação do Metasploit. Na Aula 7, escalada de privilégios, movimentação lateral e persistência. E na Aula 8, evasão básica de defesas e limpeza de rastros, vistas pelo rastro que deixam na telemetria do defensor. Em todas, a mesma pergunta: que rastro a técnica deixa para o Blue Team?"</span></p>
+<p><span class="ln"><strong>Slides 19 e 20 — Pontos-chave e referências (18:10–18:40)</strong></span>
+<span class="ln fala">Fala: "Para levar desta aula: CTI é informação contextualizada para decisão, guiada por requisitos e produzida em ciclo. O nível estratégico justifica o exercício, o operacional escolhe o adversário e o tático alimenta o plano. Pela Pirâmide da Dor, emular TTPs testa a defesa; repetir IPs e <em>hashes</em>, não. E relevância vezes lacuna transforma um relatório de ameaça em prioridades. As referências estão no slide e no texto da aula."</span>
+<span class="ln cena">[Tela: avançar do slide 19 para o 20 e manter 3 segundos]</span></p>
+<p><span class="ln"><strong>Slide 21 — Encerramento (18:40–19:00)</strong></span>
+<span class="ln fala">Fala: "Você fechou a Unidade 1: já sabe montar uma operação com papéis, regras e autorização, descrever o adversário no ATT&amp;CK e usar a inteligência de ameaças para decidir por onde começar. Na próxima aula, a Aula 5, começamos o reconhecimento e a enumeração de serviços e usuários. Até lá!"</span>
+<span class="ln cena">[Tela: slide de encerramento por 3 segundos]</span></p>
+  <div class="rodape"><a href="../../unidade_1/roteiros/aula3.html">← Aula 3</a><a href="../../unidade_2/roteiros/aula5.html">Aula 5 →</a></div>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, chave = 'roteiro-fs';
+  var fs = parseFloat(localStorage.getItem(chave)) || 1.12;
+  function aplica() { raiz.style.setProperty('--fs', fs + 'rem'); localStorage.setItem(chave, fs); }
+  aplica();
+  document.getElementById('menor').onclick = function () { fs = Math.max(0.8, fs - 0.1); aplica(); };
+  document.getElementById('maior').onclick = function () { fs = Math.min(2.6, fs + 0.1); aplica(); };
+  document.addEventListener('keydown', function (e) {
+    var alvo = e.key === 'ArrowLeft' ? 'ant' : e.key === 'ArrowRight' ? 'prox' : null;
+    var a = alvo && document.getElementById(alvo);
+    if (a && a.getAttribute('href')) location.href = a.href;
+  });
+})();
+</script>
+</body>
+</html>

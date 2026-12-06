@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Vídeo introdutório · Drones e Sensores IoT no Monitoramento de Obras</title>
+<style>
+:root { --azul:#002057; --azul-medio:#1F44A8; --amarelo:#F0CE29; --texto:#1A1A1A; --mute:#5A6175; --fundo:#F2F4F8; --fs:1.12rem; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.65; }
+.barra { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.6rem max(4vw,1rem); background:var(--azul); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.barra .onde { margin-right:auto; font-weight:700; font-size:.95rem; }
+.barra a, .barra button { font:inherit; font-size:.85rem; font-weight:700; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:.4rem .75rem; text-decoration:none; cursor:pointer; }
+.barra a:hover, .barra button:hover, .barra a:focus-visible, .barra button:focus-visible { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); outline:none; }
+.barra a.slides { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); }
+.barra .off { opacity:.35; pointer-events:none; }
+main { max-width:920px; margin:0 auto; padding:2rem max(4vw,1rem) 4rem; font-size:var(--fs); }
+.sobre { color:var(--mute); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+h1 { color:var(--azul); font-size:1.9em; line-height:1.2; margin:.3rem 0 .4rem; }
+.unid { color:var(--mute); margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:3px solid var(--amarelo); font-size:.95em; }
+h3 { color:var(--azul); font-size:1.2em; margin:2.2rem 0 .8rem; padding-top:1rem; border-top:1px solid #D5DAE6; }
+h4 { color:var(--azul-medio); margin:1.4rem 0 .5rem; }
+p { margin:.9rem 0; }
+.ln { display:block; margin:.35rem 0; }
+p > .ln:first-child > strong:first-child { color:var(--azul); }
+.cena { color:var(--mute); font-size:.92em; }
+.rotulo { color:#3A4256; }
+.fala, blockquote { background:#fff; border-left:5px solid var(--amarelo); border-radius:0 10px 10px 0; padding:.8rem 1.1rem; box-shadow:0 1px 3px rgba(0,32,87,.08); }
+.fala { margin:.6rem 0; }
+blockquote { margin:1rem 0; }
+blockquote p { margin:.2rem 0; }
+blockquote .ln { margin:0; }
+ol { margin:.4rem 0 .8rem; padding-left:1.6rem; color:#3A4256; font-size:.95em; }
+li { margin:.25rem 0; }
+code { font-family:Consolas,'Cascadia Mono',monospace; font-size:.92em; background:#E6EAF3; padding:.08em .35em; border-radius:4px; }
+hr { border:0; border-top:1px solid #D5DAE6; margin:2rem 0; }
+.rodape { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:3px solid var(--amarelo); }
+.rodape a { color:var(--azul-medio); font-weight:700; text-decoration:none; }
+.rodape a:hover { text-decoration:underline; }
+@media print { .barra, .rodape { display:none; } body { background:#fff; } main { max-width:none; padding:0; font-size:11pt; } .fala, blockquote { box-shadow:none; border:1px solid #ccc; border-left:4px solid #999; } }
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Navegação do roteiro">
+  <span class="onde">Roteiro · Vídeo introdutório</span>
+  <a href="../../index.html">☰ Aulas</a>
+  <a class="slides" href="../slides/aula0.html">Slides</a>
+  <a id="ant" class="off" aria-disabled="true">← Anterior</a>
+  <a id="prox" href="../../unidade_1/roteiros/aula1.html">Próximo →</a>
+  <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+  <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+</nav>
+<main>
+  <p class="sobre">Drones e Sensores IoT no Monitoramento de Obras · Roteiro</p>
+  <h1>Vídeo introdutório da disciplina</h1>
+  <p class="unid">Unidade 1 — Fundamentos, Regulamentação e Planejamento de Voo</p>
+<p><span class="ln"><em>As marcações [TELA] indicam os slides da apresentação do vídeo introdutório.</em></span></p>
+<p><span class="ln"><strong>Abertura (0:00 – 0:20):</strong> [TELA: Slide 1 — capa; Slide 2 — audiodescrição; Slide 3 — Sobre o professor]</span></p>
+<blockquote><p><span class="ln">"Olá! Eu sou o professor Afonso Brandão. Para quem usa audiodescrição: sou um homem de pele clara, com cabelos castanho-escuros curtos e barba cheia, também escura e bem aparada; tenho olhos castanhos e sobrancelhas grossas, e apareço em plano médio, de frente para a câmera. Seja muito bem-vindo(a) a Drones e Sensores IoT no Monitoramento de Obras."</span></p></blockquote>
+<p><span class="ln"><strong>Conexão com o mercado (0:20 – 0:50):</strong> [TELA: Slide 4 — sumário; Slide 5 — foto aérea do canteiro; Slide 6 — canteiro conectado em 3D]</span></p>
+<blockquote><p><span class="ln">"Toda obra tem a mesma pergunta diária: está tudo sob controle? O cronograma está em dia? O talude está se movendo? Quanto de terra já movimentamos? Hoje, um drone registra o canteiro inteiro em um voo, e sensores conversam com a nuvem dia e noite. Construtoras, concessionárias e empresas de instrumentação precisam de engenheiros que saibam usar esses dados para decidir."</span></p></blockquote>
+<p><span class="ln"><strong>Conteúdo e diferencial (0:50 – 1:25):</strong> [TELA: Slide 7 — o que vamos monitorar; Slide 8 — do diário de obra ao canteiro conectado; Slide 9 — gêmeo digital em 3D; Slide 10 — 16 videoaulas em 4 unidades]</span></p>
+<blockquote><p><span class="ln">"São quatro unidades. Primeiro, os fundamentos: indicadores de avanço da obra, tipos de drone e sensores, as regras de ANAC, DECEA e Anatel e o planejamento de um voo seguro. Depois, as imagens: fotogrametria, GNSS, ortomosaicos, nuvens de pontos e volumes. Em seguida, os sensores IoT e as redes que levam o dado do canteiro à nuvem. E, para fechar, painéis de alerta, integração com BIM, segurança do trabalho e proteção de dados."</span></p></blockquote>
+<p><span class="ln"><strong>Benefício para o aluno (1:25 – 1:45):</strong> [TELA: Slide 11 — onde isso aparece na sua carreira; Slide 12 — como você será avaliado]</span></p>
+<blockquote><p><span class="ln">"Ao final, você consegue <strong>planejar</strong> o monitoramento, <strong>interpretar</strong> os dados com senso crítico e <strong>decidir</strong> com base neles. Nas avaliações, a pergunta será sempre a mesma: o que o engenheiro deve fazer com esse dado?"</span></p></blockquote>
+<p><span class="ln"><strong>Encerramento (1:45 – 2:00):</strong> [TELA: Slide 13 — encerramento]</span></p>
+<blockquote><p><span class="ln">"Bora começar? A obra do futuro já está conectada e precisa de engenheiros que saibam ler o que ela está dizendo. Te espero na Aula 1!"</span></p></blockquote>
+  <div class="rodape"><span></span><a href="../../unidade_1/roteiros/aula1.html">Aula 1 →</a></div>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, chave = 'roteiro-fs';
+  var fs = parseFloat(localStorage.getItem(chave)) || 1.12;
+  function aplica() { raiz.style.setProperty('--fs', fs + 'rem'); localStorage.setItem(chave, fs); }
+  aplica();
+  document.getElementById('menor').onclick = function () { fs = Math.max(0.8, fs - 0.1); aplica(); };
+  document.getElementById('maior').onclick = function () { fs = Math.min(2.6, fs + 0.1); aplica(); };
+  document.addEventListener('keydown', function (e) {
+    var alvo = e.key === 'ArrowLeft' ? 'ant' : e.key === 'ArrowRight' ? 'prox' : null;
+    var a = alvo && document.getElementById(alvo);
+    if (a && a.getAttribute('href')) location.href = a.href;
+  });
+})();
+</script>
+</body>
+</html>

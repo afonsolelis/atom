@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Aula 6 · Drones e Sensores IoT no Monitoramento de Obras</title>
+<style>
+:root { --azul:#002057; --azul-medio:#1F44A8; --amarelo:#F0CE29; --texto:#1A1A1A; --mute:#5A6175; --fundo:#F2F4F8; --fs:1.12rem; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.65; }
+.barra { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.6rem max(4vw,1rem); background:var(--azul); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.barra .onde { margin-right:auto; font-weight:700; font-size:.95rem; }
+.barra a, .barra button { font:inherit; font-size:.85rem; font-weight:700; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:.4rem .75rem; text-decoration:none; cursor:pointer; }
+.barra a:hover, .barra button:hover, .barra a:focus-visible, .barra button:focus-visible { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); outline:none; }
+.barra a.slides { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); }
+.barra .off { opacity:.35; pointer-events:none; }
+main { max-width:920px; margin:0 auto; padding:2rem max(4vw,1rem) 4rem; font-size:var(--fs); }
+.sobre { color:var(--mute); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+h1 { color:var(--azul); font-size:1.9em; line-height:1.2; margin:.3rem 0 .4rem; }
+.unid { color:var(--mute); margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:3px solid var(--amarelo); font-size:.95em; }
+h3 { color:var(--azul); font-size:1.2em; margin:2.2rem 0 .8rem; padding-top:1rem; border-top:1px solid #D5DAE6; }
+h4 { color:var(--azul-medio); margin:1.4rem 0 .5rem; }
+p { margin:.9rem 0; }
+.ln { display:block; margin:.35rem 0; }
+p > .ln:first-child > strong:first-child { color:var(--azul); }
+.cena { color:var(--mute); font-size:.92em; }
+.rotulo { color:#3A4256; }
+.fala, blockquote { background:#fff; border-left:5px solid var(--amarelo); border-radius:0 10px 10px 0; padding:.8rem 1.1rem; box-shadow:0 1px 3px rgba(0,32,87,.08); }
+.fala { margin:.6rem 0; }
+blockquote { margin:1rem 0; }
+blockquote p { margin:.2rem 0; }
+blockquote .ln { margin:0; }
+ol { margin:.4rem 0 .8rem; padding-left:1.6rem; color:#3A4256; font-size:.95em; }
+li { margin:.25rem 0; }
+code { font-family:Consolas,'Cascadia Mono',monospace; font-size:.92em; background:#E6EAF3; padding:.08em .35em; border-radius:4px; }
+hr { border:0; border-top:1px solid #D5DAE6; margin:2rem 0; }
+.rodape { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:3px solid var(--amarelo); }
+.rodape a { color:var(--azul-medio); font-weight:700; text-decoration:none; }
+.rodape a:hover { text-decoration:underline; }
+@media print { .barra, .rodape { display:none; } body { background:#fff; } main { max-width:none; padding:0; font-size:11pt; } .fala, blockquote { box-shadow:none; border:1px solid #ccc; border-left:4px solid #999; } }
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Navegação do roteiro">
+  <span class="onde">Roteiro · Aula 6</span>
+  <a href="../../index.html">☰ Aulas</a>
+  <a class="slides" href="../slides/aula6.html">Slides</a>
+  <a id="ant" href="../../unidade_2/roteiros/aula5.html">← Anterior</a>
+  <a id="prox" href="../../unidade_2/roteiros/aula7.html">Próximo →</a>
+  <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+  <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+</nav>
+<main>
+  <p class="sobre">Drones e Sensores IoT no Monitoramento de Obras · Roteiro da Videoaula 6</p>
+  <h1>O drone dizia 'FIX', mas a obra inteira estava 1,5 metro ao lado: o que o GNSS não te conta</h1>
+  <p class="unid">Unidade 2 — Aquisição e Processamento de Imagens</p>
+<p><span class="ln"><strong>Aula 6 — Posicionamento por GNSS e precisão dos produtos cartográficos</strong></span></p>
+<p><span class="ln"><strong>Duração-alvo:</strong> cerca de 18:30 (17 a 20 minutos).</span></p>
+<h3>1. Abertura (0:00 – 1:50)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 1 — capa; Slide 2 — sumário.</span></p>
+<blockquote><p><span class="ln">"Bem-vinda e bem-vindo! Vamos continuar a nossa unidade, agora com a aula de posicionamento por GNSS e precisão dos produtos cartográficos. Na aula passada, a gente viu que o modelo fotogramétrico precisa ser amarrado ao terreno, por pontos de controle ou pela posição exata de cada foto. Em todos os casos, quem mede essas posições é o GNSS: no bastão do topógrafo, na base do canteiro, no próprio drone. Olhando o sumário: a gente sai de um problema, entende como o GNSS mede, de onde vêm os erros e como o RTK e o PPK chegam ao centímetro, passa pelos referenciais e pelas altitudes e fecha provando a exatidão com números. A referência da aula é o livro do professor João Galera Monico, Posicionamento pelo GNSS, da bibliografia da disciplina."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 3 — ortomosaico perfeito sobre o projeto, deslocado: "FIX o voo inteiro".</span></p>
+<blockquote><p><span class="ln">"E o problema de hoje é uma história. O drone com RTK mostrou FIX o voo inteiro. FIX é o aviso de que a solução está no centímetro; daqui a pouco a gente vê de onde ele vem. O ortomosaico, aquela imagem única montada com as fotos do voo, ficou impecável; as distâncias medidas nele batiam com a trena. Mas, quando a equipe sobrepôs o projeto, a obra inteira estava um metro e meio ao lado e quase três metros acima do lugar. O que aconteceu? A base GNSS tinha sido instalada num ponto cujas coordenadas vieram do próprio receptor, em modo autônomo. O levantamento era preciso — e inexato. Parece contradição, né? No fim da aula, você vai saber explicar isso e, mais importante, evitar."</span></p></blockquote>
+<h3>2. Como o GNSS mede posição (1:50 – 4:00)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 4 — as constelações: GPS, GLONASS, Galileo e BeiDou; foto da constelação GPS.</span></p>
+<blockquote><p><span class="ln">"Primeiro, o nome. GNSS é o nome genérico dos sistemas de navegação por satélite. O GPS, americano, é o mais conhecido, mas hoje um receptor de obra usa também o GLONASS, russo, o Galileo, europeu, e o BeiDou, chinês. E por que usar todos? Porque mais satélites no céu significam mais chance de boa geometria, o que faz muita diferença num canteiro cheio de obstruções."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 5 — pseudodistância: ρ = c · Δt e os 4 satélites.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>A calculadora abre com "Erro do relógio do receptor δt" em 1,00 µs. Na fala "um erro de um microssegundo", apontar "Erro na distância c · δt: 300 m" e "Em quilômetros: 0,30 km" (a barra "c · δt" mostra 300 m). Não é preciso mexer no controle: o valor inicial já é o da fala.</li><li>Na fala "pelo menos quatro satélites", apontar a linha "Incógnitas: X, Y, Z e o relógio: 4 satélites, no mínimo".</li></ol>
+<blockquote><p><span class="ln">"E como o receptor mede posição? Cada satélite transmite a hora de um relógio atômico e a sua órbita. O receptor mede quanto tempo o sinal levou para chegar e multiplica pela velocidade da luz. É a mesma ideia de estimar a distância de uma tempestade pelo tempo que o trovão demora. O resultado se chama pseudodistância. Pseudo, por quê? Porque o relógio do receptor é barato e não está sincronizado com o dos satélites. E olha o tamanho do problema: um erro de um microssegundo, um milionésimo de segundo, vezes 300 mil quilômetros por segundo, dá 300 metros. Por isso a gente precisa de pelo menos quatro satélites: três incógnitas de posição, X, Y e Z, e uma quarta, o erro do relógio do receptor."</span></p></blockquote>
+<blockquote><p><span class="ln">"E existe uma segunda medida, que é a que leva ao centímetro: a fase da onda portadora. A portadora é a onda de rádio que carrega o sinal do satélite. O comprimento de onda dela é de uns 19 centímetros, e o receptor geodésico mede a fração de ciclo com resolução de milímetros. É como ter uma régua finíssima, mas sem os números marcados. O problema é que o receptor não sabe quantos ciclos inteiros cabem entre o satélite e a antena. Esse número inteiro desconhecido é a ambiguidade. Guarde essa palavra, porque ela volta daqui a pouco. Mas antes: de onde vêm os erros?"</span></p></blockquote>
+<h3>3. Fontes de erro e geometria (4:00 – 6:30)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 6 — as fontes de erro: órbita e relógio, ionosfera, troposfera, multicaminho, receptor e antena.</span></p>
+<blockquote><p><span class="ln">"No posicionamento autônomo — um receptor sozinho, como o do celular e o de navegação do drone —, vários erros se somam. Erros de órbita e de relógio dos satélites. O atraso na ionosfera, a camada ionizada da atmosfera, que em geral é o maior de todos. O atraso na troposfera, por causa da umidade e da pressão. O multicaminho, que é o sinal chegando refletido numa parede, numa estrutura metálica, numa máquina ou na água, depois de percorrer um caminho maior; funciona como um eco. E, por fim, o ruído e o centro de fase da antena do receptor."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 7 — interativo: o céu simulado com satélites e o PDOP; agrupe os satélites quando a fala pedir.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>O slide abre com o botão "Bem espalhados" aceso e "Erro de cada pseudodistância" em 2,0 m. Na fala "o PDOP fica perto de 2", apontar "PDOP = 2,0".</li><li>Na fala "Agora eu agrupo os satélites num canto", clicar em "Agrupados (ao lado de um prédio)": os satélites migram para um lado, metade do céu fica cinza ("céu bloqueado pelo prédio") e o resultado passa a "PDOP = 7,8" (σ ≈ 15,6 m).</li><li>Na fala "Com PDOP 2 e erro de 2 metros", clicar de volta em "Bem espalhados" e apontar "σposição ≈ 2,0 × 2,0 m = 4,0 m". O controle de erro fica em 2,0 m.</li></ol>
+<blockquote><p><span class="ln">"E a geometria dos satélites multiplica tudo isso. O desvio da posição é, aproximadamente, o PDOP vezes o erro de cada pseudodistância. PDOP é a diluição da precisão: um número que diz se os satélites estão bem ou mal distribuídos no céu. Olha o céu simulado: com os satélites bem espalhados, o PDOP fica perto de 2. Agora eu agrupo os satélites num canto, como acontece ao lado de um prédio alto: o PDOP vai a quase 8. É a mesma lógica dos raios da aula passada: referências todas do mesmo lado se cruzam mal. Com PDOP 2 e erro de 2 metros por pseudodistância, a posição autônoma erra uns 4 metros. Por isso o GNSS de navegação do drone serve para voar, mas não para medir."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 8 — dois cuidados brasileiros: a anomalia equatorial e o canteiro como ambiente de multicaminho.</span></p>
+<blockquote><p><span class="ln">"E aqui vão dois cuidados bem brasileiros e bem de canteiro. O primeiro: o Brasil fica sob a chamada anomalia equatorial de ionização. Em períodos de alta atividade solar, a cintilação ionosférica, principalmente entre o pôr do sol e a madrugada, faz o receptor perder satélites e perder a solução RTK. Quem já tentou levantar à noite no Nordeste ou no Centro-Oeste conhece. O segundo cuidado: o canteiro é um ambiente de multicaminho e de obstrução — grua, fachada, fôrma metálica, contêiner. O que fazer? Use máscara de elevação, de 10 a 15 graus, para descartar satélites muito baixos, e instale a base longe de superfícies refletoras, com céu aberto. Tudo bem, mas, com tanto erro, como alguém chega ao centímetro?"</span></p></blockquote>
+<h3>4. Posicionamento relativo: RTK e PPK (6:30 – 11:00)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 9 — FIX × FLOAT e a calculadora 8 mm + 1 ppm (precisão do RTK × distância à base).</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>A calculadora abre com "Distância do rover à base" em 12 km. O primeiro parágrafo é dito sem mexer no controle.</li><li>Na fala "8 milímetros mais 1 ppm na horizontal e 15 milímetros mais 1 ppm na vertical", arrastar "Distância do rover à base" até 0 km: "Horizontal: 8 mm + 1 ppm: 8 mm" e "Vertical: 15 mm + 1 ppm: 15 mm".</li><li>Na fala "A 12 quilômetros da base", arrastar de volta até 12 km: 20 mm na horizontal e 27 mm na vertical, como nas barras "Horizontal" e "Vertical".</li></ol>
+<blockquote><p><span class="ln">"Agora, a grande sacada. Os erros de órbita, relógio e atmosfera são quase iguais para dois receptores próximos. Então eu coloco uma base em coordenadas conhecidas e um rover — o receptor móvel, que é o drone ou o bastão do topógrafo — observando os mesmos satélites. Fazendo as diferenças entre as observações, a maior parte dos erros se cancela. É como pesar duas coisas numa balança com o mesmo defeito: cada peso sai errado, mas a diferença entre eles sai certa. E, com os erros cancelados, o software consegue resolver aquela ambiguidade da fase. Quando resolve, a solução é fixa — o famoso FIX —, de centímetros. Quando não resolve, a solução é flutuante, FLOAT, de decímetros. Levantamento de engenharia se faz com FIX."</span></p></blockquote>
+<blockquote><p><span class="ln">"E a precisão piora com a distância à base, porque os erros vão ficando menos parecidos. As fichas técnicas expressam isso como, por exemplo, 8 milímetros mais 1 ppm na horizontal e 15 milímetros mais 1 ppm na vertical. Ppm é parte por milhão: um ppm é um milímetro por quilômetro. Vamos fazer a conta. A 12 quilômetros da base: 8 mais 12, 20 milímetros na horizontal; 15 mais 12, 27 na vertical."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 10 — RTK × PPK: rádio e NTRIP, RBMC-IP, RBMC e reprocessamento.</span></p>
+<blockquote><p><span class="ln">"Existem dois jeitos de usar isso. No RTK, sigla em inglês para cinemático em tempo real, as correções chegam durante o voo, por rádio de uma base local ou pela internet, pelo protocolo NTRIP, de uma rede de estações. O IBGE oferece a RBMC-IP, que transmite dados de estações da Rede Brasileira de Monitoramento Contínuo em tempo real. A vantagem é saber na hora se está tudo certo; a limitação é depender do enlace, a ligação de dados, funcionando o tempo todo."</span></p></blockquote>
+<blockquote><p><span class="ln">"No PPK, o cinemático pós-processado, o drone só grava os dados brutos, e a correção é calculada depois, no escritório, com os dados de uma base local ou de uma estação da RBMC. Ele não depende de enlace durante o voo e permite reprocessar se algo der errado. Um cuidado: as estações da RBMC podem estar a dezenas de quilômetros da obra, e o erro cresce com a distância; para drone, uma base no canteiro costuma ser a melhor opção. E é justamente na base que mora o problema da nossa história."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 11 — interativo: o erro da base desloca todo o levantamento; mova a base quando a fala pedir.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>O slide abre com "Erro na coordenada da base" em 0,0 m: o chip diz "Base em coordenada correta: levantamento sobre o projeto" e "Distância interna: 20,00 m (não muda)".</li><li>Na fala "Se eu desloco a coordenada da base em um metro e meio", arrastar "Erro na coordenada da base" até 1,5 m. O levantamento inteiro (em azul) sai de cima do projeto, e o chip passa a "Todos os pontos deslocados 1,5 m, na mesma direção".</li><li>Na fala "as distâncias internas continuam perfeitas", apontar o chip "Distância interna: 20,00 m (não muda)". Deixar em 1,5 m até o fim do slide.</li></ol>
+<blockquote><p><span class="ln">"Agora dá para explicar o que aconteceu naquela obra. No posicionamento relativo, o rover é calculado em relação à base. Olha na tela: a base, os pontos do levantamento e a distância entre eles. Se eu desloco a coordenada da base em um metro e meio, todos os pontos se deslocam junto, um metro e meio. A forma não muda nada, as distâncias internas continuam perfeitas. Por isso o ortomosaico batia com a trena. É como desenhar uma planta caprichada e colar no lugar errado da folha. O erro da base vira erro de todo o levantamento. Então a coordenada da base tem que vir de um vértice conhecido, de pós-processamento com a RBMC ou do IBGE-PPP, o serviço gratuito de posicionamento por ponto preciso do IBGE, que, com algumas horas de rastreio, entrega coordenadas de centímetros. Nunca do modo autônomo."</span></p></blockquote>
+<blockquote><p><span class="ln">"E, no drone, o RTK tem mais dois cuidados, que separam o georreferenciamento direto que funciona do que engana. O primeiro é o sincronismo: a posição tem que ser a do instante exato da foto. Um atraso de 20 milissegundos, a 6 metros por segundo, desloca a foto 12 centímetros — mais de seis vezes o nosso GSD. O segundo é o braço de alavanca: a antena fica em cima do drone e a câmera, embaixo, e essa distância, combinada com a inclinação do drone, precisa ser descontada. Drones de mapeamento fazem isso de fábrica; adaptações caseiras, nem sempre. E é por isso que, mesmo com RTK, os checkpoints, aqueles pontos de verificação da aula passada, continuam obrigatórios."</span></p></blockquote>
+<h3>5. Referenciais, projeção e altitudes (11:00 – 13:10)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 12 — SIRGAS2000, UTM e o fator de escala.</span></p>
+<blockquote><p><span class="ln">"Coordenada certa também precisa estar no referencial certo. O sistema geodésico oficial do Brasil é o SIRGAS2000. Para trabalhar em planta, em metros, usa-se em geral a projeção UTM, que representa a superfície curva da Terra num plano; no Sudeste, por exemplo, o fuso 23 Sul. Um detalhe que pega muito engenheiro: a UTM tem fator de escala de 0,9996 no meridiano central. Um quilômetro medido no terreno aparece como 999,6 metros na planta. Quarenta centímetros por quilômetro! Por isso, em obras extensas, como rodovias e loteamentos grandes, usa-se um sistema topográfico local, como o da norma NBR 14166."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 13 — altura elipsoidal × altitude: o elipsoide, o geoide e a ondulação N; mapa das ondulações do geoide.</span></p>
+<blockquote><p><span class="ln">"E a altitude, que é onde mora a maior confusão. O GNSS entrega a altura elipsoidal, h, medida sobre o elipsoide, uma superfície matemática lisa. O projeto usa a altitude ligada ao nível médio do mar, H. A diferença entre as duas é a ondulação geoidal, N: H é aproximadamente h menos N. No mapa, você vê que o geoide, a superfície associada ao nível médio do mar, sobe e desce dezenas de metros em relação ao elipsoide. No Brasil, a ondulação é obtida dos modelos do IBGE, como o MAPGEO2015 e o hgeoHNOR2020."</span></p></blockquote>
+<blockquote><p><span class="ln">"Um exemplo, para a conta não ficar no ar. Um checkpoint tem altura elipsoidal de 742,35 metros, e a ondulação no local é de menos 5,20 metros — valor ilustrativo. A altitude é 742,35 menos menos 5,20, e menos com menos dá mais: 747,55 metros. Se alguém comparar a altura elipsoidal com o projeto, vai achar um 'erro' de mais de 5 metros que não existe. E atenção: muitos aplicativos de drone gravam altura elipsoidal ou referida a um modelo global. Confira sempre o referencial vertical antes de comparar com o projeto. Com tudo no lugar, falta a pergunta final: como provar que o produto é bom?"</span></p></blockquote>
+<h3>6. Precisão, exatidão e RMSE (13:10 – 14:30)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 14 — precisão × exatidão; RMSE e média dos resíduos.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>O slide abre com "Viés somado a todos os pontos" em 0,0 cm: cinco barras (CP1 a CP5) dentro da faixa verde de ±5 cm, "Média dos Δz: 0,34 cm", "RMSEz: 2,56 cm" e "Especificação RMSEz ≤ 5 cm: atende". O primeiro parágrafo é dito sem mexer no controle.</li><li>Na fala "Mas não pare no RMSE: calcule também a média dos resíduos", arrastar "Viés somado a todos os pontos" até +5,0 cm. As barras sobem juntas, a linha amarela da média vai a 5,34 cm, o RMSEz a 5,91 cm e a especificação passa a "não atende".</li><li>Na fala "é a média que denuncia o viés", apontar a linha amarela "média" e mostrar que ela ficou quase do tamanho do RMSE (5,34 × 5,91 cm): é a "assinatura de erro sistemático" da fala. Deixar em +5,0 cm até o fim do slide.</li></ol>
+<blockquote><p><span class="ln">"Vamos dizer, com números, que um produto é bom. Primeiro, duas palavras que muita gente usa como sinônimos e não são. Precisão é a dispersão de medidas repetidas. Exatidão é a proximidade do valor verdadeiro. Pensa num alvo de dardos: precisão é acertar todos os dardos juntinhos; exatidão é acertar perto do centro. A obra da nossa história é o caso extremo: dispersão de centímetros, erro de metros. Dardos juntinhos, longe do centro. Para avaliar a exatidão, a gente usa pontos de verificação independentes, medidos com um método várias vezes mais exato que o produto."</span></p></blockquote>
+<blockquote><p><span class="ln">"E calcula o RMSE, a raiz do erro médio quadrático. A receita é esta: para cada ponto, modelo menos campo, elevo ao quadrado, tiro a média e a raiz. Na horizontal, combino x e y. Mas não pare no RMSE: calcule também a média dos resíduos. O RMSE soma a dispersão e o viés, que é o erro sempre para o mesmo lado; é a média que denuncia o viés. Na obra da nossa história, o RMSE seria de quase três metros, e a média, praticamente igual. Isso é assinatura de erro sistemático."</span></p></blockquote>
+<h3>7. PEC-PCD e o exemplo dos cinco checkpoints (14:30 – 17:10)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 15 — PEC-PCD: Decreto 89.817/1984, ET-CQDG, classes A a D, PEC e EP.</span></p>
+<blockquote><p><span class="ln">"No Brasil, produtos cartográficos são classificados pelo PEC-PCD, o Padrão de Exatidão Cartográfica dos Produtos Cartográficos Digitais. A base legal é o Decreto 89.817, de 1984, e a especificação técnica de controle de qualidade do Exército, a ET-CQDG. Funciona assim: para cada escala e cada classe, de A a D, há dois limites. Noventa por cento dos pontos devem ter erro até o PEC. E o erro-padrão, que é o RMSE, deve ficar até o EP. Na planimetria, a Classe A tem PEC de 0,28 milímetro e EP de 0,17 milímetro na escala da carta. Na altimetria, PEC de 0,27 e EP de um sexto da equidistância das curvas de nível, que é o desnível entre uma curva e a seguinte. Só para comparar: o padrão americano, da ASPRS, na edição de 2023, reporta pelo próprio RMSE e pede no mínimo 30 checkpoints para a avaliação completa."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 16 — tabela dos cinco checkpoints e a classificação.</span></p>
+<blockquote><p><span class="ln">"Vamos ao exemplo. O voo da Aula 4, GSD de 1,92 centímetro, com RTK e 6 GCPs, foi conferido em 5 checkpoints independentes. Fazendo as contas, o RMSE em x dá 1,25 centímetro, e em y, 1,13. Na horizontal: raiz de 1,25 ao quadrado mais 1,13 ao quadrado, 1,69 centímetro, cerca de 0,9 GSD. Menos de um pixel. Na vertical, os quadrados somam 32,65; dividido por 5 e tirada a raiz, 2,56 centímetros, cerca de 1,3 GSD. E a média dos resíduos verticais: mais 0,34 centímetro. Praticamente zero. Sem viés."</span></p></blockquote>
+<blockquote><p><span class="ln">"Agora, a classificação. Na escala 1 para 500, a Classe A planimétrica pede EP de 0,17 vezes 500, 85 milímetros, e PEC de 140. Com 1,69 centímetro, atende com folga. Na altimetria, a Classe A exige que o RMSE seja até um sexto da equidistância. Então eu faço a conta ao contrário: a equidistância tem que ser pelo menos 6 vezes 2,56, ou seja, 15,4 centímetros. Arredondando para um valor usual, curvas de nível de 20 centímetros. Com elas, o EP é 3,3 e o PEC, 5,4 centímetros, e todos os resíduos ficam abaixo. Uma ressalva honesta: cinco pontos são ilustrativos; a classificação formal segue o tamanho de amostra da especificação. E guarda esse número, 20 centímetros, porque ele volta na Aula 8, quando a gente gerar as curvas."</span></p></blockquote>
+<h3>8. Atividade, síntese e prévia da Aula 7 (17:10 – 18:30)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 17 — atividade prática e pontos-chave.</span></p>
+<blockquote><p><span class="ln">"Agora é com você. Sua missão: no portal do IBGE, baixe os dados de um dia de uma estação da RBMC próxima da sua cidade, e submeta uma hora desses dados ao IBGE-PPP. Compare a coordenada que voltar com a coordenada oficial da estação. Depois, consulte a ondulação geoidal no MAPGEO2015 para o mesmo ponto e converta a altura elipsoidal em altitude. Você vai fazer, com dado real, a mesma conta do nosso exemplo."</span></p></blockquote>
+<blockquote><p><span class="ln">"Para levar da aula: o GNSS mede pseudodistâncias e fase; os erros, multiplicados pelo PDOP, deixam o modo autônomo em metros; o posicionamento relativo, com RTK ou PPK e solução fixa, chega ao centímetro; o erro da base desloca tudo; altitude não é altura elipsoidal; e a exatidão se prova com RMSE e média nos checkpoints, classificada pelo PEC-PCD."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 18 — encerramento.</span></p>
+<blockquote><p><span class="ln">"Com o modelo no lugar certo e a exatidão provada, chegou a hora de colher os produtos. Na próxima aula: ortomosaico, MDS, MDT, nuvem de pontos e o laser que enxerga o chão debaixo da mata. Obrigado pela companhia, e te espero na Aula 7!"</span></p></blockquote>
+  <div class="rodape"><a href="../../unidade_2/roteiros/aula5.html">← Aula 5</a><a href="../../unidade_2/roteiros/aula7.html">Aula 7 →</a></div>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, chave = 'roteiro-fs';
+  var fs = parseFloat(localStorage.getItem(chave)) || 1.12;
+  function aplica() { raiz.style.setProperty('--fs', fs + 'rem'); localStorage.setItem(chave, fs); }
+  aplica();
+  document.getElementById('menor').onclick = function () { fs = Math.max(0.8, fs - 0.1); aplica(); };
+  document.getElementById('maior').onclick = function () { fs = Math.min(2.6, fs + 0.1); aplica(); };
+  document.addEventListener('keydown', function (e) {
+    var alvo = e.key === 'ArrowLeft' ? 'ant' : e.key === 'ArrowRight' ? 'prox' : null;
+    var a = alvo && document.getElementById(alvo);
+    if (a && a.getAttribute('href')) location.href = a.href;
+  });
+})();
+</script>
+</body>
+</html>

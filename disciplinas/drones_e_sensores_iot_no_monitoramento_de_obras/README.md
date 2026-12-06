@@ -30,6 +30,7 @@
 ```
 unidade_N/unidade_N.md        texto base + roteiros sintéticos + quiz + material complementar
 unidade_N/roteiros_15min.md    roteiros estendidos (fala integral, apoio à gravação)
+unidade_N/roteiros/aulaK.html   roteiro de cada videoaula em HTML (botão Roteiro do portal); gerado de unidade_N_roteiro.md por `python assets/gerar_roteiros_html.py`, na raiz do repositório
 unidade_N/questoes_uniN.md     20 questões (10 AR + 10 interpretação) + feedbacks
 unidade_N/slides/aulaN.html    decks UniFECAF (aula0 + aula1–aula16, numeração contínua)
 simulador/                     simulador da obra Torre A (index.html) + APLICACAO.md (fonte única de nomes e números) + aplicacao.html (especificação formatada)

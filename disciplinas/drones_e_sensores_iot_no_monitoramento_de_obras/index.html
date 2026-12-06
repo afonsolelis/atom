@@ -44,6 +44,10 @@
   .unidade[data-u="4"] .card { border-top-color: var(--magenta); }
   .aula-numero { font-size: 0.75rem; font-weight: 700; color: var(--cinza-mute); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
   .aula-titulo { font-size: 1rem; line-height: 1.35; color: var(--cinza-texto); font-weight: 600; margin: 0 0 0.8rem; flex: 1; }
+  .acoes { display: flex; gap: 0.5rem; }
+  .btn { flex: 1; text-align: center; padding: 0.5rem 0.6rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none; color: #fff; background: var(--azul-fecaf); border: 2px solid var(--azul-fecaf); }
+  .btn.rot { color: var(--azul-fecaf); background: #fff; }
+  .btn:hover, .btn:focus-visible { background: var(--amarelo); border-color: var(--amarelo); color: var(--azul-fecaf); outline: none; }
   .abrir { font-size: 0.85rem; font-weight: 700; color: var(--azul-medio); }
   .card:hover .abrir { color: var(--magenta); }
   .site-footer { max-width: 1400px; margin: 0 auto; padding: 1.5rem 0 3rem; color: var(--cinza-mute); font-size: 0.9rem; }
@@ -54,7 +58,7 @@
 <header class="site-header">
   <img class="logo" src="https://www.unifecaf.com.br/_next/static/media/unifecaf-logo-branco.edf5ffe3.svg" alt="UniFECAF" />
   <h1>Drones e Sensores IoT no Monitoramento de Obras</h1>
-  <p class="sub">Slides das videoaulas — 4 unidades · 16 aulas</p>
+  <p class="sub">Slides e roteiros das videoaulas — 4 unidades · 16 aulas</p>
   <p class="meta">Prof. Afonso Cesar Lelis Brandão</p>
   <div class="tri-faixa" aria-hidden="true">
     <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
@@ -80,11 +84,14 @@
   <section class="unidade" data-u="0">
     <h2 class="unidade-titulo">Apresentação da disciplina</h2>
     <div class="cards">
-      <a class="card" href="unidade_1/slides/aula0.html">
+      <div class="card">
         <div class="aula-numero">Boas-vindas</div>
         <h3 class="aula-titulo">Apresentação da disciplina e do professor</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
+        <div class="acoes">
+          <a class="btn" href="unidade_1/slides/aula0.html">Slides</a>
+          <a class="btn rot" href="unidade_1/roteiros/aula0.html">Roteiro</a>
+        </div>
+      </div>
       <a class="card" href="simulador/index.html">
         <div class="aula-numero">Simulador</div>
         <h3 class="aula-titulo">Obra Torre A: sensores IoT, LoRaWAN, MQTT, alarmes, drone e BIM</h3>
@@ -101,109 +108,157 @@
   <section class="unidade" data-u="1">
     <h2 class="unidade-titulo">Unidade 1 — Fundamentos, Regulamentação e Planejamento de Voo</h2>
     <div class="cards">
-      <a class="card" href="unidade_1/slides/aula1.html">
+      <div class="card">
         <div class="aula-numero">Videoaula 1</div>
         <h3 class="aula-titulo">Monitoramento de obras e indicadores de controle de avanço</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_1/slides/aula2.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_1/slides/aula1.html">Slides</a>
+          <a class="btn rot" href="unidade_1/roteiros/aula1.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 2</div>
         <h3 class="aula-titulo">Tipos de drones e sensores embarcados</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_1/slides/aula3.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_1/slides/aula2.html">Slides</a>
+          <a class="btn rot" href="unidade_1/roteiros/aula2.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 3</div>
         <h3 class="aula-titulo">Regulamentação brasileira de aeronaves não tripuladas: ANAC, DECEA e ANATEL</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_1/slides/aula4.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_1/slides/aula3.html">Slides</a>
+          <a class="btn rot" href="unidade_1/roteiros/aula3.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 4</div>
         <h3 class="aula-titulo">Planejamento de missão, condições meteorológicas e procedimentos de segurança</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
+        <div class="acoes">
+          <a class="btn" href="unidade_1/slides/aula4.html">Slides</a>
+          <a class="btn rot" href="unidade_1/roteiros/aula4.html">Roteiro</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="unidade" data-u="2">
     <h2 class="unidade-titulo">Unidade 2 — Aquisição e Processamento de Imagens</h2>
     <div class="cards">
-      <a class="card" href="unidade_2/slides/aula5.html">
+      <div class="card">
         <div class="aula-numero">Videoaula 5</div>
         <h3 class="aula-titulo">Fotogrametria digital: sobreposição, pontos de controle e georreferenciamento</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_2/slides/aula6.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_2/slides/aula5.html">Slides</a>
+          <a class="btn rot" href="unidade_2/roteiros/aula5.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 6</div>
         <h3 class="aula-titulo">Posicionamento por GNSS e precisão dos produtos cartográficos</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_2/slides/aula7.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_2/slides/aula6.html">Slides</a>
+          <a class="btn rot" href="unidade_2/roteiros/aula6.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 7</div>
         <h3 class="aula-titulo">Ortomosaicos, modelos digitais de superfície e nuvens de pontos</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_2/slides/aula8.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_2/slides/aula7.html">Slides</a>
+          <a class="btn rot" href="unidade_2/roteiros/aula7.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 8</div>
         <h3 class="aula-titulo">Cálculo de volumes, curvas de nível e comparação entre o projetado e o executado</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
+        <div class="acoes">
+          <a class="btn" href="unidade_2/slides/aula8.html">Slides</a>
+          <a class="btn rot" href="unidade_2/roteiros/aula8.html">Roteiro</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="unidade" data-u="3">
     <h2 class="unidade-titulo">Unidade 3 — Sensores IoT e Redes de Comunicação</h2>
     <div class="cards">
-      <a class="card" href="unidade_3/slides/aula9.html">
+      <div class="card">
         <div class="aula-numero">Videoaula 9</div>
         <h3 class="aula-titulo">Sensores para obras: inclinômetros, extensômetros, acelerômetros, temperatura, umidade e poeira</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_3/slides/aula10.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_3/slides/aula9.html">Slides</a>
+          <a class="btn rot" href="unidade_3/roteiros/aula9.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 10</div>
         <h3 class="aula-titulo">Plataformas embarcadas e coleta de dados em campo</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_3/slides/aula11.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_3/slides/aula10.html">Slides</a>
+          <a class="btn rot" href="unidade_3/roteiros/aula10.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 11</div>
         <h3 class="aula-titulo">Redes de comunicação: LoRaWAN, Wi-Fi e redes celulares</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_3/slides/aula12.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_3/slides/aula11.html">Slides</a>
+          <a class="btn rot" href="unidade_3/roteiros/aula11.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 12</div>
         <h3 class="aula-titulo">Protocolos e plataformas IoT: MQTT e armazenamento de séries temporais</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
+        <div class="acoes">
+          <a class="btn" href="unidade_3/slides/aula12.html">Slides</a>
+          <a class="btn rot" href="unidade_3/roteiros/aula12.html">Roteiro</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="unidade" data-u="4">
     <h2 class="unidade-titulo">Unidade 4 — Painéis, Integração com BIM e Gestão de Riscos</h2>
     <div class="cards">
-      <a class="card" href="unidade_4/slides/aula13.html">
+      <div class="card">
         <div class="aula-numero">Videoaula 13</div>
         <h3 class="aula-titulo">Painéis de monitoramento, alertas e limites de alarme</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_4/slides/aula14.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_4/slides/aula13.html">Slides</a>
+          <a class="btn rot" href="unidade_4/roteiros/aula13.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 14</div>
         <h3 class="aula-titulo">Integração dos dados com BIM e com o planejamento e controle de obras</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_4/slides/aula15.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_4/slides/aula14.html">Slides</a>
+          <a class="btn rot" href="unidade_4/roteiros/aula14.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 15</div>
         <h3 class="aula-titulo">Segurança do trabalho, NR-18 e tecnologia para prevenção</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
-      <a class="card" href="unidade_4/slides/aula16.html">
+        <div class="acoes">
+          <a class="btn" href="unidade_4/slides/aula15.html">Slides</a>
+          <a class="btn rot" href="unidade_4/roteiros/aula15.html">Roteiro</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="aula-numero">Videoaula 16</div>
         <h3 class="aula-titulo">Privacidade, LGPD e cibersegurança em sistemas IoT de obras (fechamento da disciplina)</h3>
-        <span class="abrir">Abrir slides →</span>
-      </a>
+        <div class="acoes">
+          <a class="btn" href="unidade_4/slides/aula16.html">Slides</a>
+          <a class="btn rot" href="unidade_4/roteiros/aula16.html">Roteiro</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer class="site-footer">
-    UniFECAF · Disciplina de Drones e Sensores IoT no Monitoramento de Obras. Clique em um card para abrir os slides da videoaula.
+    UniFECAF · Disciplina de Drones e Sensores IoT no Monitoramento de Obras. Em cada card, Slides abre o deck e Roteiro abre o roteiro completo da videoaula.
   </footer>
 
 </main>

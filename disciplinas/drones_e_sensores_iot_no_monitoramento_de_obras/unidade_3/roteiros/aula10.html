@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Aula 10 · Drones e Sensores IoT no Monitoramento de Obras</title>
+<style>
+:root { --azul:#002057; --azul-medio:#1F44A8; --amarelo:#F0CE29; --texto:#1A1A1A; --mute:#5A6175; --fundo:#F2F4F8; --fs:1.12rem; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.65; }
+.barra { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.6rem max(4vw,1rem); background:var(--azul); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.barra .onde { margin-right:auto; font-weight:700; font-size:.95rem; }
+.barra a, .barra button { font:inherit; font-size:.85rem; font-weight:700; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:.4rem .75rem; text-decoration:none; cursor:pointer; }
+.barra a:hover, .barra button:hover, .barra a:focus-visible, .barra button:focus-visible { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); outline:none; }
+.barra a.slides { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); }
+.barra .off { opacity:.35; pointer-events:none; }
+main { max-width:920px; margin:0 auto; padding:2rem max(4vw,1rem) 4rem; font-size:var(--fs); }
+.sobre { color:var(--mute); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+h1 { color:var(--azul); font-size:1.9em; line-height:1.2; margin:.3rem 0 .4rem; }
+.unid { color:var(--mute); margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:3px solid var(--amarelo); font-size:.95em; }
+h3 { color:var(--azul); font-size:1.2em; margin:2.2rem 0 .8rem; padding-top:1rem; border-top:1px solid #D5DAE6; }
+h4 { color:var(--azul-medio); margin:1.4rem 0 .5rem; }
+p { margin:.9rem 0; }
+.ln { display:block; margin:.35rem 0; }
+p > .ln:first-child > strong:first-child { color:var(--azul); }
+.cena { color:var(--mute); font-size:.92em; }
+.rotulo { color:#3A4256; }
+.fala, blockquote { background:#fff; border-left:5px solid var(--amarelo); border-radius:0 10px 10px 0; padding:.8rem 1.1rem; box-shadow:0 1px 3px rgba(0,32,87,.08); }
+.fala { margin:.6rem 0; }
+blockquote { margin:1rem 0; }
+blockquote p { margin:.2rem 0; }
+blockquote .ln { margin:0; }
+ol { margin:.4rem 0 .8rem; padding-left:1.6rem; color:#3A4256; font-size:.95em; }
+li { margin:.25rem 0; }
+code { font-family:Consolas,'Cascadia Mono',monospace; font-size:.92em; background:#E6EAF3; padding:.08em .35em; border-radius:4px; }
+hr { border:0; border-top:1px solid #D5DAE6; margin:2rem 0; }
+.rodape { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:3px solid var(--amarelo); }
+.rodape a { color:var(--azul-medio); font-weight:700; text-decoration:none; }
+.rodape a:hover { text-decoration:underline; }
+@media print { .barra, .rodape { display:none; } body { background:#fff; } main { max-width:none; padding:0; font-size:11pt; } .fala, blockquote { box-shadow:none; border:1px solid #ccc; border-left:4px solid #999; } }
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Navegação do roteiro">
+  <span class="onde">Roteiro · Aula 10</span>
+  <a href="../../index.html">☰ Aulas</a>
+  <a class="slides" href="../slides/aula10.html">Slides</a>
+  <a id="ant" href="../../unidade_3/roteiros/aula9.html">← Anterior</a>
+  <a id="prox" href="../../unidade_3/roteiros/aula11.html">Próximo →</a>
+  <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+  <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+</nav>
+<main>
+  <p class="sobre">Drones e Sensores IoT no Monitoramento de Obras · Roteiro da Videoaula 10</p>
+  <h1>Por que o protótipo mentiu? O que acontece entre o sensor e o número</h1>
+  <p class="unid">Unidade 3 — Sensores IoT e Redes de Comunicação</p>
+<p><span class="ln"><strong>Aula 10 — Plataformas embarcadas e coleta de dados em campo</strong></span></p>
+<p><span class="ln"><strong>Duração-alvo:</strong> cerca de 19:50 (17 a 20 minutos).</span></p>
+<h3>1. Abertura (0:00 – 1:40)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 1 — capa; Slide 2 — sumário.</span></p>
+<blockquote><p><span class="ln">"Bem-vinda e bem-vindo! Eu sou o professor Afonso Brandão, e vamos continuar a nossa disciplina, agora com a Aula 10, sobre plataformas embarcadas e coleta de dados em campo. Na aula passada, você conheceu os seis sensores da obra: inclinômetro, extensômetro, acelerômetro, temperatura, umidade e poeira. Hoje a gente abre a caixinha que fica entre o sensor e o dado: a plataforma embarcada, o pequeno computador que lê o sensor lá no canteiro. No sumário, o caminho é este: um problema, a cadeia de medição elo por elo, as placas, a energia, a instalação e, no fim, o laboratório e a atividade."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 3 — o protótipo que mostrava uma linha reta.</span></p>
+<blockquote><p><span class="ln">"E o problema de hoje é uma história que acontece toda hora. Um estagiário animado montou, num fim de semana, um protótipo: uma placa ESP32, um extensômetro colado numa escora e um rádio. Na segunda-feira, o gráfico mostrava uma linha perfeitamente reta: pela tela, a escora não carregava nada. Na terça, a bateria acabou. Na quarta, choveu e a água entrou na caixa."</span></p></blockquote>
+<blockquote><p><span class="ln">"E o mais curioso: o sensor estava certo. O que falhou foi tudo o que fica entre o sensor e o número: o condicionamento do sinal, a conversão analógico-digital, a energia e a instalação. Então a pergunta da aula é: por que o protótipo mentiu? Ao final, você vai saber explicar as três falhas e como evitar cada uma."</span></p></blockquote>
+<h3>2. A cadeia de medição (1:40 – 2:30)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 4 — a cadeia de medição embarcada.</span></p>
+<blockquote><p><span class="ln">"Pensa numa corrente com seis elos. O sensor responde à grandeza física. O condicionamento excita o sensor, amplifica, filtra e adapta o sinal. O conversor analógico-digital, o ADC, transforma tensão em número. O microcontrolador, que é o cérebro da placa, aplica a calibração, carimba a hora e decide quando ler e quando transmitir. A memória local guarda a leitura. E o rádio manda o dado embora. Por baixo de tudo, a energia, alimentando cada elo."</span></p></blockquote>
+<blockquote><p><span class="ln">"Uma corrente arrebenta no elo mais fraco, e com dado é igual. Um sensor excelente, de milhares de reais, ligado a um conversor ruidoso, produz uma leitura ruim. Por isso, quem projeta monitoramento não pode olhar só para o sensor."</span></p></blockquote>
+<h3>3. Condicionamento e ponte de Wheatstone (2:30 – 4:00)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 5 — condicionamento de sinal e a ponte de Wheatstone.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>A animação abre com o controle "Deformação ε" em 100 µε: a viga flete sob a carga, a grade do extensômetro se alonga e o resultado mostra "Vo = 3,3 × 2 × 100 × 10⁻⁶ / 4 = 165 µV".</li><li>Na fala "Já adianto: o resultado é da ordem de microvolts": arrastar "Deformação ε" até 1.000 µε (o máximo). A viga flete mais e a saída vai a "1.650 µV": nem 2 milivolts. Voltar para 100 µε (165 µV) antes de passar de slide.</li></ol>
+<blockquote><p><span class="ln">"Muitos sensores entregam sinais fracos demais, ou em formatos que o microcontrolador não lê direto. O caso clássico é o extensômetro elétrico. A variação de resistência dele é minúscula, então a gente o monta numa ponte de Wheatstone: quatro resistores em losango, alimentados por uma tensão de excitação. Funciona como uma balança de dois pratos. Quando a ponte está equilibrada, a saída é zero. Quando o extensômetro deforma, a ponte desequilibra e aparece uma tensão de saída."</span></p></blockquote>
+<blockquote><p><span class="ln">"Com um único extensômetro ativo, o que se chama um quarto de ponte, a saída é aproximadamente a tensão de excitação vezes o fator do extensômetro vezes a deformação, tudo dividido por quatro. Guarde essa conta, porque daqui a pouco ela vai explicar a linha reta do estagiário. Já adianto: o resultado é da ordem de microvolts. E microvolts são um sussurro: precisam de um amplificador de instrumentação antes de chegar ao conversor."</span></p></blockquote>
+<blockquote><p><span class="ln">"O condicionamento também inclui o filtro anti-aliasing. É um filtro passa-baixas, que só deixa passar as frequências baixas, colocado antes do ADC. Ele impede que frequências acima da metade da taxa de amostragem apareçam como sinais falsos. É o Nyquist, que você viu na aula passada, agora protegido por hardware."</span></p></blockquote>
+<h3>4. O laço de corrente 4–20 mA (4:00 – 6:00)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 6 — o laço de corrente 4–20 mA.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>A animação abre com "Pressão no piezômetro" em 70 kPa e a corrente circulando no laço: "I = 4 + p × 16 / 200 = 9,60 mA", "V = I × 120 Ω = 1,15 V" e "p = (I − 4) × 12,5 = 70 kPa".</li><li>Na fala "O zero da escala não é zero miliampère, é quatro": arrastar "Pressão no piezômetro" até 0 kPa. O resultado vai a "4,00 mA" e "0,48 V": pressão nula ainda tem corrente.</li><li>Na fala "se a corrente cair a zero": marcar "Romper o cabo". A corrente para e o resultado mostra "I = 0 mA &lt; 4 mA" e "cabo rompido". Desmarcar "Romper o cabo".</li><li>Na fala "quatro a vinte miliampères viram zero vírgula quarenta e oito a dois vírgula quatro volts": arrastar a pressão até 200 kPa ("20,00 mA", "2,40 V").</li><li>Na fala "Na tela, o piezômetro de zero a duzentos": voltar a pressão para 70 kPa ("9,60 mA", "1,15 V", "70 kPa").</li></ol>
+<blockquote><p><span class="ln">"Outro padrão que você vai encontrar muito em obra é o laço de corrente de quatro a vinte miliampères. Em vez de mandar o valor como tensão, o transdutor manda como corrente. Qual é a vantagem? A corrente é a mesma em todo o cabo, como a água num cano: o que entra numa ponta sai na outra. Então cabo longo e ruído do canteiro atrapalham muito menos."</span></p></blockquote>
+<blockquote><p><span class="ln">"E tem um detalhe genial: o zero vivo. O zero da escala não é zero miliampère, é quatro. Então, se a corrente cair a zero, eu sei que não é uma leitura nula: é cabo rompido ou sensor desligado. O sistema consegue diferenciar 'não tem pressão' de 'perdi o sensor'. Agora, para o microcontrolador ler, um resistor de carga transforma corrente em tensão. Com cento e vinte ohms, quatro a vinte miliampères viram zero vírgula quarenta e oito a dois vírgula quatro volts, dentro da faixa em que o ADC do ESP32 mede com precisão, que vai até uns dois vírgula quatro volts. Na tela, o piezômetro de zero a duzentos quilopascals com setenta quilopascals. Piezômetro é o sensor que mede a pressão da água no solo. A corrente é quatro mais setenta vezes dezesseis sobre duzentos: nove vírgula seis miliampères. E o caminho de volta, que o sistema faz a cada leitura: pressão é a corrente menos quatro, vezes doze vírgula cinco. Nove vírgula seis menos quatro dá cinco vírgula seis; vezes doze vírgula cinco, setenta quilopascals."</span></p></blockquote>
+<blockquote><p><span class="ln">"Os sensores de corda vibrante são um terceiro caso: eles precisam ser excitados e ter a frequência medida, o que exige uma interface específica. É comum em datalogger profissional, e raro em placa de protótipo."</span></p></blockquote>
+<h3>5. O ADC e os bits (6:00 – 7:10)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 7 — simulação: quantos bits tem o seu ADC? Comece com 10 bits e depois passe para 12 e 16.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>A simulação abre com o botão "10 bits · Arduino Uno" aceso: o sinal suave e a escada grossa, com os indicadores "1 LSB = 4,9 mV" e "Níveis: 1.024 em 5 V".</li><li>Na fala "Passo para doze bits": clicar em "12 bits · ESP32". A escada afina: "1 LSB = 806 µV" e "Níveis: 4.096 em 3,3 V".</li><li>Na fala "Passo para dezesseis bits": clicar em "16 bits · ADS1115". A escada quase some: "1 LSB = 125 µV" e "Níveis: 65.536 em ±4,096 V".</li></ol>
+<blockquote><p><span class="ln">"Agora o conversor analógico-digital. Pensa numa régua. Um ADC de n bits divide a faixa de entrada em dois elevado a n degraus, que são os risquinhos da régua. O menor degrau se chama LSB, e vale a tensão de referência dividida por dois elevado a n. Na simulação, eu tenho um sinal suave entrando. Com dez bits, como no Arduino Uno, que tem mil e vinte e quatro níveis em cinco volts, cada degrau vale uns quatro vírgula nove milivolts. Repara na escada no gráfico."</span></p></blockquote>
+<blockquote><p><span class="ln">"Passo para doze bits, como no ESP32: quatro mil e noventa e seis níveis. A escada fica bem mais fina. Mas o ADC do ESP32 tem fama conhecida: não linearidade e desvio de uma placa para outra. Então ele precisa ser calibrado, ou substituído por um ADC externo. Passo para dezesseis bits, como num ADS1115: a escada quase some. E, para pontes de extensômetros e células de carga, existe o HX711, com vinte e quatro bits e ganho interno."</span></p></blockquote>
+<h3>6. Exemplo: os 165 microvolts (7:10 – 9:00)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 8 — exemplo numérico: por que a linha ficou reta?</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>A simulação abre com o botão "Sem amplificador" aceso e "Deformação máxima da escora" em 100 µε (não mexer): em cima, a deformação real sobe; embaixo, a leitura do ADC fica em zero, uma linha reta. Indicadores: "Sinal no ADC: 165 µV · 1 LSB: 806 µV" e "Degraus: 0".</li><li>Na fala "A solução é amplificar": clicar em "Ganho 500". A leitura de baixo passa a subir em escada, acompanhando a deformação: "Sinal no ADC: 82,5 mV" e "Degraus: 102".</li></ol>
+<blockquote><p><span class="ln">"Agora a gente resolve o mistério. O extensômetro do estagiário tem fator dois, está num quarto de ponte excitado com três vírgula três volts e sofre cem microdeformações. A conta é aquela que eu pedi para guardar: três vírgula três vezes dois vezes cem milionésimos, dividido por quatro, dá cento e sessenta e cinco microvolts de saída."</span></p></blockquote>
+<blockquote><p><span class="ln">"E quanto vale um degrau do ADC do ESP32? Três vírgula três volts divididos por quatro mil e noventa e seis: uns oitocentos e seis microvolts. Percebeu? O sinal inteiro, de cento e sessenta e cinco microvolts, cabe dentro de um único degrau. É como tentar medir a espessura de uma folha de papel com uma trena de obra. O conversor nunca vê a mudança. A escora carregava, e a tela mostrava uma linha reta. O sensor não mentiu: quem mentiu foi a cadeia."</span></p></blockquote>
+<blockquote><p><span class="ln">"A solução é amplificar. Com um amplificador de ganho quinhentos, a saída vai para oitenta e dois vírgula cinco milivolts: uns cem degraus do ADC. Aí cada degrau equivale a mais ou menos uma microdeformação. Os valores são ilustrativos, mas a lição é real: antes de confiar no gráfico, compare o tamanho do sinal com o tamanho do degrau."</span></p></blockquote>
+<blockquote><p><span class="ln">"E no piezômetro de quatro a vinte miliampères, com o resistor de cento e vinte ohms? Um degrau do ADC vale uns seis vírgula sete microampères: cerca de nove milímetros de coluna d'água. Para nível d'água em escavação, é uma resolução perfeitamente utilizável. Mas em que placa tudo isso roda?"</span></p></blockquote>
+<h3>7. Arduino, ESP32 e datalogger (9:00 – 10:20)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 9 — Arduino, ESP32 e o datalogger profissional.</span></p>
+<blockquote><p><span class="ln">"Vamos conhecer as plataformas. O Arduino é a porta de entrada: simples, com uma comunidade enorme, ótimo para aprender e prototipar. Mas ele não tem rádio nativo. O ESP32, da Espressif, é um microcontrolador de trinta e dois bits com Wi-Fi e Bluetooth integrados, modo de sono profundo e preço baixo. É a escolha natural para protótipos IoT, e você programa ele na mesma IDE do Arduino, o programa onde se escreve o código."</span></p></blockquote>
+<blockquote><p><span class="ln">"E existe uma terceira categoria: o datalogger profissional. Ele tem entradas para corda vibrante e para pontes, multiplexadores para dezenas de canais, funciona numa faixa larga de temperatura, vem numa caixa com grau de proteção elevado, tem relógio estável, memória para meses e certificado de calibração."</span></p></blockquote>
+<blockquote><p><span class="ln">"A regra prática é esta. Arduino e ESP32 são excelentes para protótipos, para ensino e para monitoramentos de baixa criticidade: temperatura, umidade, poeira, ocupação de áreas. Agora, se a leitura embasa uma decisão de segurança, como uma contenção ou um vizinho que recalca, usam-se instrumentos e dataloggers com calibração rastreável, instalados por equipe qualificada. Não é preconceito com a placa barata; é responsabilidade técnica."</span></p></blockquote>
+<h3>8. Barramentos digitais (10:20 – 11:00)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 10 — sensores que já falam digital: I²C, SPI, UART, 1-Wire, SDI-12 e RS-485.</span></p>
+<blockquote><p><span class="ln">"Muitos sensores modernos já entregam o valor pronto, em digital, e aí o problema do ADC fica dentro do próprio sensor. Eles conversam com o microcontrolador por barramentos. I2C e SPI são de curta distância, na mesma placa. UART é a serial clássica dos sensores de poeira. 1-Wire, dos termômetros como o DS18B20. SDI-12 é muito comum em sensores ambientais e dataloggers. E RS-485 com Modbus é o padrão industrial, que aguenta centenas de metros de cabo. Na obra, quando o cabo é longo e o ambiente é hostil, RS-485 e quatro a vinte miliampères são os seus melhores amigos."</span></p></blockquote>
+<h3>9. Amostragem, relógio e memória (11:00 – 12:10)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 11 — amostragem, relógio e memória.</span></p>
+<blockquote><p><span class="ln">"O microcontrolador decide quando ler. E a taxa segue a velocidade do fenômeno. Um piezômetro pode ser lido a cada quinze minutos; a vibração de uma cravação exige centenas de amostras por segundo. E tem um truque barato: ler várias vezes seguidas e tirar a média. Isso se chama sobreamostragem, e reduz o ruído aleatório pela raiz do número de leituras. Dezesseis leituras, ruído quatro vezes menor."</span></p></blockquote>
+<blockquote><p><span class="ln">"Toda leitura precisa de hora confiável, e em UTC, o horário universal, para não brigar com fuso e horário de verão. Para isso, usa-se um relógio de tempo real com bateria própria, sincronizado pela rede ou por GNSS, os satélites de posicionamento. E a leitura fica guardada em memória local, cartão SD ou flash, até a confirmação de envio. Se a rede cair por um dia, nada se perde: quando ela volta, o nó manda tudo com a hora em que mediu, não a hora em que chegou. E a bateria, por que acabou na terça?"</span></p></blockquote>
+<h3>10. Energia: a bateria do estagiário (12:10 – 14:00)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 12 — calculadora de autonomia. Comece com 0,15 mA em sono; depois mude para 10 mA.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>A calculadora abre com os valores do exemplo: "Consumo dormindo" 0,15 mA, "Consumo acordado (ler, Wi-Fi, enviar)" 120 mA, "Tempo acordado por ciclo" 5 s, "Intervalo entre leituras" 15 min e "Capacidade útil da bateria" 7.200 mAh.</li><li>Na fala "a média dá uns zero vírgula oitenta e dois miliampère": apontar "Consumo médio: 0,82 mA", "Autonomia em horas: 8.825 h" e, em destaque, "Autonomia em dias: 368 dias"; nas barras, "Acordado (mA·s/ciclo)" com 600 mA·s contra "Dormindo (mA·s/ciclo)" com 134 mA·s.</li><li>Na fala "Agora eu mudo só uma coisa: o consumo dormindo": arrastar "Consumo dormindo" até 10,00 mA (passo de 0,05; as setas do teclado ajudam no ajuste fino). O resultado vai a "Consumo médio: 10,61 mA", "Autonomia em horas: 679 h" e "Autonomia em dias: 28 dias"; a barra "Dormindo" sobe para 8.950 mA·s e passa a do "Acordado".</li><li>Na fala "E o protótipo do estagiário?": arrastar "Capacidade útil da bateria" de 7.200 até 500 mAh (passo de 100), com o consumo dormindo ainda em 10,00 mA. A autonomia cai para cerca de 47 h (2 dias), a mesma conta da nota abaixo do resultado.</li></ol>
+<blockquote><p><span class="ln">"Essa é a segunda falha do estagiário. A conta é simples. O consumo médio é a carga gasta num ciclo dividida pela duração do ciclo. E a autonomia é a capacidade útil da bateria dividida pelo consumo médio."</span></p></blockquote>
+<blockquote><p><span class="ln">"Nosso nó acorda a cada quinze minutos, ou seja, a cada novecentos segundos. Fica cinco segundos acordado a cento e vinte miliampères, lendo, conectando ao Wi-Fi e enviando, e dorme oitocentos e noventa e cinco segundos. Numa placa de baixo consumo, dormindo a zero vírgula quinze miliampère, a média dá uns zero vírgula oitenta e dois miliampère. Com sete mil e duzentos miliampères-hora úteis, são umas oito mil e oitocentas horas: cerca de um ano."</span></p></blockquote>
+<blockquote><p><span class="ln">"Agora eu mudo só uma coisa: o consumo dormindo, para dez miliampères. É o que gasta uma placa de desenvolvimento comum, por causa do regulador e do conversor USB, mesmo com o chip dormindo. A média sobe para dez vírgula seis miliampères, e a bateria dura umas seiscentas e oitenta horas: vinte e oito dias. Mesmo programa, mesma bateria. Quem decide a autonomia é o sono, não o trabalho. É a torneira pingando a noite inteira que esvazia a caixa-d'água. E o protótipo do estagiário? Placa de desenvolvimento e uma bateria pequena, de uns quinhentos miliampères-hora: quinhentos dividido por dez vírgula seis dá umas quarenta e sete horas. Dois dias. Por isso a bateria acabou na terça."</span></p></blockquote>
+<blockquote><p><span class="ln">"Num gateway ou numa câmera entra o painel solar, com uma bateria para os dias nublados."</span></p></blockquote>
+<h3>11. Instalação em campo (14:00 – 15:50)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 13 — instalação em campo: grau de proteção, surtos, ficha e comissionamento.</span></p>
+<blockquote><p><span class="ln">"E a terceira falha: a chuva na caixa. Instalação é engenharia, não detalhe. A caixa precisa de grau de proteção adequado, segundo a norma NBR IEC 60529: IP65 aguenta jatos d'água; IP67, imersão temporária. Prensa-cabos de verdade, nada de furo com fita isolante, e um saquinho de dessecante dentro. Proteção contra surtos e aterramento, principalmente com cabos longos e mastros, porque raio em canteiro não é raro. Cabos em eletroduto, longe do trajeto das máquinas. Antena fora da caixa metálica. E um acesso seguro para manutenção, sem expor ninguém a risco."</span></p></blockquote>
+<blockquote><p><span class="ln">"Olha essa foto de uma estação de monitoramento em campo: a caixa do datalogger presa no mastro, o painel solar inclinado logo abaixo, o sensor com abrigo lá no alto, os cabos descendo organizados. Nada disso é enfeite. O mastro tira o equipamento do alcance da lama e das máquinas, e o abrigo protege o sensor do sol direto. No canteiro real, um cabo solto no chão dura uma semana, e uma caixa sem identificação é arrancada na primeira limpeza. Então combine com a produção onde cada nó vai ficar, sinalize e inclua a instrumentação no planejamento."</span></p></blockquote>
+<blockquote><p><span class="ln">"Cada instalação gera uma ficha, a certidão de nascimento do sensor: identificação igual à do banco de dados, número de série, coordenadas, profundidade ou cota, foto, data e hora, fatores de calibração e leitura zero. E, antes de dizer que está pronto, vem o comissionamento: testar a alimentação, testar a comunicação e verificar se as primeiras leituras fazem sentido físico."</span></p></blockquote>
+<h3>12. Do protótipo à produção (15:50 – 16:30)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 14 — do protótipo à produção.</span></p>
+<blockquote><p><span class="ln">"Vamos voltar ao estagiário, agora com tudo o que você aprendeu. Linha reta: sinal de cento e sessenta e cinco microvolts num degrau de oitocentos; faltou amplificar. Bateria de dois dias: placa de desenvolvimento dormindo a miliampères; faltou escolher hardware de baixo consumo. Água na caixa: faltou grau de proteção e prensa-cabos. E o protótipo foi útil, sim: ele ensinou onde estão as armadilhas. O passo seguinte é transformar o protótipo em produto de campo, ou reconhecer quando a aplicação pede um datalogger profissional."</span></p></blockquote>
+<h3>13. Laboratório: três horas sem internet na Torre A (16:30 – 18:30)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 15 — laboratório no simulador da obra Torre A, aberto na aba Leituras, com o cenário "Três horas sem internet no canteiro" já em andamento.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>Ao entrar no slide, o simulador reinicia e o cenário "Três horas sem internet no canteiro" começa sozinho na aba "Leituras", com o relógio em "07:00" e a velocidade em "1 s = 5 min" (não mudar). Apontar os indicadores "Leituras recebidas" (subindo), "Reenviadas (guardadas no nó)" (0), "Na fila dos nós" (0) e "Sensores mudos" (0), e as colunas "Medição (UTC)", "Bruto", "Engenharia", "Bateria" e "Rede" da tabela "Leituras recebidas".</li><li>Na fala "Às oito horas, a fibra do escritório de obra cai": quando o relógio passar de "08:00" (cerca de 12 s depois de entrar no slide), apontar "Leituras recebidas" parado em 86 e "Na fila dos nós" subindo (o mesmo número aparece no rótulo da aba "Leituras"): cerca de 86 às 09:00, 172 às 10:00 e 253 perto das 11:00. "Sensores mudos" vai a 11.</li><li>Na fala "Às onze, a fibra volta": quando o relógio passar de "11:00" (cerca de 48 s depois de entrar), apontar "Na fila dos nós" voltando a 0 e "Reenviadas (guardadas no nó)" em 258. Marcar a caixa "só com problema (nível, qualidade ou reenvio)": ficam as linhas roxas, com a etiqueta "reenviada" na coluna "Rede".</li><li>Na fala "Agora olha a coluna Medição": apontar, nas linhas roxas, horários de medição entre "11-16 11:00Z" e "11-16 14:00Z" e comparar com o relógio do topo, que está no horário de Brasília (3 horas a menos que o UTC).</li></ol>
+<p><span class="ln rotulo">Atenção: o cenário dura 6 horas simuladas (cerca de 72 s) e para sozinho no fim. Se o tempo se perder, sair do slide e voltar a ele reinicia o cenário do começo.</span></p>
+<blockquote><p><span class="ln">"Agora vamos ver isso numa obra: a Torre A, do simulador da disciplina. O cenário se chama Três horas sem internet no canteiro, e já começou: são sete da manhã, e o relógio anda cinco minutos por segundo. Na aba Leituras, cada linha é uma mensagem de um dos onze sensores, com o valor bruto, o valor em engenharia, a bateria e o sinal de rádio."</span></p></blockquote>
+<blockquote><p><span class="ln">"Às oito horas, a fibra do escritório de obra cai, e o gateway no topo da grua fica sem saída para a internet. Gateway é o aparelho que recebe o rádio dos sensores e repassa para a internet. Repara: as leituras recebidas param em oitenta e seis, e o indicador Na fila dos nós começa a subir. Os sensores continuam medindo, e cada nó guarda a leitura na memória, com a hora certa. Às nove, são umas oitenta e seis leituras guardadas; perto das onze, mais de duzentas e cinquenta."</span></p></blockquote>
+<blockquote><p><span class="ln">"Às onze, a fibra volta. A fila zera de uma vez, e as reenviadas marcam duzentas e cinquenta e oito. Marco só com problema: as linhas roxas são as reenviadas. Agora olha a coluna Medição, em UTC. Essas leituras chegaram às onze, mas trazem a hora em que foram medidas: entre onze e catorze horas UTC, ou seja, entre oito e onze da manhã em Brasília. O relógio do topo está no horário local; o banco guarda em UTC, três horas à frente."</span></p></blockquote>
+<blockquote><p><span class="ln">"Nenhuma leitura se perdeu: o gráfico não ganha um buraco, ganha um atraso. É como carta que ficou presa numa greve do correio: chega depois, mas com a data em que foi escrita. Relógio certo, em UTC, e memória no nó: é isso que separa uma lacuna de uma série completa."</span></p></blockquote>
+<h3>14. Atividade, pontos-chave e encerramento (18:30 – 19:50)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 16 — atividade prática no Wokwi.</span></p>
+<blockquote><p><span class="ln">"Sua atividade é no simulador gratuito Wokwi. Monte um ESP32 com um sensor de temperatura e umidade DHT22 e um potenciômetro que faça o papel de um transdutor analógico. Programe a leitura a cada dez segundos, converta o valor bruto do ADC para unidade de engenharia e imprima cada leitura com a hora. Depois, escreva a ficha de instalação desse nó numa obra real: caixa, grau de proteção, alimentação, autonomia estimada, local e leitura zero."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 17 — pontos-chave.</span></p>
+<blockquote><p><span class="ln">"Recapitulando: a cadeia vai do sensor ao condicionamento, ao ADC, ao microcontrolador, à memória e ao rádio, e o dado tem a qualidade do elo mais fraco. Compare sempre o sinal com o degrau do ADC. O quatro a vinte miliampères é robusto e denuncia cabo rompido. Arduino e ESP32 para protótipo e baixa criticidade; datalogger calibrado para decisão de segurança. A autonomia é decidida pelo sono, e a instalação pede proteção, ficha, leitura zero e comissionamento."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 18 — encerramento e gancho para a Aula 11.</span></p>
+<blockquote><p><span class="ln">"Agora o dado existe e está guardado no nó, lá no terceiro subsolo. Mas ele precisa sair dali e atravessar a cidade até o servidor. LoRaWAN, Wi-Fi ou rede celular? E por que o sinal some justamente no subsolo? Te espero na Aula 11!"</span></p></blockquote>
+  <div class="rodape"><a href="../../unidade_3/roteiros/aula9.html">← Aula 9</a><a href="../../unidade_3/roteiros/aula11.html">Aula 11 →</a></div>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, chave = 'roteiro-fs';
+  var fs = parseFloat(localStorage.getItem(chave)) || 1.12;
+  function aplica() { raiz.style.setProperty('--fs', fs + 'rem'); localStorage.setItem(chave, fs); }
+  aplica();
+  document.getElementById('menor').onclick = function () { fs = Math.max(0.8, fs - 0.1); aplica(); };
+  document.getElementById('maior').onclick = function () { fs = Math.min(2.6, fs + 0.1); aplica(); };
+  document.addEventListener('keydown', function (e) {
+    var alvo = e.key === 'ArrowLeft' ? 'ant' : e.key === 'ArrowRight' ? 'prox' : null;
+    var a = alvo && document.getElementById(alvo);
+    if (a && a.getAttribute('href')) location.href = a.href;
+  });
+})();
+</script>
+</body>
+</html>

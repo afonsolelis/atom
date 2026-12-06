@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Aula 11 · Drones e Sensores IoT no Monitoramento de Obras</title>
+<style>
+:root { --azul:#002057; --azul-medio:#1F44A8; --amarelo:#F0CE29; --texto:#1A1A1A; --mute:#5A6175; --fundo:#F2F4F8; --fs:1.12rem; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.65; }
+.barra { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.6rem max(4vw,1rem); background:var(--azul); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.barra .onde { margin-right:auto; font-weight:700; font-size:.95rem; }
+.barra a, .barra button { font:inherit; font-size:.85rem; font-weight:700; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:.4rem .75rem; text-decoration:none; cursor:pointer; }
+.barra a:hover, .barra button:hover, .barra a:focus-visible, .barra button:focus-visible { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); outline:none; }
+.barra a.slides { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); }
+.barra .off { opacity:.35; pointer-events:none; }
+main { max-width:920px; margin:0 auto; padding:2rem max(4vw,1rem) 4rem; font-size:var(--fs); }
+.sobre { color:var(--mute); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+h1 { color:var(--azul); font-size:1.9em; line-height:1.2; margin:.3rem 0 .4rem; }
+.unid { color:var(--mute); margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:3px solid var(--amarelo); font-size:.95em; }
+h3 { color:var(--azul); font-size:1.2em; margin:2.2rem 0 .8rem; padding-top:1rem; border-top:1px solid #D5DAE6; }
+h4 { color:var(--azul-medio); margin:1.4rem 0 .5rem; }
+p { margin:.9rem 0; }
+.ln { display:block; margin:.35rem 0; }
+p > .ln:first-child > strong:first-child { color:var(--azul); }
+.cena { color:var(--mute); font-size:.92em; }
+.rotulo { color:#3A4256; }
+.fala, blockquote { background:#fff; border-left:5px solid var(--amarelo); border-radius:0 10px 10px 0; padding:.8rem 1.1rem; box-shadow:0 1px 3px rgba(0,32,87,.08); }
+.fala { margin:.6rem 0; }
+blockquote { margin:1rem 0; }
+blockquote p { margin:.2rem 0; }
+blockquote .ln { margin:0; }
+ol { margin:.4rem 0 .8rem; padding-left:1.6rem; color:#3A4256; font-size:.95em; }
+li { margin:.25rem 0; }
+code { font-family:Consolas,'Cascadia Mono',monospace; font-size:.92em; background:#E6EAF3; padding:.08em .35em; border-radius:4px; }
+hr { border:0; border-top:1px solid #D5DAE6; margin:2rem 0; }
+.rodape { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:3px solid var(--amarelo); }
+.rodape a { color:var(--azul-medio); font-weight:700; text-decoration:none; }
+.rodape a:hover { text-decoration:underline; }
+@media print { .barra, .rodape { display:none; } body { background:#fff; } main { max-width:none; padding:0; font-size:11pt; } .fala, blockquote { box-shadow:none; border:1px solid #ccc; border-left:4px solid #999; } }
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Navegação do roteiro">
+  <span class="onde">Roteiro · Aula 11</span>
+  <a href="../../index.html">☰ Aulas</a>
+  <a class="slides" href="../slides/aula11.html">Slides</a>
+  <a id="ant" href="../../unidade_3/roteiros/aula10.html">← Anterior</a>
+  <a id="prox" href="../../unidade_3/roteiros/aula12.html">Próximo →</a>
+  <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+  <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+</nav>
+<main>
+  <p class="sobre">Drones e Sensores IoT no Monitoramento de Obras · Roteiro da Videoaula 11</p>
+  <h1>Por que o sinal some no subsolo? A rede certa para cada sensor</h1>
+  <p class="unid">Unidade 3 — Sensores IoT e Redes de Comunicação</p>
+<p><span class="ln"><strong>Aula 11 — Redes de comunicação: LoRaWAN, Wi-Fi e redes celulares</strong></span></p>
+<p><span class="ln"><strong>Duração-alvo:</strong> cerca de 19:30 (17 a 20 minutos).</span></p>
+<h3>1. Abertura (0:00 – 1:50)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 1 — capa; Slide 2 — sumário.</span></p>
+<blockquote><p><span class="ln">"Bem-vinda e bem-vindo! Eu sou o professor Afonso Brandão, e vamos continuar a nossa disciplina, agora com a Aula 11, sobre redes de comunicação: LoRaWAN, Wi-Fi e redes celulares. Você já conhece os sensores e as plataformas embarcadas: o dado existe e está guardado no nó, que é o conjunto de sensor, placa e rádio lá no canteiro. Hoje a pergunta é outra: como ele sobe do terceiro subsolo, atravessa a cidade e chega ao servidor? Pelo sumário, a gente parte de um problema, entende por que o sinal some, compara as três redes e fecha com o laboratório e a atividade."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 3 — o primeiro dia da rede na obra.</span></p>
+<blockquote><p><span class="ln">"O problema é o primeiro dia de uma obra que eu vou usar como exemplo a aula inteira. A construtora instalou piezômetros no terceiro subsolo, inclinômetros atrás da cortina de estacas, um sensor de poeira na divisa com a vizinhança e câmeras no alto da grua. E aí começaram os problemas. O Wi-Fi do escritório, ótimo para os notebooks, não chegava ao subsolo. O sensor de poeira, que alguém resolveu ligar com um chip 4G comum, acabou com a bateria em uma semana. E as câmeras, mandando vídeo o dia inteiro, congestionaram a rede de todo mundo, inclusive a do escritório."</span></p></blockquote>
+<blockquote><p><span class="ln">"Repara que nenhum desses problemas é defeito de equipamento. É escolha errada de rede. Cada tecnologia foi feita para um tipo de uso, e a gente usou a ferramenta certa no lugar errado, como chamar uma carreta para entregar pizza. Então a pergunta da aula é: qual é a rede certa para cada sensor?"</span></p></blockquote>
+<h3>2. O triângulo de compromissos (1:50 – 2:50)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 4 — o triângulo alcance × taxa × consumo.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>O triângulo abre trocando sozinho de tecnologia a cada 3 segundos; o indicador mostra a nota de cada uma, por exemplo "LoRaWAN · alcance alto · taxa muito baixa · economia de energia alta".</li><li>Na fala "Redes de longo alcance e baixo consumo transmitem pouco": clicar em "LoRaWAN" (a troca automática para) e depois em "NB-IoT" ("alcance alto · taxa muito baixa · economia de energia alta").</li><li>Na fala "Redes de alta taxa gastam muita energia ou alcançam pouco": clicar em "4G/5G" ("alcance médio · taxa alta · economia de energia muito baixa") e em "Wi-Fi" ("alcance muito baixo · taxa alta · economia de energia muito baixa"). Nenhum polígono alcança os três vértices.</li></ol>
+<blockquote><p><span class="ln">"Toda escolha de rede sem fio equilibra três grandezas que puxam em sentidos opostos. O alcance, até onde o sinal chega. A taxa de dados, quanta informação passa por segundo. E o consumo, quanto da bateria cada mensagem custa. E a regra desta aula: não dá para maximizar as três ao mesmo tempo. É o cobertor curto: cobre a cabeça, descobre o pé."</span></p></blockquote>
+<blockquote><p><span class="ln">"Redes de longo alcance e baixo consumo transmitem pouco, mensagens de poucas dezenas de bytes. Redes de alta taxa gastam muita energia ou alcançam pouco. E a esses três critérios se somam outros, bem práticos: o custo do equipamento e da mensalidade; a cobertura naquele endereço; a latência, que é o atraso da mensagem; e uma pergunta que quase ninguém faz no começo: quem opera essa rede? A própria obra ou uma operadora? Guarde essa pergunta, porque ela volta na pausa para reflexão."</span></p></blockquote>
+<h3>3. Propagação e orçamento de enlace (2:50 – 6:20)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 5 — propagação no canteiro: distância, frequência e obstáculos.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>O mapa de 4 km abre com o botão "LoRaWAN" aceso: o círculo de alcance cobre os sete sensores e o indicador mostra "LoRaWAN · alcance ~3 km (urbano; em área aberta passa de 10 km) · conectados: 7/7".</li><li>Na fala "do que os 2,4 gigahertz do Wi-Fi": clicar em "Wi-Fi". O círculo encolhe para "alcance ~200 m (ao ar livre, antena externa)" e só os dois sensores do canteiro ficam ligados: "conectados: 2/7".</li><li>Clicar de novo em "LoRaWAN" antes da fala sobre os obstáculos.</li></ol>
+<blockquote><p><span class="ln">"Antes de comparar as tecnologias, a gente precisa entender por que o sinal some. Um sinal de rádio enfraquece com a distância, mesmo no espaço livre, sem nenhum obstáculo, como a voz de quem grita num campo aberto. Essa perda tem uma fórmula: vinte vezes o logaritmo da distância em quilômetros, mais vinte vezes o logaritmo da frequência em megahertz, mais trinta e dois vírgula quarenta e quatro. O resultado sai em decibéis, a unidade que a gente usa para ganhos e perdas de sinal."</span></p></blockquote>
+<blockquote><p><span class="ln">"Repara que a frequência está na fórmula. Quanto maior a frequência, maior a perda. Por isso as faixas abaixo de um gigahertz, como os 915 megahertz usados pela LoRaWAN no Brasil, chegam mais longe e atravessam melhor os obstáculos do que os 2,4 gigahertz do Wi-Fi. É como a música do vizinho: o grave atravessa a parede, o agudo fica do lado de lá. E no canteiro, obstáculo é o que não falta: cada parede ou laje de concreto pode tirar dez decibéis ou mais. O subsolo é o pior caso: cercado de terra e concreto, ele pode bloquear o sinal quase por completo."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 6 — calculadora do orçamento de enlace. Comece com o nó no subsolo a 1,5 km e em SF7; depois mude para SF12.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>Não mexer nos controles: "Distância ao gateway" abre em 1,5 km, "Perdas por obstáculos, lajes e cabos" em 35 dB e o botão "SF7" aceso. A cascata desce da potência do nó até a barra "recebida".</li><li>Na fala "a potência recebida é de menos 111,2 dBm": apontar "FSPL (915 MHz) = 95,2 dB" e "Prx = 14 + 2 + 3 − 95,2 − 35 = -111,2 dBm".</li><li>Na fala "Em SF7, um rádio LoRa típico ouve até menos 123 dBm": apontar "Sensibilidade SF7: -123,0 dBm → margem 11,8 dB" e "Fecha com folga.".</li><li>Na fala "Vou mudar para SF12": clicar em "SF12". A linha da sensibilidade desce: "Sensibilidade SF12: -137,0 dBm → margem 25,8 dB".</li></ol>
+<blockquote><p><span class="ln">"Para saber se o sinal chega, a gente faz o orçamento de enlace, o link budget. É um orçamento mesmo, de entradas e saídas: potência recebida é igual à potência transmitida, mais os ganhos das antenas, menos todas as perdas. O enlace funciona se ela superar a sensibilidade do receptor, o menor sinal que ele entende, com uma folga, a margem. Queremos dez decibéis ou mais, porque o canal varia: chove, passa um caminhão, a grua gira."</span></p></blockquote>
+<blockquote><p><span class="ln">"Vamos ao nosso piezômetro no subsolo. O nó transmite com 14 dBm, que é a unidade de potência do rádio. Ele tem uma antena de 2 dBi, e o gateway, a um quilômetro e meio, tem antena de 3 dBi; dBi é o ganho da antena. A perda no espaço livre, a 915 megahertz e um quilômetro e meio, dá uns 95,2 decibéis. E somo 35 decibéis de perdas por obstáculos, lajes e cabos, um valor ilustrativo, mas realista para um subsolo. Agora a conta, passo a passo: catorze, mais dois, mais três, menos 95,2, menos 35. Resultado: a potência recebida é de menos 111,2 dBm."</span></p></blockquote>
+<blockquote><p><span class="ln">"Agora comparo com a sensibilidade. O rádio LoRa tem um ajuste chamado SF, que eu explico já, já. Em SF7, um rádio LoRa típico ouve até menos 123 dBm. A margem é de 11,8 decibéis: fecha, com folga. Vou mudar para SF12: a sensibilidade vai para menos 137 dBm, e a margem sobe para 25,8. Também fecha, com mais folga ainda. Então por que não usar sempre SF12? Segura essa pergunta, que a resposta vem daqui a pouco. E duas boas práticas: gateway no alto, no topo da grua, com visada para os sensores; e antena fora da caixa metálica, que é uma gaiola de Faraday, ou seja, uma caixa que prende o sinal lá dentro."</span></p></blockquote>
+<h3>4. LoRaWAN (6:20 – 9:50)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 7 — a arquitetura LoRaWAN: nó, gateway, servidor de rede e aplicação.</span></p>
+<blockquote><p><span class="ln">"Vamos à primeira tecnologia. Atenção aos nomes, que confundem. LoRa é a modulação de rádio, o jeito de colocar a informação na onda. É uma técnica chamada espalhamento espectral por chirp, em que o sinal varre a frequência como um assobio que sobe. LoRaWAN é o protocolo de rede, mantido pela LoRa Alliance, que organiza quem fala com quem."</span></p></blockquote>
+<blockquote><p><span class="ln">"A topologia é em estrela de estrelas. Os nós sensores transmitem para qualquer gateway ao alcance, e pode ser mais de um. O gateway não abre a mensagem: só a encaminha, pela internet, a um servidor de rede, como um carteiro que leva o envelope fechado. O servidor de rede elimina as cópias repetidas que chegaram por gateways diferentes, controla a taxa de dados de cada nó e entrega a mensagem ao servidor de aplicação, onde ela vai ser usada. E tudo isso vai cifrado, com AES de 128 bits: o gateway encaminha o pacote sem conseguir ler o conteúdo."</span></p></blockquote>
+<blockquote><p><span class="ln">"Na tela, um nó numa caixinha preta, com uma sonda de umidade do solo, e um gateway sobre um computador de placa única. Olha só: a infraestrutura de uma rede LoRaWAN privada cabe numa mesa."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 8 — fator de espalhamento × tempo no ar × energia.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>As barras abrem com o botão "SF7" aceso e os indicadores "Tempo no ar: 62 ms", "Carga a 120 mA: 7,4 mA·s (1,0 × SF7)" e "Sensibilidade: -123,0 dBm"; embaixo, a faixa do canal com pacotes curtos.</li><li>Na fala "Em SF12, cerca de um segundo e quarenta e oito": clicar em "SF12". Os indicadores vão a "Tempo no ar: 1,48 s", "Carga a 120 mA: 177,9 mA·s (24,0 × SF7)" e "Sensibilidade: -137,0 dBm", e a faixa do canal fica quase toda ocupada.</li><li>Na fala "o menor SF que garanta o enlace": clicar de novo em "SF7".</li></ol>
+<blockquote><p><span class="ln">"Agora a resposta da pergunta que ficou pendente. O parâmetro-chave da LoRa é o fator de espalhamento, o spreading factor, que vai de SF7 a SF12. Pensa em alguém falando com quem está longe: para ser entendido, fala mais devagar, sílaba por sílaba. Cada passo para cima ganha uns dois decibéis e meio de sensibilidade, ou seja, mais alcance. Mas praticamente dobra o tempo que a mensagem fica no ar. E tempo no ar é energia."</span></p></blockquote>
+<blockquote><p><span class="ln">"Uma mensagem com 12 bytes de dados, 25 bytes no quadro LoRaWAN, a 125 quilohertz, fica no ar cerca de 62 milissegundos em SF7. Em SF12, cerca de um segundo e quarenta e oito. Transmitindo a 120 miliampères, a mensagem em SF7 custa uns 7,4 miliampères-segundo; em SF12, uns 178. É cerca de vinte e quatro vezes mais energia por mensagem. E tem mais: enquanto um nó fala em SF12, ele ocupa o canal vinte e quatro vezes mais tempo, e os vizinhos esperam a vez."</span></p></blockquote>
+<blockquote><p><span class="ln">"Por isso existe a taxa de dados adaptativa, o ADR. O servidor de rede observa a qualidade com que cada nó chega e manda o nó usar o menor SF que garanta o enlace. No nosso subsolo, se o SF7 já dá quase 12 decibéis de margem, é ele. E alguns planos de frequência limitam o tempo no ar por transmissão: confira o plano e a regulamentação vigente."</span></p></blockquote>
+<blockquote><p><span class="ln">"Mais três detalhes. As mensagens têm dezenas de bytes: basta para um piezômetro, não para uma foto. Os dispositivos classe A só escutam a rede logo depois de transmitir. E no Brasil a LoRaWAN opera de 915 a 928 megahertz, nos planos AU915 ou LA915, sem licença, mas com equipamento homologado pela Anatel. E quando eu preciso mandar muito dado?"</span></p></blockquote>
+<h3>5. Wi-Fi (9:50 – 11:20)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 9 — Wi-Fi: muita taxa, pouco alcance, muita energia.</span></p>
+<blockquote><p><span class="ln">"Aí entra a segunda tecnologia: o Wi-Fi, a família IEEE 802.11, que você conhece de casa. Ele opera em 2,4 e 5 gigahertz e, nas versões mais recentes, em 6 gigahertz. Oferece dezenas a centenas de megabits por segundo. Perfeito para câmeras, para o escritório de obra, para os tablets da fiscalização e para equipamentos que têm tomada por perto."</span></p></blockquote>
+<blockquote><p><span class="ln">"O alcance é de dezenas de metros em ambiente interno e algumas centenas ao ar livre, com antena externa, como esse ponto de acesso no mastro. Para ligar dois prédios distantes, usam-se enlaces ponto a ponto, com antenas direcionais."</span></p></blockquote>
+<blockquote><p><span class="ln">"O preço é o consumo. Conectar-se ao ponto de acesso e manter a associação gasta muita energia, e isso não combina com um sensor a bateria lido a cada poucos minutos. Lembra da Aula 10: uns 120 miliampères durante segundos a cada envio. E o ESP32 clássico só fala em 2,4 gigahertz. Em canteiros grandes, uma boa solução é a rede em malha, o mesh, com vários pontos de acesso que se repetem e acompanham a obra conforme ela cresce. E segurança desde o começo: WPA2 ou WPA3, que são os padrões de proteção do Wi-Fi, e a rede dos sensores separada da rede administrativa."</span></p></blockquote>
+<h3>6. Redes celulares (11:20 – 12:50)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 10 — redes celulares: 4G, 5G, LTE-M e NB-IoT.</span></p>
+<blockquote><p><span class="ln">"Terceira família: as redes celulares, as mesmas do seu telefone. A vantagem: a infraestrutura é da operadora; você põe um chip no equipamento e pronto. A desvantagem: mensalidade por chip e dependência da cobertura naquele endereço."</span></p></blockquote>
+<blockquote><p><span class="ln">"O 4G e o 5G dão alta taxa e servem muito bem para gateways, câmeras e para mandar as imagens do drone. Mas, para sensor a bateria, eles gastam demais: foi o erro do nosso sensor de poeira. Para isso, a 3GPP, que padroniza as redes celulares, criou duas versões de baixa potência. O LTE-M, ou Cat-M1, com taxa de centenas de quilobits até um megabit por segundo e suporte a mobilidade: ótimo para um rastreador num caminhão ou numa máquina que se desloca. E o NB-IoT, com taxa menor, mas com cobertura profunda: ele atravessa melhor paredes e subsolos, e o consumo é muito baixo."</span></p></blockquote>
+<blockquote><p><span class="ln">"Os dois têm modos de economia de energia, o PSM e o eDRX, em que o módulo dorme por longos períodos sem perder o registro na rede. E duas recomendações antes de escolher. Confirme com a operadora, por escrito, a cobertura de LTE-M ou NB-IoT no endereço da obra, de preferência com um teste no subsolo. E lembre que as redes 2G e 3G estão em desligamento gradual: não compre equipamento que dependa delas."</span></p></blockquote>
+<h3>7. Comparando e se protegendo das falhas (12:50 – 14:40)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 11 — tabela comparativa das redes.</span></p>
+<blockquote><p><span class="ln">"Na tela, a tabela que resume tudo. Veja o padrão: LoRaWAN e NB-IoT, longo alcance, pouca taxa e anos de bateria; LTE-M, um pouco mais de taxa e mobilidade; 4G, 5G e Wi-Fi, alta taxa e alto consumo, e o Wi-Fi com curto alcance. É o cobertor curto do começo da aula, agora com nomes."</span></p></blockquote>
+<blockquote><p><span class="ln">"A regra prática: leitura lenta a bateria, LoRaWAN ou NB-IoT. Muito dado com energia disponível, Wi-Fi ou 4G e 5G. Agora dá para consertar o primeiro dia da obra. Piezômetros e inclinômetros: LoRaWAN ou NB-IoT. Sensor de poeira: LoRaWAN, ou Wi-Fi se ele estiver junto à tomada do tapume. Câmeras da grua: 4G dedicado ou um enlace Wi-Fi ponto a ponto separado do escritório."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 12 — armazenar e reenviar, e rota alternativa.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>A linha do tempo abre com o botão "Sem armazenar e reenviar" aceso e o relógio de 24 h correndo (cerca de 11 s): das 6h às 18h a rede cai e as leituras somem. No fim, "Agora: 24h · no servidor: 48 leituras" e "Perdidas: 48".</li><li>Na fala "o nó deve fazer armazenar e reenviar": clicar em "Com armazenar e reenviar". O relógio recomeça; das 6h às 18h o indicador "Guardadas no nó" sobe até 48 e, às 18h, todas chegam ao servidor com a hora da medição: no fim, "no servidor: 96 leituras".</li></ol>
+<blockquote><p><span class="ln">"E agora uma verdade incômoda: toda rede falha. O gateway reinicia, a operadora tem uma pane, alguém desliga o disjuntor do contêiner. Por isso, qualquer que seja a rede, o nó deve fazer armazenar e reenviar, o store-and-forward. Ele guarda cada leitura, com o carimbo de tempo da medição, não da chegada, e reenvia tudo quando a conexão volta. Assim, uma queda de doze horas vira um atraso, e não um buraco no gráfico."</span></p></blockquote>
+<blockquote><p><span class="ln">"Para sensores críticos, vale ir além: ter uma rota alternativa. Dois gateways cobrindo a mesma área, ou um gateway com conexão 4G de reserva para o caso de a internet fixa cair. E um alerta que muita obra esquece: alguém precisa ser avisado quando um sensor para de transmitir. Silêncio não é sinal de que está tudo bem. Às vezes é só o sensor que morreu."</span></p></blockquote>
+<h3>8. Pausa para reflexão (14:40 – 16:00)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 13 — pausa para reflexão: rede própria ou da operadora?</span></p>
+<blockquote><p><span class="ln">"Agora, pare o vídeo se precisar, e pense comigo. A construtora pode montar a própria rede LoRaWAN, com gateway no topo da grua, ou usar chips NB-IoT de uma operadora."</span></p></blockquote>
+<blockquote><p><span class="ln">"Na primeira opção, a obra controla tudo, não paga mensalidade por sensor e não depende da cobertura de terceiros. Mas alguém precisa manter o gateway funcionando às duas da manhã. E repara num detalhe: quando a grua for desmontada, a rede vai junto com ela. Na segunda opção, a operadora cuida da infraestrutura, mas a obra depende da cobertura no subsolo, paga por chip e fica sem dados se a operadora tiver uma falha."</span></p></blockquote>
+<blockquote><p><span class="ln">"Então: quem deve operar a rede que transporta dados de segurança? Pense em três perguntas. O que acontece com os sensores que precisam continuar lendo depois da entrega da obra, por exemplo, o recalque do vizinho nos meses seguintes? Existe rota alternativa se a rede principal cair? E quem é avisado quando um sensor para de transmitir? Não existe resposta única. Mas existe resposta errada: não ter pensado nisso antes de comprar os equipamentos."</span></p></blockquote>
+<h3>9. Laboratório: o sinal sai do 3º subsolo da Torre A? (16:00 – 17:50)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 14 — laboratório no simulador da obra Torre A, aberto na aba Rede LoRaWAN, com o ADR ligado e 35 dB de perdas no 3º subsolo.</span></p>
+<p><span class="ln rotulo">Na tela (passo a passo do que clicar, na ordem):</span></p>
+<ol start="1"><li>O simulador abre reiniciado na aba "Rede LoRaWAN", parado em "07:00". Apontar os indicadores "Gateway GW-01" ("ligado"), "Saída para a internet" ("fibra"), "Pior margem" ("PZ-03 · 40,5 dB") e "Leituras na fila" (0) e, na tabela "Enlace de cada sensor", a linha do PZ-03: "55 m", "35 dB", "-82,5 dBm", "SF7", margem "40,5 dB", "62 ms" e "12,5 anos". Os "Controles" ficam abaixo da tabela: rolar o simulador até eles.</li><li>Na fala "Clico em Iniciar": clicar em "Iniciar", no topo (velocidade "1 s = 5 min"), para o relógio andar e as leituras saírem.</li><li>Na fala "arrasto as perdas do terceiro subsolo para 70": arrastar "Perdas extras no 3º subsolo (PZ-03)" de 35 até 70 dB. A linha do PZ-03 passa a "-117,5 dBm", "SF9", margem "11,5 dB", "206 ms" e "6,9 anos"; a nota abaixo dos controles diz "PZ-03 em SF9 com margem de 11,5 dB".</li><li>Na fala "Agora noventa": arrastar até 90 dB. O PZ-03 fica em "-137,5 dBm", "SF12" e margem "-0,5 dB" (linha vermelha), a nota passa a "PZ-03 fora do ar: recebe -137,5 dBm, abaixo da sensibilidade até do SF12" e, com o relógio andando, a coluna "Fila no nó" do PZ-03 e o indicador "Leituras na fila" sobem uma leitura a cada 3 s, mais ou menos.</li><li>Na fala "Volto para 35": arrastar de volta a 35 dB. A fila se descarrega e volta a 0; o PZ-03 volta a SF7 com 40,5 dB.</li><li>Na fala "Agora desligo o ADR": desmarcar "ADR (taxa adaptativa)". Todos os sensores vão para "SF12" e "1.483 ms"; o PZ-03 cai para "1,4 anos" de bateria (PO-01 e ACC-01, que falam a cada 5 min, para "0,5 anos"), e a nota avisa "Sem ADR, todos transmitem em SF12".</li><li>Na fala "Por fim, ligo o Gateway com 4G de reserva": marcar "Gateway com 4G de reserva". A tabela não muda e "Saída para a internet" continua "fibra". Clicar em "Pausar" antes de passar de slide.</li></ol>
+<p><span class="ln rotulo">Atenção: sem clicar em "Iniciar", a fila não cresce no passo 4, porque o relógio está parado. Ao sair e voltar ao slide, o simulador reinicia com ADR ligado e 35 dB.</span></p>
+<blockquote><p><span class="ln">"Agora o orçamento de enlace na Torre A, a obra do simulador da disciplina. Na aba Rede LoRaWAN, cada linha é um sensor, com a distância ao gateway GW-01, no topo da grua, as perdas, a potência recebida, o SF, a margem, o tempo no ar e a bateria estimada. O caso difícil é o PZ-03, o piezômetro do terceiro subsolo. Ele está a só cinquenta e cinco metros da grua, mas com trinta e cinco decibéis de lajes e paredes no caminho. Mesmo assim, recebe menos 82,5 dBm e fecha em SF7 com 40,5 decibéis de margem. Distância curta perdoa muito."</span></p></blockquote>
+<blockquote><p><span class="ln">"Clico em Iniciar e arrasto as perdas do terceiro subsolo para 70 decibéis. Olha o ADR trabalhando: ele sobe o PZ-03 para SF9, com 11,5 de margem, e a bateria estimada cai de 12,5 para 6,9 anos. Agora noventa: menos 137,5 dBm, abaixo da sensibilidade até do SF12. O enlace não fecha, e a fila no nó começa a crescer: o nó guarda as leituras e espera. Volto para 35, e a fila é entregue na hora."</span></p></blockquote>
+<blockquote><p><span class="ln">"Agora desligo o ADR. Todos os sensores vão para SF12: um segundo e meio no ar por mensagem, e a bateria do PZ-03 cai de 12,5 para 1,4 ano. Margem sobrando, energia jogada fora. Por fim, ligo o Gateway com 4G de reserva. Nada muda na tabela, e é isso mesmo: a reserva só trabalha quando a fibra cai, como no cenário da Aula 10. Margem de dez decibéis, o menor SF que fecha o enlace e uma rota alternativa: é assim que se projeta a rede da obra."</span></p></blockquote>
+<h3>10. Atividade, pontos-chave e encerramento (17:50 – 19:30)</h3>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 15 — atividade prática.</span></p>
+<blockquote><p><span class="ln">"Agora é a sua vez. Pegue a obra do nosso exemplo, com piezômetros no terceiro subsolo, inclinômetros atrás da cortina, sensor de poeira na divisa e câmeras na grua. Escolha a rede de cada grupo de sensores e justifique por alcance, taxa, consumo, custo e cobertura. Desenhe a planta com a posição do gateway. Faça o orçamento de enlace do sensor mais desfavorável. E defina o que acontece com os dados se a conexão cair por doze horas."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 16 — pontos-chave.</span></p>
+<blockquote><p><span class="ln">"Vamos amarrar. Primeiro: a rede se escolhe pelo compromisso entre alcance, taxa e consumo, somado a custo, cobertura, latência e quem opera. Segundo: o orçamento de enlace compara a potência recebida com a sensibilidade; queira dez decibéis de margem ou mais. Terceiro: na LoRaWAN, SF maior dá alcance ao custo de tempo no ar e energia; NB-IoT e LTE-M são os celulares de baixa potência, com cobertura a confirmar. Quarto: toda rede falha, então o nó armazena e reenvia, e sensor crítico merece rota alternativa."</span></p></blockquote>
+<p><span class="ln cena"><strong>[TELA]</strong> Slide 17 — encerramento e gancho para a Aula 12.</span></p>
+<blockquote><p><span class="ln">"Hoje o dado saiu do subsolo e atravessou a cidade. Mas, quando ele chega do outro lado, quem recebe? Como mensagens de sessenta sensores, de fornecedores diferentes, chegam em ordem, sem se perder, e onde elas são guardadas para virar gráfico e alerta? Na próxima aula, você vai conhecer um carteiro chamado MQTT, o Node-RED e os bancos de séries temporais. Obrigado pela companhia, e te espero na Aula 12!"</span></p></blockquote>
+  <div class="rodape"><a href="../../unidade_3/roteiros/aula10.html">← Aula 10</a><a href="../../unidade_3/roteiros/aula12.html">Aula 12 →</a></div>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, chave = 'roteiro-fs';
+  var fs = parseFloat(localStorage.getItem(chave)) || 1.12;
+  function aplica() { raiz.style.setProperty('--fs', fs + 'rem'); localStorage.setItem(chave, fs); }
+  aplica();
+  document.getElementById('menor').onclick = function () { fs = Math.max(0.8, fs - 0.1); aplica(); };
+  document.getElementById('maior').onclick = function () { fs = Math.min(2.6, fs + 0.1); aplica(); };
+  document.addEventListener('keydown', function (e) {
+    var alvo = e.key === 'ArrowLeft' ? 'ant' : e.key === 'ArrowRight' ? 'prox' : null;
+    var a = alvo && document.getElementById(alvo);
+    if (a && a.getAttribute('href')) location.href = a.href;
+  });
+})();
+</script>
+</body>
+</html>

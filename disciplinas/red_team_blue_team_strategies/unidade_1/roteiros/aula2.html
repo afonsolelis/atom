@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Aula 2 · Red Team &amp; Blue Team Strategies</title>
+<style>
+:root { --azul:#002057; --azul-medio:#1F44A8; --amarelo:#F0CE29; --texto:#1A1A1A; --mute:#5A6175; --fundo:#F2F4F8; --fs:1.12rem; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.65; }
+.barra { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.6rem max(4vw,1rem); background:var(--azul); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.barra .onde { margin-right:auto; font-weight:700; font-size:.95rem; }
+.barra a, .barra button { font:inherit; font-size:.85rem; font-weight:700; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:.4rem .75rem; text-decoration:none; cursor:pointer; }
+.barra a:hover, .barra button:hover, .barra a:focus-visible, .barra button:focus-visible { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); outline:none; }
+.barra a.slides { background:var(--amarelo); color:var(--azul); border-color:var(--amarelo); }
+.barra .off { opacity:.35; pointer-events:none; }
+main { max-width:920px; margin:0 auto; padding:2rem max(4vw,1rem) 4rem; font-size:var(--fs); }
+.sobre { color:var(--mute); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+h1 { color:var(--azul); font-size:1.9em; line-height:1.2; margin:.3rem 0 .4rem; }
+.unid { color:var(--mute); margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:3px solid var(--amarelo); font-size:.95em; }
+h3 { color:var(--azul); font-size:1.2em; margin:2.2rem 0 .8rem; padding-top:1rem; border-top:1px solid #D5DAE6; }
+h4 { color:var(--azul-medio); margin:1.4rem 0 .5rem; }
+p { margin:.9rem 0; }
+.ln { display:block; margin:.35rem 0; }
+p > .ln:first-child > strong:first-child { color:var(--azul); }
+.cena { color:var(--mute); font-size:.92em; }
+.rotulo { color:#3A4256; }
+.fala, blockquote { background:#fff; border-left:5px solid var(--amarelo); border-radius:0 10px 10px 0; padding:.8rem 1.1rem; box-shadow:0 1px 3px rgba(0,32,87,.08); }
+.fala { margin:.6rem 0; }
+blockquote { margin:1rem 0; }
+blockquote p { margin:.2rem 0; }
+blockquote .ln { margin:0; }
+ol { margin:.4rem 0 .8rem; padding-left:1.6rem; color:#3A4256; font-size:.95em; }
+li { margin:.25rem 0; }
+code { font-family:Consolas,'Cascadia Mono',monospace; font-size:.92em; background:#E6EAF3; padding:.08em .35em; border-radius:4px; }
+hr { border:0; border-top:1px solid #D5DAE6; margin:2rem 0; }
+.rodape { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:3px solid var(--amarelo); }
+.rodape a { color:var(--azul-medio); font-weight:700; text-decoration:none; }
+.rodape a:hover { text-decoration:underline; }
+@media print { .barra, .rodape { display:none; } body { background:#fff; } main { max-width:none; padding:0; font-size:11pt; } .fala, blockquote { box-shadow:none; border:1px solid #ccc; border-left:4px solid #999; } }
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Navegação do roteiro">
+  <span class="onde">Roteiro · Aula 2</span>
+  <a href="../../index.html">☰ Aulas</a>
+  <a class="slides" href="../slides/aula2.html">Slides</a>
+  <a id="ant" href="../../unidade_1/roteiros/aula1.html">← Anterior</a>
+  <a id="prox" href="../../unidade_1/roteiros/aula3.html">Próximo →</a>
+  <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+  <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+</nav>
+<main>
+  <p class="sobre">Red Team &amp; Blue Team Strategies · Roteiro da Videoaula 2</p>
+  <h1>Quem assina antes de o Red Team atacar?</h1>
+  <p class="unid">Unidade 1 — Planejamento de Operações e Emulação de Adversário</p>
+<p><span class="ln">Duração-alvo: 15 a 20 minutos. Deck: unidade_1/slides/aula2.html (20 slides).</span></p>
+<p><span class="ln"><strong>Slides 1 e 2 — Capa e sumário (0:00–0:40)</strong></span>
+<span class="ln fala">Fala: "Olá! Na aula passada, vimos os quatro papéis de um exercício: Red, Blue, White e Purple Team. Hoje vamos tratar do que vem antes de qualquer ação técnica: a autorização, as regras de engajamento, o escopo e os cuidados legais. A aula tem cinco laboratórios, e em todos eles a pergunta é a mesma: o que precisa estar escrito antes de o Red Team começar?"</span>
+<span class="ln cena">[Tela: deck aberto no slide 1; avançar até o sumário]</span></p>
+<p><span class="ln"><strong>Slide 3 — O problema de hoje na Rede Tatame (0:40–2:00)</strong></span>
+<span class="ln fala">Fala: "Bruno Sato, líder do Red Team interno da Rede Tatame, tem uma operação marcada para 16 de novembro. O objetivo é chegar às exportações de fichas de alunos no servidor de arquivos, o SRV-ARQ-01. Mas, da diretoria, chegou só um <em>e-mail</em>: 'pentest completo, sem mexer nos dados'. A lista de alvos sugeridos inclui a rede de pagamentos e o parceiro PagaFácil. Ninguém definiu janela, quem pode parar o teste nem como o SOC vai separar o exercício de um ataque de verdade. Por isso a pergunta desta aula, em amarelo no slide: o que precisa estar escrito e assinado antes de o Red Team tocar no primeiro sistema da Rede Tatame? Guarde os quatro nomes de baixo: Bruno, do Red Team; Marina Prado, a CISO, que lidera o White Team; Caio Mendes, administrador de TI, que será o <em>trusted agent</em>; e Luiza Ferraz, do SOC, que não vai saber do exercício."</span>
+<span class="ln fala">Fala (apontando o mapa): "No mapa da plataforma, o alvo da operação está em vermelho. Em destaque também aparecem o que não pode ser tocado sem estar escrito: pagamentos, a homologação e os serviços de terceiros."</span>
+<span class="ln cena">[Take de apoio: reunião com uma pessoa revisando documentos sobre a mesa — Envato]</span></p>
+<p><span class="ln"><strong>Slide 4 — O que separa um teste de um crime (2:00–3:00)</strong></span>
+<span class="ln fala">Fala: "Do ponto de vista técnico, muitas ações de um Red Team são iguais às de um criminoso. A diferença está na autorização. A Lei nº 12.737, de 2012, incluiu no Código Penal o artigo 154-A, que tipifica a invasão de dispositivo informático alheio, e a Lei nº 14.155, de 2021, agravou as penas. O que afasta o crime é a autorização expressa de quem tem poder sobre o dispositivo e os dados. Daí saem três consequências. Primeira: quem assina precisa ter autoridade real; um gerente de TI não autoriza o teste do sistema de um parceiro. Segunda: serviços de terceiros, como o PagaFácil ou a página de status, ficam fora, a menos que o próprio terceiro autorize. Terceira: o que não foi previsto não foi autorizado."</span>
+<span class="ln cena">[Take de apoio: pessoa assinando um documento ao lado de um <em>notebook</em> — Envato]</span></p>
+<p><span class="ln"><strong>Slide 5 — A LGPD continua valendo durante o exercício (3:00–3:50)</strong></span>
+<span class="ln fala">Fala: "A autorização para testar não suspende a LGPD. Fichas, atestados e biometria facial são dados pessoais, alguns sensíveis e de crianças, porque cerca de 30% dos alunos são menores. Então as regras do exercício precisam prever três coisas: minimização, ou seja, coletar só a evidência necessária, como a contagem de registros acessíveis, nunca uma cópia da base; segurança das evidências, como pede o artigo 46; e o descarte ao final, com prazo. E, se o teste revelar um vazamento real, a empresa avalia a comunicação à ANPD e aos titulares, pelo artigo 48."</span></p>
+<p><span class="ln"><strong>Slide 6 — Varredura, pentest e Red Team (3:50–4:50)</strong></span>
+<span class="ln fala">Fala: "As regras dependem do tipo de avaliação. A varredura de vulnerabilidades pergunta quais falhas conhecidas existem; tem escopo amplo, nenhuma furtividade, e o Blue Team sabe. O <em>pentest</em> pergunta o que pode ser explorado num alvo delimitado, e o Blue Team normalmente também sabe. A operação de Red Team pergunta se a organização detecta e responde, persegue um objetivo e é furtiva: normalmente só o White Team sabe. Repare também no nível de informação: caixa-preta, só o nome da empresa; caixa-cinza, informações parciais, como uma conta de colaborador; caixa-branca, diagramas, código e configurações. A operação de novembro será em caixa-cinza."</span></p>
+<p><span class="ln"><strong>Slide 7 — Visualização 3D: a pirâmide das avaliações (4:50–5:50)</strong></span>
+<span class="ln rotulo">Objetivo: ver por que o tipo de avaliação muda o que a autorização precisa dizer.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Arrastar a cena para girar a pirâmide.</li><li>Clicar em "Varredura", no canto da cena, e ler a legenda.</li><li>Clicar em "Pentest" e depois em "Red Team".</li><li>Clicar em "Pirâmide inteira".</li></ol>
+<p><span class="ln fala">Fala: "Cada andar é um tipo de avaliação. Quando clico em Varredura, o andar se destaca e a legenda mostra a pergunta, o escopo e quem é avisado. Subindo para <em>Pentest</em>, a autorização passa a listar técnicas permitidas e proibidas. No topo, Red Team: furtividade alta, e só o White Team sabe. Veja o rótulo à esquerda, 'menos gente sabe do teste'. Quanto menos o Blue Team sabe, mais o documento precisa prever: critérios de parada, contatos 24 horas e <em>deconfliction</em>."</span>
+<span class="ln rotulo">Atenção: a cena gira sozinha devagar; clique nos botões antes de arrastar para a legenda acompanhar a fala.</span>
+<span class="ln rotulo">Conclusão: "A operação de novembro está no topo da pirâmide, e é por isso que ela pede as regras mais completas."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 7]</span></p>
+<p><span class="ln"><strong>Slide 8 — Os dez itens que traduzem a autorização em limites (5:50–7:00)</strong></span>
+<span class="ln fala">Fala: "As regras de engajamento, ou RoE, de <em>Rules of Engagement</em>, transformam a autorização em limites operacionais. Metodologias como o NIST SP 800-115 e o PTES colocam essa etapa, o pré-engajamento, antes de qualquer ação técnica. São dez itens: o objetivo; o escopo, com os excluídos por escrito; o modelo de caixa e as contas de teste; as janelas de execução; as técnicas permitidas e proibidas; o tratamento de dados sensíveis; os critérios de parada e a palavra de parada; o White Team, os <em>trusted agents</em> e os contatos 24 horas; a <em>deconfliction</em> e o registro de ações do operador; e, por fim, a forma e o prazo do relatório e da destruição das evidências. Vamos conferir esses dez itens em código daqui a pouco."</span>
+<span class="ln cena">[Take de apoio: prancheta com uma lista de verificação sendo preenchida — Envato]</span></p>
+<p><span class="ln"><strong>Slide 9 — A carta que o operador leva consigo (7:00–7:40)</strong></span>
+<span class="ln fala">Fala: "A carta de autorização é o documento curto que o operador apresenta se alguém perguntar o que ele está fazendo. Ela identifica quem autoriza e com que autoridade, que na Rede Tatame é a CISO Marina Prado, a equipe, o escopo resumido, o período, os contatos de verificação e o número do chamado de aprovação, o APR-2291. Como ela protege o Red Team e a empresa, a integridade importa. Guarda-se a versão assinada, com o <em>hash</em> SHA-256 registrado no chamado. Uma cópia alterada depois da assinatura não autoriza nada. Vamos verificar isso no terminal."</span></p>
+<p><span class="ln"><strong>Slide 10 — Laboratório: a carta de autorização é a versão assinada? (7:40–9:20)</strong></span>
+<span class="ln rotulo">Objetivo: confirmar que a carta que Bruno Sato leva é a versão assinada por Marina Prado.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Clicar em "Próximo comando": <code>ls -l autorizacao/</code>.</li><li>Clicar em "Próximo comando": <code>cat autorizacao/APR-2291.sha256</code>.</li><li>Clicar em "Próximo comando": <code>sha256sum -c APR-2291.sha256</code>, executado dentro da pasta.</li><li>Clicar em "Próximo comando": <code>gpg --verify</code> com a assinatura <code>.asc</code>.</li><li>Clicar em "Próximo comando": <code>sha256sum</code> da cópia que chegou por <em>e-mail</em>.</li></ol>
+<p><span class="ln fala">Fala (ls): "Estamos no notebook do Red Team, o NB-RED-002. A pasta tem quatro arquivos: o APR-2291.sha256, que é o <em>hash</em> registrado no chamado; a carta em PDF; a assinatura destacada, terminada em .asc; e uma cópia que chegou por <em>e-mail</em> às 9h40. Repare no tamanho: a cópia tem 201.377 <em>bytes</em>, 33 a mais que a original."</span>
+<span class="ln fala">Fala (cat e sha256sum -c): "O <em>hash</em> é uma impressão digital do arquivo: qualquer mudança de um único <em>byte</em> gera outro valor. O cat mostra o valor registrado por Marina, seguido do nome do arquivo. O sha256sum com a opção -c recalcula o <em>hash</em> da carta e compara com esse registro. A palavra OK, em verde, quer dizer que nenhum <em>byte</em> mudou desde a aprovação."</span>
+<span class="ln fala">Fala (gpg): "O <em>hash</em> prova que o arquivo é o mesmo; a assinatura digital prova quem aprovou. O gpg --verify mostra a data da assinatura, 12 de novembro às 18h02, a chave usada e, na linha verde, 'Good signature' de Marina Prado."</span>
+<span class="ln fala">Fala (cópia): "Agora a cópia do <em>e-mail</em>. O <em>hash</em> começa com 595a7e, totalmente diferente do registrado, que começa com 0a4a81. Alguém mudou o documento. Essa versão não vale como autorização, e Bruno avisa Marina sobre a divergência."</span>
+<span class="ln rotulo">Atenção: os <em>hashes</em> e a chave são ilustrativos, gerados para o laboratório; o comportamento dos comandos é o real.</span>
+<span class="ln rotulo">Conclusão: "Só a versão assinada, com o <em>hash</em> conferido no chamado, autoriza o exercício."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 10]</span></p>
+<p><span class="ln"><strong>Slide 11 — Laboratório: <em>deconfliction</em> passo a passo (9:20–11:30)</strong></span>
+<span class="ln rotulo">Objetivo: ver como a equipe separa o exercício de um incidente real durante a operação.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Ler o primeiro passo, "Quem participa".</li><li>Clicar em "▶ Avançar" para "10h20 · A ação e o registro".</li><li>Avançar para "10h24 · O alerta chega" e "10h26 · O trusted agent confere".</li><li>Avançar para "Desfecho A · Bate" e "Desfecho B · Não bate".</li><li>Avançar para "Palavra de parada" e "Retomada".</li></ol>
+<p><span class="ln fala">Fala: "Em uma operação de Red Team, o Blue Team normalmente não sabe do teste. Então, como evitar que um alerta do exercício seja tratado como ataque, ou pior, que um ataque real seja ignorado porque 'deve ser o Red Team'? Às 10h20, Bruno enumera compartilhamentos no SRV-ARQ-01 a partir do NB-RED-002 e anota no registro de ações o quê, de onde e quando. Às 10h24, o EDR gera um alerta, e Luiza Ferraz escala o caso como faria com qualquer incidente. Ela não pode ser avisada, porque é a resposta dela que está sendo medida. Às 10h26, Caio Mendes, o <em>trusted agent</em>, compara com o registro: mesma origem, mesmo horário, mesma técnica."</span>
+<span class="ln fala">Fala (desfechos): "No desfecho A, tudo bate. O exercício segue e o alerta conta como detecção, com MTTD de 4 minutos. No desfecho B, às 10h41, aparece um login no SRV-ERP-01 com uma conta que não está no registro, vinda de outra origem. Pode ser um ataque real acontecendo em paralelo. Esse é um critério de parada da RoE: Marina Prado diz a palavra de parada, QUIMONO, Bruno interrompe todas as ações na hora, anota o horário e preserva o registro, e o SOC trata o caso como incidente real. O exercício só volta quando o White Team decide."</span>
+<span class="ln rotulo">Atenção: o botão "⏯ Auto" avança sozinho; na gravação, prefira "▶ Avançar" para controlar o ritmo da fala.</span>
+<span class="ln rotulo">Conclusão: "Sem o registro de ações do operador, ninguém consegue separar o exercício de um ataque verdadeiro."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 11]</span></p>
+<p><span class="ln"><strong>Slide 12 — Antes do código: onde achar e como instalar (11:30–12:00)</strong></span>
+<span class="ln fala">Fala: "Antes de rodar o código, veja o que os laboratórios usam e de onde vem cada coisa: o Kali Linux, numa máquina virtual, que vamos instalar no próximo slide; o Visual Studio Code e o Python 3.12, baixados dos <em>sites</em> oficiais; a extensão Python, da Microsoft; e o pacote PyYAML, que lê o arquivo de regras. Antes de instalar, busque o nome no PyPI, o índice oficial de pacotes Python, e confira letra por letra. Nome quase igual ao verdadeiro é um golpe conhecido, o <em>typosquatting</em>. Os outros módulos, ipaddress, sys e datetime, já vêm com o Python."</span></p>
+<p><span class="ln"><strong>Slide 13 — Laboratório: instalar e preparar o Kali Linux (12:00–13:30)</strong></span>
+<span class="ln rotulo">Objetivo: mostrar como se instala, confere e prepara a máquina virtual com Kali Linux que os laboratórios de Red Team usam a partir desta aula.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Clicar em "▶ Próximo comando": o <code>wget</code> baixa a imagem do Kali para VirtualBox.</li><li>"▶ Próximo comando": <code>sha256sum</code> da imagem. Apontar a linha verde.</li><li>"▶ Próximo comando": <code>7z x</code>, <code>VBoxManage registervm</code> e <code>VBoxManage startvm</code>. Esperar o <em>login</em> <code>kali</code> e a mensagem dos desenvolvedores; apontar que o título da janela e o <em>prompt</em> mudaram para <code>kali㉿kali</code>.</li><li>"▶ Próximo comando": <code>passwd</code>.</li><li>"▶ Próximo comando": <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code>.</li><li>"▶ Próximo comando": as versões do Nmap, do Metasploit e do Wireshark.</li><li>"▶ Próximo comando": <code>hostnamectl</code> e <code>mkdir</code>. Apontar o <em>prompt</em> final, <code>kali㉿lab-tatame</code>.</li></ol>
+<p><span class="ln fala">Fala (comandos 1 a 3): "A partir de hoje, os laboratórios de Red Team rodam no Kali Linux, a distribuição que já traz as ferramentas da disciplina. Você vai precisar dele instalado, numa máquina virtual, nunca direto no computador do trabalho. Eu baixo a imagem pronta para VirtualBox do <em>site</em> oficial, kali.org. Antes de abrir, confiro o <em>hash</em>, exatamente como fizemos com a carta de autorização: se não bater com o publicado no <em>site</em>, o arquivo não é o original. Depois descompacto, registro a máquina no VirtualBox e ligo. Repare que o terminal mudou: agora estou dentro do Kali."</span>
+<span class="ln fala">Fala (comandos 4 a 7): "O usuário e a senha de fábrica são kali e kali, e isso está na documentação. Então a primeira coisa é trocar a senha. A segunda é atualizar: o Kali recebe versões novas o tempo todo. Confiro as três ferramentas da ementa, o Nmap, o Metasploit e o Wireshark, que já vêm instaladas. Por fim, dou à máquina o nome lab-tatame e crio a pasta do exercício. É esse terminal que você vai ver nas próximas aulas."</span>
+<span class="ln rotulo">Atenção: a sessão é simulada e o número da versão é ilustrativo; no <em>site</em> aparece sempre a versão atual. A máquina virtual só deve ser usada contra alvos autorizados, como manda a RoE desta aula.</span>
+<span class="ln rotulo">Conclusão: "Até ferramenta de ataque se baixa da fonte oficial, se confere e se mantém atualizada."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 13]</span></p>
+<p><span class="ln"><strong>Slide 14 — Laboratório: a RoE conferida antes do primeiro pacote (13:30–16:15)</strong></span>
+<span class="ln rotulo">Objetivo: conferir, antes de qualquer ação, se a RoE tem os dez itens, se o horário está na janela e quais alvos estão no escopo.</span>
+<span class="ln">Tela cheia: o VS Code ocupa o slide inteiro, sem cabeçalho nem painel lateral. O roteiro do laboratório (Objetivo, Faça, Observe e Conclusão) abre e fecha com a tecla G ou com o botão "☰ Roteiro", na barra de status do VS Code. Deixe-o fechado durante a gravação.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Com o validar_roe.py aberto, esperar a digitação automática terminar.</li><li>Clicar em "Preparar o ambiente", o botão azul acima do terminal, e esperar ele mudar para "Ambiente pronto". O editor passa a mostrar o requirements.txt.</li><li>Clicar em roe_rascunho.yaml, no explorador, e depois em roe_tatame.yaml e em alvos.txt.</li><li>Voltar ao validar_roe.py.</li><li>Clicar em "Rascunho da diretoria" e ler a saída.</li><li>Clicar em "Versão final às 10h15".</li><li>Clicar em "Versão final às 21h40".</li></ol>
+<p><span class="ln fala">Fala (ambiente): "O VS Code agora ocupa a tela inteira, como no meu computador. Clico em 'Preparar o ambiente'. O primeiro comando confere a versão do Python; o segundo cria o ambiente virtual, a pasta .venv, e o terceiro o ativa, repare no .venv no início da linha. O pip install -r requirements.txt lê o arquivo aberto no editor e baixa o PyYAML na versão fixada, a 6.0.3. A linha verde confirma a instalação, e o pip list mostra o que ficou no ambiente."</span>
+<span class="ln fala">Fala (arquivos YAML): "O rascunho é o que chegou da diretoria: objetivo 'pentest completo', escopo só com a sede e nada sobre parada, White Team ou <em>deconfliction</em>. A versão final, roe_tatame.yaml, tem os dez itens. As linhas destacadas são as que faltavam: a parada, com os critérios e a palavra QUIMONO; o White Team, com Marina Prado, o <em>trusted agent</em> Caio Mendes e os contatos 24 horas; e a <em>deconfliction</em>, com o registro de ações e a estação NB-RED-002 como única origem. No alvos.txt estão os sete endereços sugeridos."</span>
+<span class="ln fala">Fala (validar_roe.py): "O script tem três partes. A lista ITENS, no topo, são os dez itens da RoE. A linha destacada com if faltam é a que decide se o teste pode começar: se faltar qualquer item, o programa para ali. Depois, a função dias_uteis percorre a janela, pula fins de semana e o feriado, e o script calcula as horas. A linha na_janela confere se o momento informado é um dia útil dentro do horário. Por último, a função no_escopo recusa primeiro os excluídos, IPs da rede PCI ou domínios de terceiros, e só depois aceita o que está nas redes e no domínio autorizados."</span>
+<span class="ln fala">Fala (saídas): "No rascunho, aparecem três X vermelhos: parada, white_team e <em>deconfliction</em>. 'Faltam 3 de 10 itens. Nada começa.' Na versão final às 10h15, todos os itens passam. A linha amarela mostra a janela: 9 dias úteis vezes 11 horas, 99 horas; com 80 horas planejadas, sobra uma folga de 19 horas, 19%. Depois vêm os alvos: os dois servidores da sede e o portal gestao estão dentro; a rede PCI, a API da PagaFácil, a página de status e o promo-hml, que é da agência, ficam bloqueados. São 4 de 7, 57%. Às 21h40, o script para logo depois da janela: 'fora da janela, pare e registre'."</span>
+<span class="ln rotulo">Atenção: os números da saída são os mesmos do exemplo numérico do texto base; a data 2026-11-18 é uma quarta-feira dentro da janela.</span>
+<span class="ln rotulo">Conclusão: "A RoE deixa de ser só um documento e vira uma verificação que roda antes de cada sessão do Red Team."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 14]</span></p>
+<p><span class="ln"><strong>Slide 15 — Laboratório: o escopo e os alertas na plataforma (16:15–18:00)</strong></span>
+<span class="ln rotulo">Objetivo: ver o escopo na superfície exposta da Rede Tatame e praticar a <em>deconfliction</em> com alertas da plataforma.</span>
+<span class="ln rotulo">Na tela:</span></p>
+<ol start="1"><li>Na aba "8 Superfície", deixar marcada a opção "ordenar por risco".</li><li>Localizar as linhas <code>hml-gestao.tatame.com.br</code> e <code>promo-hml.tatame.com.br</code>, com "não" na coluna inventário.</li><li>Ir à aba "6 Cenários" e clicar em "Iniciar cenário" no card "Reconhecimento externo". Manter a velocidade padrão, "1 s = 15 s".</li><li>Acompanhar a linha do tempo até o passo da varredura contra 203.0.113.0/24 ficar detectado.</li><li>Ir à aba "7 SOC" e clicar em "Investigar" em cada alerta: o R4 da varredura, o R11 do svc-backup e, perto de 1 minuto e 40 segundos depois do início, o R4 do monitor de disponibilidade.</li></ol>
+<p><span class="ln fala">Fala (superfície): "A aba Superfície lista os ativos expostos da Rede Tatame, com o risco calculado. Duas linhas estão sem inventário. O hml-gestao é uma homologação esquecida da própria Rede Tatame, e por isso pode entrar no escopo se a RoE disser. O promo-hml está hospedado pela agência: aparece no levantamento, mas fica fora do escopo, como diz a nota abaixo da tabela."</span>
+<span class="ln fala">Fala (cenário e SOC): "No cenário de reconhecimento, a primeira consulta a certificados públicos passa sem alerta, porque a fonte está desligada. A varredura da borda dispara a regra R4. Esse alerta bate com o registro do operador: é o exercício. Mas o SOC também recebe outros dois. O R11 mostra um login sem MFA da conta svc-backup, e o R4 seguinte vem do monitor de disponibilidade contratado, o status.tatame.com.br. Nenhum dos dois está no registro do Red Team. Ao clicar em Investigar, a plataforma mostra que são comportamentos conhecidos e documentados, então o SOC marca como falso positivo e o exercício segue. Se não houvesse essa explicação, seria o caso de acionar a parada."</span>
+<span class="ln rotulo">Atenção: os alertas da R11 e do monitor aparecem em momentos diferentes da simulação; se quiser gravar de novo, use "Reiniciar" no topo e inicie o cenário outra vez.</span>
+<span class="ln rotulo">Conclusão: "O alerta que não bate com o registro do operador é tratado pelo SOC como qualquer outro, até que se prove o contrário."</span>
+<span class="ln cena">[Tela: gravação do laboratório do slide 15]</span></p>
+<p><span class="ln"><strong>Slide 16 — A janela e o escopo em números (18:00–18:40)</strong></span>
+<span class="ln fala">Fala: "Vamos fechar as contas que o script fez. De 16 a 27 de novembro de 2026 são 10 dias úteis, mas 20 de novembro, Dia Nacional de Zumbi e da Consciência Negra, é feriado nacional. Restam 9 dias, vezes 11 horas, das 9h às 20h: 99 horas de janela. Com 80 horas planejadas, sobram 19 horas, cerca de 19%, para as pausas de <em>deconfliction</em>. E, dos 7 alvos sugeridos, 3 estavam no escopo e 4 foram bloqueados, 57%, entre eles a rede PCI e o parceiro de pagamentos."</span></p>
+<p><span class="ln"><strong>Slide 17 — De volta ao problema (18:40–19:20)</strong></span>
+<span class="ln fala">Fala: "Voltemos a Bruno Sato. Agora ele pode começar. Tem a carta assinada por Marina Prado, com o <em>hash</em> conferido no chamado APR-2291. Tem escopo e janela por escrito, com as exclusões. Tem quem controla o exercício: o White Team, o <em>trusted agent</em> e a palavra de parada. E tem as regras para os dados, pela LGPD, e o registro de ações para a <em>deconfliction</em>. Então, respondendo à pergunta da aula: antes do primeiro sistema, precisam estar escritas e assinadas a autorização de quem tem autoridade e as regras de engajamento completas."</span></p>
+<p><span class="ln"><strong>Slides 18 e 19 — Pontos-chave e referências (19:20–19:45)</strong></span>
+<span class="ln fala">Fala: "Para levar desta aula: sem autorização expressa de quem tem autoridade, o teste pode configurar o crime do artigo 154-A; a RoE define objetivo, escopo e exclusões, janelas, técnicas proibidas, dados sensíveis, parada, White Team e contatos; a carta precisa ser a versão assinada, com integridade verificável; e a <em>deconfliction</em> separa o exercício de um incidente real, com a LGPD valendo o tempo todo. As referências estão no slide e no material da unidade."</span></p>
+<p><span class="ln"><strong>Slide 20 — Encerramento (19:45–20:00)</strong></span>
+<span class="ln fala">Fala: "Agora você sabe o que precisa estar no papel antes de uma operação de Red Team. Na próxima aula, vamos descrever o próprio ataque com precisão, usando o MITRE ATT&amp;CK, suas táticas e técnicas, e montar um plano de emulação de adversário. Até lá!"</span>
+<span class="ln cena">[Tela: deck no slide de encerramento]</span></p>
+  <div class="rodape"><a href="../../unidade_1/roteiros/aula1.html">← Aula 1</a><a href="../../unidade_1/roteiros/aula3.html">Aula 3 →</a></div>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, chave = 'roteiro-fs';
+  var fs = parseFloat(localStorage.getItem(chave)) || 1.12;
+  function aplica() { raiz.style.setProperty('--fs', fs + 'rem'); localStorage.setItem(chave, fs); }
+  aplica();
+  document.getElementById('menor').onclick = function () { fs = Math.max(0.8, fs - 0.1); aplica(); };
+  document.getElementById('maior').onclick = function () { fs = Math.min(2.6, fs + 0.1); aplica(); };
+  document.addEventListener('keydown', function (e) {
+    var alvo = e.key === 'ArrowLeft' ? 'ant' : e.key === 'ArrowRight' ? 'prox' : null;
+    var a = alvo && document.getElementById(alvo);
+    if (a && a.getAttribute('href')) location.href = a.href;
+  });
+})();
+</script>
+</body>
+</html>
