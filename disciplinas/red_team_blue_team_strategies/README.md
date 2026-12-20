@@ -191,6 +191,8 @@ Cada aula segue o mesmo arco didático:
 
 Os roteiros das videoaulas (`unidade_N.md`) seguem o deck slide a slide, com duração-alvo de 15 a 20 minutos. Cada laboratório traz Objetivo, os passos "Na tela", a fala que explica como ler o resultado, Atenção e Conclusão.
 
+**Revisão de 20/12/2026 (Aulas 6 a 16):** as falas foram reescritas para aluno iniciante, com toda sigla destrinchada na primeira vez em que aparece, e a duração-alvo dessas aulas passou a ser de 20 a 30 minutos, sem número redondo. Os roteiros consolidados (`unidade_N_roteiro.md`) e as páginas `unidade_N/roteiros/aulaK.html` foram regenerados a partir do `unidade_N.md`; os DOCX e as cópias do Drive ainda não refletem essa revisão.
+
 O layout foi desenhado para 1280x720. Em telas maiores, o `deck.js` aumenta a fonte-base na mesma proporção, e os componentes medidos em px (VS Code, terminal, SIEM, navegador) recebem `zoom`. Nos slides de laboratório, a barra de navegação some depois de 2,5 s sem movimento do mouse.
 
 `python scripts/auditar_layout.py [aulaN ...] [--size 1920x1080] [--shots pasta]` precisa do servidor local rodando. Ele passa por todos os slides, avança fluxos e terminais e acusa conteúdo fora do slide, texto cortado, elementos ou rótulos SVG sobrepostos e conteúdo sob a navegação.
