@@ -30,6 +30,19 @@ Falta:
 - História da obra: a tabela de voos mostra o volume escavado crescendo (38.100 → 46.900 m³) com Fundações 100% e Estrutura 50%. Não foi alterado: os 46.900 m³ estão nas falas das Aulas 8 e 14.
 - Nomes fora da especificação em visualizações de conceito (INC-01 e PZ-07 na Aula 12; tópico abreviado no slide 11 da Aula 16): decidir se viram I-2/PZ-01 ou se a especificação passa a admitir nomes ilustrativos.
 
+## Reescrita das falas em estilo oral (23/12/2026)
+
+- As falas das 16 videoaulas (`unidade_N/roteiros_15min.md`) e do vídeo introdutório (`unidade_1.md`) foram reescritas para gravação pelo professor: frases completas no lugar de tópicos com dois-pontos, sem travessão nem ponto e vírgula, menos perguntas retóricas, com o Humanizador do projeto `tese`. Slides, passos "Na tela", números e ordem didática não mudaram; só o trecho entre aspas das âncoras `Na fala "..."` acompanhou a fala nova.
+- Todas as aulas ficaram entre 18,0 e 19,9 min (140 palavras/min). `tools/validar.py 1`…`4`: sem erros. Cópias de gravação remontadas com `tools/montar_roteiros.py` e páginas HTML regeneradas.
+- Não alterado, para decidir na passagem do roteiro (a fala e a tela não batem no original):
+  - Aula 1, slide 8: o último clique deixa "Malha fechada", e o fim da fala descreve o tempo fixo (malha aberta).
+  - Aula 4, slide 11: o passo clica em "Frio (0 °C)" no início, e a fala cita antes a curva de 25 graus.
+  - Aula 7, slide 6: a fala diz "R vezes h" e a tela mostra "x · h / (H − h)".
+  - Aula 10, seções 4 a 6: ADC do ESP32 "preciso até uns 2,4 V", mas o degrau é calculado com 3,3 V.
+  - Aula 12: leitura de exemplo de 19/11/2026 no line protocol e payloads do simulador de 16/11/2026.
+  - Aula 8, slide 11: os rótulos da tela somam 101% (36% + 64% + 1%).
+- O `entrega_docx/` continua por regerar (o roteiro do vídeo introdutório mudou em `unidade_1.md`).
+
 ## Conferir antes de gravar
 
 - Os passos "Na tela" foram conferidos pelo código, não na tela. Na passagem do roteiro, abrir cada deck no Chrome e seguir o passo a passo (`python3 -m http.server 5601` nesta pasta e `http://127.0.0.1:5601/unidade_4/slides/aula13.html#17`, por exemplo). O Live Server na porta 5500 aponta para a pasta de Red Team, não para esta.

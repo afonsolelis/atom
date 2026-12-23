@@ -20,23 +20,23 @@ Ao final, você será capaz de planejar e executar o monitoramento de uma obra r
 
 **Abertura (0:00 – 0:20):**
 [TELA: Slide 1 — capa; Slide 2 — audiodescrição; Slide 3 — Sobre o professor]
-> "Olá! Eu sou o professor Afonso Brandão. Para quem usa audiodescrição: sou um homem de pele clara, com cabelos castanho-escuros curtos e barba cheia, também escura e bem aparada; tenho olhos castanhos e sobrancelhas grossas, e apareço em plano médio, de frente para a câmera. Seja muito bem-vindo(a) a Drones e Sensores IoT no Monitoramento de Obras."
+> "Olá! Eu sou o professor Afonso Brandão. Para quem usa audiodescrição, eu sou um homem de pele clara, com cabelos castanho-escuros curtos e barba cheia, também escura e bem aparada. Tenho olhos castanhos e sobrancelhas grossas, e apareço em plano médio, de frente para a câmera. Seja muito bem-vinda e muito bem-vindo à disciplina Drones e Sensores IoT no Monitoramento de Obras."
 
 **Conexão com o mercado (0:20 – 0:50):**
 [TELA: Slide 4 — sumário; Slide 5 — foto aérea do canteiro; Slide 6 — canteiro conectado em 3D]
-> "Toda obra tem a mesma pergunta diária: está tudo sob controle? O cronograma está em dia? O talude está se movendo? Quanto de terra já movimentamos? Hoje, um drone registra o canteiro inteiro em um voo, e sensores conversam com a nuvem dia e noite. Construtoras, concessionárias e empresas de instrumentação precisam de engenheiros que saibam usar esses dados para decidir."
+> "Quem trabalha em obra se pergunta todo dia se está tudo sob controle, ou seja, se o cronograma está em dia, se o talude está se movendo e quanto de terra já foi movimentado. Hoje um drone registra o canteiro inteiro em um voo, e os sensores mandam leituras para a nuvem dia e noite. Por isso construtoras, concessionárias e empresas de instrumentação precisam de engenheiros que saibam usar esses dados para decidir."
 
 **Conteúdo e diferencial (0:50 – 1:25):**
 [TELA: Slide 7 — o que vamos monitorar; Slide 8 — do diário de obra ao canteiro conectado; Slide 9 — gêmeo digital em 3D; Slide 10 — 16 videoaulas em 4 unidades]
-> "São quatro unidades. Primeiro, os fundamentos: indicadores de avanço da obra, tipos de drone e sensores, as regras de ANAC, DECEA e Anatel e o planejamento de um voo seguro. Depois, as imagens: fotogrametria, GNSS, ortomosaicos, nuvens de pontos e volumes. Em seguida, os sensores IoT e as redes que levam o dado do canteiro à nuvem. E, para fechar, painéis de alerta, integração com BIM, segurança do trabalho e proteção de dados."
+> "A disciplina tem quatro unidades. A primeira trata dos fundamentos, com os indicadores de avanço da obra, os tipos de drone e de sensores, as regras da ANAC, do DECEA e da Anatel e o planejamento de um voo seguro. A segunda é sobre as imagens, e nela entram fotogrametria, GNSS, ortomosaicos, nuvens de pontos e volumes. Na terceira a gente estuda os sensores IoT e as redes que levam o dado do canteiro até a nuvem. E a quarta fecha com painéis de alerta, integração com BIM, segurança do trabalho e proteção de dados."
 
 **Benefício para o aluno (1:25 – 1:45):**
 [TELA: Slide 11 — onde isso aparece na sua carreira; Slide 12 — como você será avaliado]
-> "Ao final, você consegue **planejar** o monitoramento, **interpretar** os dados com senso crítico e **decidir** com base neles. Nas avaliações, a pergunta será sempre a mesma: o que o engenheiro deve fazer com esse dado?"
+> "Ao final, você consegue planejar o monitoramento de uma obra, interpretar os dados com senso crítico e decidir com base neles. Nas avaliações eu vou perguntar sempre a mesma coisa: o que o engenheiro deve fazer com esse dado?"
 
 **Encerramento (1:45 – 2:00):**
 [TELA: Slide 13 — encerramento]
-> "Bora começar? A obra do futuro já está conectada e precisa de engenheiros que saibam ler o que ela está dizendo. Te espero na Aula 1!"
+> "A obra conectada já existe e precisa de engenheiros que saibam ler o que ela está dizendo. Eu te espero na Aula 1!"
 
 ---
 
