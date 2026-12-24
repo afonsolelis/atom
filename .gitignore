@@ -22,3 +22,8 @@ Thumbs.db
 # Editores
 .vscode/
 .idea/
+
+# Vídeos dos slides para narração (tools/gravar_video.py) — grandes, ficam só locais
+disciplinas/*/gravacao/**/*.mp4
+disciplinas/*/gravacao/ensaio_*/
+disciplinas/*/gravacao/**/*.log
